@@ -5,18 +5,13 @@ order: 5
 company: UCLA Summer Sessions
 role: Film & Storytelling Study
 location: Los Angeles, CA
-dateStart: "2022"
-dateEnd: "2022"
-summary: Studied film, story structure, and production craft through UCLA Summer Sessions, learning from instructors who brought a working filmmaker's eye to the classroom.
+dateStart: "2025"
+dateEnd: "2025"
+summary: In six weeks at UCLA we made a short film called Death and Life. I was the editor.
 logo: /media/logo-ucla.webp
 logoFit: contain
 ---
 
-UCLA helped sharpen the way I think about story before a camera ever turns on. The strongest lessons were practical: how scenes carry pressure, how performances change a cut, and how structure can make a small piece feel bigger than its budget.
+I wrote about [what I learned cutting the film](/archives/writings/we-made-movie-six-weeks). You can also see [photos from the set](/archives/photography/death-and-life-bts).
 
-What stayed with me:
-
-- A more disciplined way to break down scripts, scenes, and character motivation.
-- Classroom critique from instructors with real production experience.
-- Co-founded Section Twelve Productions and was nominated for best editing as part of Los Angeles' 48 Hour Film Festival.
-- A stronger foundation for the directing, editing, and documentary work I took on afterward.
+I co-founded Section Twelve Productions and was nominated for best editing at the Los Angeles 48 Hour Film Festival.

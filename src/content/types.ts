@@ -17,6 +17,17 @@ export type SiteConfig = {
   email: string
   bio: string
   polaroids?: PolaroidImage[]
+  featuredWork: {
+    slug: string
+    title: string
+    medium: string
+    summary: string
+    image: string
+    category: ArchiveCategory
+    nativePath?: string
+    video?: { type: "youtube" | "file"; src: string }
+  }[]
+  recentWriting: { title: string; path: string; date: string }[]
   socials: SocialLink[]
 }
 
@@ -34,11 +45,6 @@ export type Experience = {
   href?: string
   visitLabel?: string
   logo?: string
-  /**
-   * How the logo sits in the polaroid frame. "contain" keeps the artwork
-   * uncropped and fills the gaps with a color sampled from the logo itself;
-   * "cover" (default) crops to fill like a photo.
-   */
   logoFit?: "contain" | "cover"
   media?: ExperienceMedia[]
   html: string

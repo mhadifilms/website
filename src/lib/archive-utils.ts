@@ -75,7 +75,7 @@ export type ExperienceWorkGroup = {
 /**
  * The bodies of work produced during an experience: every series whose
  * `relatedExperience` points back at it, paired with its real archive entries
- * (newest first). Used to draw the "work from this chapter" contact sheets.
+ * (newest first). Used for the related projects in an expanded experience.
  */
 export function relatedSeriesForExperience(
   experienceSlug: string,

@@ -1,3 +1,5 @@
+import { runnerImport } from "vite"
+import { portfolioSections } from "../shared/portfolio-sections.js"
 import { POST_REDIRECTS } from "../shared/post-redirects.js"
 import fs from "node:fs/promises"
 import path from "node:path"
@@ -20,37 +22,14 @@ marked.use({
   breaks: false,
 })
 
-const routes = [
-  {
-    path: "/",
-    output: "index.html",
-    title: "Muhammad Hadi Yusufali | M Hadi",
-    description:
-      "Writing my story as you read it. A creator experimenting across many mediums at the intersection of tech and creativity.",
-  },
-  {
-    path: "/about",
-    canonicalPath: "/",
-    output: "about/index.html",
-    title: "About Muhammad Hadi Yusufali | M Hadi",
-    description:
-      "Learn about Muhammad Hadi Yusufali, a creator and filmmaker working across storytelling, video production, creative technology, and digital media.",
-  },
-  {
-    path: "/experiences",
-    output: "experiences/index.html",
-    title: "Experiences | Muhammad Hadi Yusufali",
-    description:
-      "Explore Muhammad Hadi Yusufali's work across sync. labs, Journey Tellers, Awaiten Films, selected collaborators, and freelance filmmaking.",
-  },
-  {
-    path: "/archives",
-    output: "archives/index.html",
-    title: "Archives | Muhammad Hadi Yusufali",
-    description:
-      "Selected public posts and creative work from Muhammad Hadi Yusufali across writings, vlogumentaries, films, the Journey Tellers Podcast, and creative tools.",
-  },
-]
+const site = JSON.parse(await fs.readFile(path.join(contentDir, "site.json"), "utf8"))
+const routes = portfolioSections(site.description).map(section => ({
+  ...section,
+  output: section.path === "/" ? "index.html" : `${section.path.slice(1)}/index.html`,
+}))
+const { module: { renderPortfolio } } = await runnerImport("./src/pages/static-portfolio.tsx", {
+  resolve: { alias: { "@": path.join(root, "src") } },
+})
 
 const fallbackRoute = {
   path: "/404.html",
@@ -490,7 +469,7 @@ function sectionPrerender(routePath, experiences, categoryRoutes) {
     const links = categoryRoutes
       .map((route) => `<li><a href="${escapeAttr(route.path)}">${escapeText(route.title)}</a> — ${escapeText(route.description)}</li>`)
       .join("")
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Archives</h1><p>Being a creative means experimenting across formats. This is the working archive — writings, vlogumentaries, films, the Journey Tellers Podcast, and creative tools.</p><nav aria-label="Archive categories"><ul>${links}</ul></nav></article></main>`
+    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Archives</h1><p>Browse my films, writing, photographs, podcast episodes and tools.</p><nav aria-label="Archive categories"><ul>${links}</ul></nav></article></main>`
   }
   if (routePath === "/experiences") {
     const items = [...experiences]
@@ -499,9 +478,8 @@ function sectionPrerender(routePath, experiences, categoryRoutes) {
       .join("")
     return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Experiences</h1><p>Muhammad Hadi Yusufali's work across sync. labs, Journey Tellers, Awaiten Films, collaborators, and freelance filmmaking.</p><ul>${items}</ul><p><a href="/archives">Browse the archive</a></p></article></main>`
   }
-  if (routePath === "/about" || routePath === "/") {
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Muhammad Hadi Yusufali</h1><p>M Hadi is a filmmaker and creator experimenting across many mediums at the intersection of tech and creativity. He is Chief of Staff at sync. labs and works across filmmaking, storytelling, video production, podcasting, and creative technology.</p><nav aria-label="Primary sections"><a href="/about">About</a> · <a href="/experiences">Experiences</a> · <a href="/archives">Archives</a></nav></article></main>`
-  }
+  const section = routes.find(route => route.path === routePath)
+  if (section) return renderPortfolio(section.id, routePath)
   return undefined
 }
 

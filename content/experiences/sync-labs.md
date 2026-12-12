@@ -6,24 +6,18 @@ company: sync. labs
 role: Chief of Staff
 location: San Francisco, CA
 dateStart: "2023-08-01"
-summary: Grew with sync. from early growth work into production leadership and now Chief of Staff, helping turn high-end AI video research into work that survives real clients, real footage, and real deadlines.
+summary: I joined sync. labs in 2023 as a growth intern, went on to lead production, and became Chief of Staff in February 2026.
 href: https://sync.so
 visitLabel: Visit sync. labs
 logo: /media/logo-sync-labs.webp
 logoFit: contain
 ---
 
-At sync. labs, my job has moved with the company: Growth Intern, Growth Marketer, Head of Production, and now Chief of Staff. The thread through all of it has been helping the product, the team, and the work that leaves the building become sharper.
+One problem we kept running into was film grain. If you change someone’s mouth in a shot, you have to make sure the texture of the new pixels matches the rest of their face. Then you have to do that again for every shot in the movie.
 
-Role progression:
+I worked with our VFX artists on [onegrain](/writing/the-aesthetic-look-that-filmmakers), a tool that lets us do that across a whole sequence.
 
-- Chief of Staff, full-time, Feb 2026 to present.
-- Head of Production, full-time, Jun 2024 to Mar 2026.
-- Growth Marketer, part-time, Nov 2023 to Jun 2024.
-- Growth Intern, contract, Aug 2023 to Nov 2023.
-
-What I worked on:
-
-- Built systems around messy, high-stakes creative work instead of treating video like a clean demo.
-- Worked closely with product feedback, production needs, and the company narrative.
-- Brought an editor's eye to AI video, content, and production workflows where a few frames can be the difference between impressive and believable.
+- Chief of Staff, February 2026 to present
+- Head of Production, June 2024 to March 2026
+- Growth Marketer, November 2023 to June 2024
+- Growth Intern, August to November 2023

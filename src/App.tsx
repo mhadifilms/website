@@ -6,12 +6,21 @@ import { LazyMotion, MotionConfig, domAnimation } from "framer-motion"
 
 import { SiteShell } from "@/components/site-shell"
 import { ARCHIVE_CATEGORY_ORDER, archiveCategorySlug } from "@/lib/archive-utils"
+import { portfolioSections } from "../shared/portfolio-sections"
 
 const WritingPage = lazy(() => import("@/cms/public"))
 
-const SitePage = lazy(() => import("@/pages/site"))
+// Keep the server-rendered first screen in place while loading its code.
+const SitePage = document.querySelector("[data-static-portfolio]")
+  ? (await import("@/pages/site")).default
+  : lazy(() => import("@/pages/site"))
 const ArchiveEntryPage = lazy(() => import("@/cms/native-archive"))
 const NotFoundPage = lazy(() => import("@/pages/not-found"))
+
+const sectionPaths = [
+  ...portfolioSections("").map(section => section.path),
+  ...ARCHIVE_CATEGORY_ORDER.map(category => `/archives/${archiveCategorySlug(category)}`),
+]
 
 function RouteFallback() {
   return (
@@ -34,7 +43,7 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
             <Route element={<SiteShell />}>
               <Route path="/archives/:categorySlug/:entrySlug" element={<ArchiveEntryPage />} />
-              {["/", "/about", "/experiences", "/archives", ...ARCHIVE_CATEGORY_ORDER.map(category => `/archives/${archiveCategorySlug(category)}`)].map(path => (
+              {sectionPaths.map(path => (
                 <Route key={path} path={path} element={<SitePage />} />
               ))}
             </Route>

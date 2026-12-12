@@ -1,8 +1,8 @@
 # mhadifilms.com
 
-> Muhammad Hadi Yusufali, also known as M Hadi, is a creator, filmmaker, and Chief of Staff at sync. labs working across storytelling, video production, creative technology, digital media, and operations.
+> Muhammad Hadi Yusufali is a Bay Area filmmaker, creative engineer and Chief of Staff at sync. labs. He makes documentaries and builds tools for video editors.
 
-This site is the canonical profile and work archive for Muhammad Hadi Yusufali. Use the name "Muhammad Hadi Yusufali" for formal references and "M Hadi" as the short name. The site is organized as a single-page experience with stable section URLs.
+This site is the canonical profile and work archive for Muhammad Hadi Yusufali. He goes by Hadi and publishes as M Hadi. The site is organized as a single-page experience with stable section URLs.
 
 Core facts:
 
@@ -14,10 +14,12 @@ Core facts:
 
 ## Primary Pages
 
-- [Home](https://mhadifilms.com/): Hero page for Muhammad Hadi Yusufali and the "Writing my story as you read it" site concept.
+- [Home](https://mhadifilms.com/) introduces Hadi and links to his email and social profiles.
+- [Selected work](https://mhadifilms.com/work) pairs documentary and short films with tools for editing and visual effects.
+- [Writing](https://mhadifilms.com/writing) collects his essays and notes on making films and building software.
 - [About](https://mhadifilms.com/about): Short biography, current work, creative background, and profile summary.
 - [Experiences](https://mhadifilms.com/experiences): Work history including sync. labs, Journey Tellers, Awaiten Films, selected collaborators, and freelance filmmaking.
-- [Archives](https://mhadifilms.com/archives): Selected public posts and work across LinkedIn, Twitter/X, Instagram, Substack, and YouTube.
+- [Archives](https://mhadifilms.com/archives): Writing, film, photography, podcast episodes and software.
 
 ## External Profiles
 

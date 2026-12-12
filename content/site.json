@@ -1,23 +1,91 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "role": "Creative Technologist & Producer",
-  "description": "Writing my story as you read it. A creator experimenting across many mediums at the intersection of tech and creativity.",
+  "role": "filmmaker and creative engineer",
+  "description": "Muhammad Hadi Yusufali is a Bay Area filmmaker, creative engineer and Chief of Staff at sync. labs. He makes documentaries and builds tools for video editors.",
   "email": "hello@mhadifilms.com",
-  "bio": "I’m a creator experimenting across many mediums at the intersection of tech and creativity. With over 8 years of experience in digital media, I’m currently Chief of Staff at sync. labs, where we’re building technology to modify humans in video.\n\nI've had the privilege of learning from the world's top creatives including UCLA professors and Emmy-winning filmmakers, allowing my contribution to hundreds of projects gaining 1M+ views and international recognition.",
+  "bio": "My friend Ali and I started a podcast called Journey Tellers about the lives of Muslims in the West. We went to our local mosque and asked around for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to dub the show into Arabic, Spanish and Urdu. Then I saw a demo of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs.",
   "polaroids": [
-    { "src": "/media/polaroid-on-set.webp", "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors", "caption": "on set" },
-    { "src": "/media/polaroid-beach.webp", "alt": "Muhammad Hadi Yusufali filming at sunset on a beach", "caption": "golden hour" },
-    { "src": "/media/polaroid-mountains.webp", "alt": "Muhammad Hadi Yusufali photographing a mountain landscape", "caption": "the lens" },
-    { "src": "/media/polaroid-podcast.webp", "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio", "caption": "journey tellers" },
-    { "src": "/media/polaroid-camera.webp", "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone", "caption": "behind camera" }
+    {
+      "src": "/media/polaroid-on-set.webp",
+      "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors",
+      "caption": "On set"
+    },
+    {
+      "src": "/media/polaroid-mountains.webp",
+      "alt": "Muhammad Hadi Yusufali photographing a mountain landscape",
+      "caption": "French Alps, 2024"
+    },
+    {
+      "src": "/media/polaroid-beach.webp",
+      "alt": "Muhammad Hadi Yusufali filming at sunset on a beach",
+      "caption": "Golden hour"
+    },
+    {
+      "src": "/media/polaroid-podcast.webp",
+      "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio",
+      "caption": "Journey Tellers"
+    },
+    {
+      "src": "/media/polaroid-camera.webp",
+      "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone",
+      "caption": "Behind the camera"
+    }
   ],
   "socials": [
-    { "label": "Substack", "href": "https://mhadimedia.substack.com" },
-    { "label": "YouTube", "href": "https://www.youtube.com/@mhadifilms" },
-    { "label": "Instagram", "href": "https://www.instagram.com/mhadifilms" },
-    { "label": "Twitter", "href": "https://x.com/mhadifilms" },
-    { "label": "Linkedin", "href": "https://www.linkedin.com/in/mhadifilms" },
-    { "label": "GitHub", "href": "https://github.com/mhadifilms" }
+    {
+      "label": "Substack",
+      "href": "https://mhadimedia.substack.com"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@mhadifilms"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mhadifilms"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://x.com/mhadifilms"
+    },
+    {
+      "label": "Linkedin",
+      "href": "https://www.linkedin.com/in/mhadifilms"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/mhadifilms"
+    }
+  ],
+  "featuredWork": [
+    {
+      "slug": "building-homies-french-alps",
+      "title": "Crafting Magic",
+      "medium": "Documentary series",
+      "image": "/media/crafting-magic.jpg",
+      "summary": "I joined a startup and started filming my coworkers. This is the episode where we all moved into a house in the French Alps for two weeks."
+    },
+    {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Visual effects",
+      "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
+      "summary": "We strip out the film grain before doing visual effects. I built onegrain to put it back across a whole sequence, matching each shot to the original."
+    },
+    {
+      "slug": "dvr",
+      "title": "dvr",
+      "medium": "Open source",
+      "image": "/publishing/media/72a820f3-8ffd-23a0-cd8e-4b37aa782857.webp",
+      "summary": "I had over 200 clips that needed the same handful of clicks in DaVinci Resolve. With dvr, I can script jobs like that from the command line."
+    },
+    {
+      "slug": "we-made-movie-six-weeks",
+      "title": "Death and Life",
+      "medium": "Short film",
+      "image": "/media/death-and-life.jpg",
+      "summary": "We had six weeks to make a ten-minute short at UCLA. Two days to shoot it, then a week for me to cut it together."
+    }
   ]
 }

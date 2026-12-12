@@ -12,10 +12,10 @@ content:
         label: Full name
         type: string
       - name: shortName
-        label: Short name (used in headlines)
+        label: Short name
         type: string
       - name: role
-        label: Role
+        label: Introduction (after "I’m a")
         type: string
       - name: description
         label: SEO / meta description
@@ -24,14 +24,14 @@ content:
         label: Email
         type: string
       - name: bio
-        label: About bio (one or two paragraphs)
+        label: About bio
         type: text
       - name: polaroids
-        label: About polaroid strip
+        label: Home photos (first photo appears on top)
         type: object
         list:
           min: 0
-          max: 4
+          max: 8
         fields:
           - name: src
             label: Image
@@ -42,6 +42,31 @@ content:
           - name: caption
             label: Caption
             type: string
+      - name: featuredWork
+        label: Selected work
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Public archive or writing slug
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: medium
+            label: Type of work
+            type: string
+            required: true
+          - name: image
+            label: Cover
+            type: image
+            required: true
+          - name: summary
+            label: What I did
+            type: text
+            required: true
       - name: socials
         label: Social links
         type: object

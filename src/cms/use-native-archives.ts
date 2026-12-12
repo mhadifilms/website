@@ -3,13 +3,14 @@ import { archives } from "@/content/generated"
 import type { ArchiveItem } from "@/content/types"
 import { api } from "./api"
 import type { PublicPost } from "./types"
-export function useNativeArchives() {
+export function useNativeArchives(enabled = true) {
   const [data, setData] = useState<{
     posts: PublicPost[]
     managedPaths: string[]
   }>({ posts: [], managedPaths: [] })
   const native = data.posts
   useEffect(() => {
+    if (!enabled) return
     let active = true
     api<{ posts: PublicPost[]; managedPaths: string[] }>(
       "/public/archive-index",
@@ -23,7 +24,7 @@ export function useNativeArchives() {
     return () => {
       active = false
     }
-  }, [])
+  }, [enabled])
   const entries: ArchiveItem[] = native.map((post) => ({
     slug: post.path.split("/").pop()!,
     nativePath: post.path,
