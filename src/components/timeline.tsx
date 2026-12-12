@@ -4,9 +4,8 @@ import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react"
 import { useLocation } from "react-router-dom"
 
 import type { Experience, ExperienceMedia as ExperienceMediaItem } from "@/content/types"
-import { projects } from "@/content/generated"
+import { archives, projects } from "@/content/generated"
 import { openArchiveFolder, relatedSeriesForExperience } from "@/lib/archive-utils"
-import { useNativeArchives } from "@/cms/use-native-archives"
 
 function formatYear(date?: string) {
   if (!date) return ""
@@ -81,8 +80,7 @@ export function Timeline({ items }: { items: Experience[] }) {
 }
 
 function RelatedWork({ experienceSlug }: { experienceSlug: string }) {
-  const archives = useNativeArchives()
-  const groups = relatedSeriesForExperience(experienceSlug, projects, archives)
+  const groups = relatedSeriesForExperience(experienceSlug, projects, archives.filter(item => !item.unlisted))
   if (!groups.length) return null
 
   return (

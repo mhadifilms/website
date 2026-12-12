@@ -18,16 +18,17 @@ export type SiteConfig = {
   email: string
   bio: string
   polaroids?: PolaroidImage[]
+  /** Archive picks have a slug. External highlights and Substack writing have an href. */
   featuredWork: {
-    slug: string
+    slug?: string
     title: string
     medium: string
     summary: string
     image: string
-    category: ArchiveCategory
-    nativePath?: string
+    category?: ArchiveCategory
+    href?: string
   }[]
-  selectedWriting: { title: string; path: string; date: string }[]
+  selectedWriting: { title: string; href: string; date: string }[]
   socials: SocialLink[]
 }
 
@@ -70,6 +71,7 @@ export type ArchiveFormat =
   | "commercial"
   | "photo-set"
   | "tool"
+  | "team"
 
 export type Project = {
   slug: string
@@ -90,7 +92,6 @@ export type Project = {
 }
 
 export type ArchiveItem = {
-  nativePath?: string
   slug: string
   platform: ArchivePlatform
   category: ArchiveCategory

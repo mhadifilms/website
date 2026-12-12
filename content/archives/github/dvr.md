@@ -9,7 +9,7 @@ title: "dvr for DaVinci Resolve"
 dek: "A CLI, Python library, and MCP server for automating DaVinci Resolve."
 date: "2026-04-25"
 href: "https://github.com/mhadifilms/dvr"
-image: "/publishing/media/72a820f3-8ffd-23a0-cd8e-4b37aa782857.webp"
+image: "/media/dvr.webp"
 summary: "I built dvr so editors can automate repetitive work in DaVinci Resolve, from setting up timelines to queuing renders."
 ---
 

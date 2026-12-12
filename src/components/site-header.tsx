@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom"
 import { site } from "@/content/generated"
 import { moveSectionFocus } from "@/lib/section-navigation"
+import { SUBSTACK_URL } from "@/lib/archive-utils"
 import { ArchiveNav } from "./archive-nav"
 
 export function SiteHeader({ activeId }: { activeId: string }) {
@@ -12,7 +13,7 @@ export function SiteHeader({ activeId }: { activeId: string }) {
           <span>{site.name}</span>
         </Link>
         <Link to="/work" aria-current={activeId === "work" ? "page" : undefined}>Work</Link>
-        <Link to="/writing">Writing</Link>
+        <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Writing</a>
         <Link to="/about" aria-current={["about", "experiences"].includes(activeId) ? "page" : undefined}>About</Link>
         <span className="archives-links">
           <Link to="/archives" aria-current={activeId === "archives" ? "page" : undefined}>Archives</Link>

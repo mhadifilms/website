@@ -48,9 +48,11 @@ content:
         list: true
         fields:
           - name: slug
-            label: Public archive or writing slug
+            label: Archive slug (leave empty and add a link for an outside highlight)
             type: string
-            required: true
+          - name: href
+            label: Link (only for an outside highlight, like a website or Substack)
+            type: string
           - name: title
             label: Title
             type: string
@@ -68,7 +70,7 @@ content:
             type: text
             required: true
       - name: writingPicks
-        label: Featured writing (published slugs, in order)
+        label: Featured writing (archive slugs of Substack posts, in order)
         type: string
         list:
           max: 3
@@ -249,7 +251,7 @@ content:
         label: Format (auto-derived if blank)
         type: select
         options:
-            values: ["essay", "video", "podcast", "short-film", "commercial", "photo-set", "tool"]
+            values: ["essay", "video", "podcast", "short-film", "commercial", "photo-set", "tool", "team"]
       - name: entryType
         label: Entry type
         type: select

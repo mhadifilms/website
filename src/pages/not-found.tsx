@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import type { CSSProperties, MouseEvent } from "react"
 import { Link, useLocation, useNavigate } from "react-router-dom"
-import { useNativeArchives } from "@/cms/use-native-archives"
+import { archives } from "@/content/generated"
 import { archiveEntryPath } from "@/lib/archive-utils"
 import { applyPageMeta } from "@/lib/seo"
 import "./not-found.css"
@@ -41,10 +41,8 @@ function Screen({ disk, path, inserting }: { disk: DiskId | null; path: string; 
 export default function NotFoundPage() {
   const location = useLocation()
   const navigate = useNavigate()
-  const entries = useNativeArchives()
-  // Legacy writing can have been withdrawn from the publishing manifest. Only
-  // native published writing and public non-writing archives enter this pool.
-  const candidates = entries.filter(item => !item.unlisted && (item.category !== "Writings" || item.nativePath))
+  // Writing opens on Substack, so the random disk only picks pages on this site.
+  const candidates = archives.filter(item => !item.unlisted && item.category !== "Writings")
   const [randomSeed] = useState(() => Math.random())
   const randomPath = candidates.length ? archiveEntryPath(candidates[Math.floor(randomSeed * candidates.length)]) : "/archives"
   const [inserting, setInserting] = useState<DiskId | null>(null)

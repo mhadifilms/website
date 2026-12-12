@@ -5,50 +5,75 @@ import { portfolioContent } from "../scripts/portfolio-content.mjs"
 import { portfolioSections } from "../shared/portfolio-sections.js"
 import { archives, site } from "../src/content/generated.ts"
 
-const post = (slug, day) => ({
-  path: `/writing/${slug}`,
-  snapshot: { title: slug, date: `2026-07-0${day}`, text: "not a preview" },
+const writing = (slug, day, extra = {}) => ({
+  slug, title: slug, category: "Writings", date: `2026-07-0${day}`, href: `https://mhadimedia.substack.com/p/${slug}`, ...extra,
 })
 
-test("work can only resolve to listed entries or live posts, even with an old imported copy", () => {
-  const featuredWork = ["public", "unlisted", "removed", "moved", "unknown", "withdrawn"].map(slug => ({
-    slug, title: slug, nativePath: "/invalid", category: "Tools",
-  }))
-  const entries = [
-    { slug: "public", category: "Photography" },
-    { slug: "unlisted", category: "Photography", unlisted: true },
-    { slug: "removed", category: "Writings" },
-    { slug: "withdrawn", category: "Writings" },
-    { slug: "moved", category: "Writings" },
+test("work resolves listed archive entries, sends writing to Substack and keeps outside highlights", () => {
+  const featuredWork = [
+    { slug: "public", title: "public" },
+    { slug: "unlisted", title: "unlisted" },
+    { slug: "essay", title: "essay" },
+    { slug: "unknown", title: "unknown" },
+    { title: "outside", href: "https://example.com" },
+    { title: "no link" },
   ]
-  const result = portfolioContent({ featuredWork }, entries, {
-    posts: [post("moved", 2)],
-    managedPaths: ["/archives/writings/removed", "/writing/withdrawn", "/archives/writings/moved"],
-  })
-  assert.deepEqual(result.featuredWork.map(item => [item.slug, item.category, item.nativePath]), [
+  const entries = [
+    { slug: "public", category: "Photography", href: "https://example.com/original" },
+    { slug: "unlisted", category: "Photography", unlisted: true },
+    writing("essay", 1),
+  ]
+  const result = portfolioContent({ featuredWork }, entries)
+  assert.deepEqual(result.featuredWork.map(item => [item.title, item.category, item.href]), [
     ["public", "Photography", undefined],
-    ["moved", "Writings", "/writing/moved"],
+    ["essay", "Writings", "https://mhadimedia.substack.com/p/essay"],
+    ["outside", undefined, "https://example.com"],
   ])
-  assert.deepEqual(result.selectedWriting, [])
 })
 
-test("without editorial picks, recent writing skips featured posts and only exports three public links, titles and dates", () => {
-  const posts = [1, 4, 5, 3, 2].map(day => post("article-" + day, day))
-  const result = portfolioContent({ featuredWork: [{ slug: "article-4" }] }, [], { posts, managedPaths: [] })
+test("without editorial picks, recent writing skips featured posts and exports three links, titles and dates", () => {
+  const entries = [1, 4, 5, 3, 2].map(day => writing("article-" + day, day))
+  const result = portfolioContent({ featuredWork: [{ slug: "article-4" }] }, entries)
   assert.deepEqual(result.selectedWriting.map(p => p.title), ["article-5", "article-3", "article-2"])
-  assert.deepEqual(Object.keys(result.selectedWriting[0]).sort(), ["date", "path", "title"])
-  assert.equal(posts[0].snapshot.title, "article-1")
+  assert.deepEqual(Object.keys(result.selectedWriting[0]).sort(), ["date", "href", "title"])
+  assert.ok(result.selectedWriting.every(p => p.href.startsWith("https://mhadimedia.substack.com/")))
 })
 
-test("writing picks respect editorial order and fill withdrawn or duplicate slots from live posts", () => {
+test("writing picks respect editorial order and fill unlisted or duplicate slots from recent posts", () => {
   const settings = {
     featuredWork: [{ slug: "article-3" }],
-    writingPicks: ["article-2", "withdrawn", "article-1", "article-2", "article-3"],
+    writingPicks: ["article-2", "hidden", "article-1", "article-2", "article-3"],
   }
-  const posts = [1, 2, 3, 4, 5].map(day => post("article-" + day, day))
-  const result = portfolioContent(settings, [], { posts, managedPaths: ["/writing/withdrawn"] })
+  const entries = [...[1, 2, 3, 4, 5].map(day => writing("article-" + day, day)), writing("hidden", 6, { unlisted: true })]
+  const result = portfolioContent(settings, entries)
   assert.deepEqual(result.selectedWriting.map(p => p.title), ["article-2", "article-1", "article-5"])
-  assert.equal(JSON.stringify(result).includes("withdrawn"), false)
+  assert.equal(JSON.stringify(result).includes("hidden"), false)
+})
+
+test("every old writing URL on this site points at Substack", async () => {
+  const redirects = JSON.parse(await readFile("content/writing-redirects.json", "utf8"))
+  assert.ok(Object.keys(redirects).length >= 34)
+  for (const [from, to] of Object.entries(redirects)) {
+    assert.match(from, /^\/(writing|archives\/writings)(\/|$)/)
+    assert.match(to, /^https:\/\/mhadimedia\.substack\.com(\/p\/[a-z0-9-]+)?$/)
+  }
+  // Writing has no page here any more, so every entry needs somewhere to open.
+  for (const entry of archives.filter(entry => entry.category === "Writings")) {
+    assert.match(entry.href ?? "", /^https:\/\//, entry.slug)
+  }
+})
+
+test("local images in content exist and none point at the retired publishing folder", async () => {
+  const source = JSON.parse(await readFile("content/site.json", "utf8"))
+  const paths = [
+    ...archives.map(entry => entry.image),
+    ...source.featuredWork.map(item => item.image),
+    ...source.polaroids.map(photo => photo.src),
+  ].filter(path => path?.startsWith("/"))
+  for (const path of paths) {
+    assert.ok(!path.startsWith("/publishing/"), path)
+    await access("public" + path)
+  }
 })
 
 test("the section registry and generated portfolio agree with the CMS and local covers", async () => {
@@ -60,11 +85,13 @@ test("the section registry and generated portfolio agree with the CMS and local 
   assert.equal(site.intro, source.intro)
   assert.equal(site.description, source.description)
   // Every pick in the CMS must reach the page. One that stops resolving should fail here, not vanish.
-  assert.deepEqual(site.featuredWork.map(item => item.slug), source.featuredWork.map(item => item.slug))
+  assert.deepEqual(site.featuredWork.map(item => item.title), source.featuredWork.map(item => item.title))
   for (const item of site.featuredWork) {
     assert.ok(!archives.some(entry => entry.slug === item.slug && entry.unlisted))
-    assert.deepEqual(Object.keys(item).sort(), ["category", "image", "medium", "nativePath", "slug", "summary", "title"]
-      .filter(key => key !== "nativePath" || item.nativePath))
+    // Each highlight opens a page in the archive or a link somewhere else, never both or neither.
+    assert.ok(Boolean(item.category && item.category !== "Writings") !== Boolean(item.href), item.title)
+    // Code repositories live in the archive, not among the highlights.
+    assert.ok(!archives.some(entry => entry.slug === item.slug && entry.href?.startsWith("https://github.com/")), item.title)
     if (item.image.startsWith("/")) await access("public" + item.image)
   }
   for (const photo of site.polaroids) {

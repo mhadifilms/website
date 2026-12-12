@@ -9,7 +9,7 @@ title: "quire"
 dek: "From a scanned page to an ebook you can read on your phone."
 date: "2026-05-11"
 href: "https://github.com/mhadifilms/quire"
-image: "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp"
+image: "/media/quire.webp"
 summary: "I built quire to turn scanned books into ebooks, including ones where the text switches between languages in the middle of a sentence."
 ---
 

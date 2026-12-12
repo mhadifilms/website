@@ -12,6 +12,6 @@ logo: /media/logo-ucla.webp
 logoFit: contain
 ---
 
-I wrote about [what I learned cutting the film](/archives/writings/we-made-movie-six-weeks). You can also see [photos from the set](/archives/photography/death-and-life-bts).
+I wrote about [what I learned cutting the film](https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks). You can also see [photos from the set](/archives/photography/death-and-life-bts).
 
 I co-founded Section Twelve Productions and was nominated for best editing at the Los Angeles 48 Hour Film Festival.

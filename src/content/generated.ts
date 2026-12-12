@@ -4,10 +4,10 @@ import type { ArchiveItem, Experience, Project, SiteConfig } from "./types"
 export const site: SiteConfig = {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": "I work on innovation across tech, research and creativity. Right now that’s at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
-  "description": "Muhammad Hadi Yusufali works on innovation across tech, research and creativity at sync. labs. See his experiments in AI video, software, film and writing.",
+  "intro": "I work on innovation across tech, research and creativity. Right now I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
+  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nA few years later my friend Ali and I started a podcast called Journey Tellers. We went to our local mosque and asked who had an interesting story. Turns out you give anyone a mic and they’ll gladly talk for hours.\n\nI wanted to dub the episodes into Arabic, Spanish and Urdu, but the technology wasn’t there yet. So I reached out to the CEO of a startup that was working on it. The first clip I ever ran through their lip sync model was from Journey Tellers.\n\nI joined sync. labs as an intern, went full time after graduating high school and I’m now Chief of Staff.",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
   "polaroids": [
     {
       "src": "/media/hadi.jpg",
@@ -63,6 +63,14 @@ export const site: SiteConfig = {
   ],
   "featuredWork": [
     {
+      "slug": "sync-productions",
+      "title": "sync. productions",
+      "medium": "Production",
+      "summary": "The team inside sync. labs that takes our models into film and TV. It started as two of us cutting demos by hand. I built the workflow and the team around it.",
+      "image": "/media/work/sync-productions.jpg",
+      "category": "Miscellaneous"
+    },
+    {
       "slug": "how-we-built-worlds-first-human-editing-tool",
       "title": "react-1",
       "medium": "AI research",
@@ -79,12 +87,27 @@ export const site: SiteConfig = {
       "category": "Vlogumentaries"
     },
     {
-      "slug": "dvr",
-      "title": "dvr",
-      "medium": "Open source",
-      "summary": "A CLI and MCP server for DaVinci Resolve, so an AI agent can take the tedious parts of an edit.",
-      "image": "/media/work/dvr.jpg",
-      "category": "Tools"
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Research",
+      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them.",
+      "image": "/media/work/onegrain.jpg",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers"
+    },
+    {
+      "title": "Creative Chaos",
+      "medium": "Writing",
+      "summary": "My Substack. Essays about building, filmmaking and figuring things out as I go.",
+      "image": "/media/work/creative-chaos.jpg",
+      "href": "https://mhadimedia.substack.com"
+    },
+    {
+      "title": "Awaiten Films",
+      "medium": "Film company",
+      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community.",
+      "image": "/media/work/awaiten.jpg",
+      "href": "https://awaiten.com"
     },
     {
       "slug": "started-podcast-share-stories",
@@ -95,22 +118,21 @@ export const site: SiteConfig = {
       "category": "Miscellaneous"
     },
     {
-      "slug": "the-aesthetic-look-that-filmmakers",
-      "title": "onegrain",
-      "medium": "Research",
-      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them.",
-      "image": "/media/work/onegrain.jpg",
-      "category": "Writings",
-      "nativePath": "/writing/the-aesthetic-look-that-filmmakers"
-    },
-    {
       "slug": "we-made-movie-six-weeks",
       "title": "Death and Life",
       "medium": "Short film",
       "summary": "A short film we made in six weeks at UCLA. I was the editor.",
       "image": "/media/work/death-and-life.jpg",
       "category": "Writings",
-      "nativePath": "/archives/writings/we-made-movie-six-weeks"
+      "href": "https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks"
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "sync. for Premiere",
+      "medium": "Prototype",
+      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days.",
+      "image": "/media/work/premiere.jpg",
+      "category": "Tools"
     },
     {
       "slug": "rowmates",
@@ -129,31 +151,6 @@ export const site: SiteConfig = {
       "category": "Photography"
     },
     {
-      "slug": "building-app-every-day-idk-how-code",
-      "title": "sync. for Premiere",
-      "medium": "Prototype",
-      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days.",
-      "image": "/media/work/premiere.jpg",
-      "category": "Writings",
-      "nativePath": "/archives/writings/building-app-every-day-idk-how-code"
-    },
-    {
-      "slug": "trailerdb",
-      "title": "TrailerDB",
-      "medium": "Open data",
-      "summary": "Over 300,000 trailers and clips in 30 languages, so you can see how the same film gets sold around the world.",
-      "image": "/media/work/trailerdb.jpg",
-      "category": "Tools"
-    },
-    {
-      "slug": "quire",
-      "title": "quire",
-      "medium": "Tool",
-      "summary": "Turns scanned books into ebooks you can read on a phone, including Arabic and Persian ones.",
-      "image": "/media/work/quire.jpg",
-      "category": "Tools"
-    },
-    {
       "slug": "coglayer",
       "title": "coglayer",
       "medium": "Product design",
@@ -164,38 +161,38 @@ export const site: SiteConfig = {
   ],
   "selectedWriting": [
     {
-      "path": "/writing/master-of-my-prompt-master-of-the-universe",
+      "href": "https://mhadimedia.substack.com/p/the-power-of-the-sun-in-the-palm",
       "title": "master of my prompt, master of the universe.",
-      "date": "2026-08-09T18:33:45.284Z"
+      "date": "2026-08-09"
     },
     {
-      "path": "/archives/writings/just-rented-seven-electric-scooters-one-day",
+      "href": "https://mhadimedia.substack.com/p/just-rented-seven-electric-scooters",
       "title": "just rented seven electric scooters in one day",
-      "date": "2025-08-22T19:58:31.789Z"
+      "date": "2025-08-22"
     },
     {
-      "path": "/archives/writings/living-berkeley-rejected-student",
-      "title": "living in berkeley as a rejected student",
-      "date": "2024-11-06T18:02:15.568Z"
+      "href": "https://mhadimedia.substack.com/p/living-in-berkeley-as-a-rejected",
+      "title": "living in berkeley as a rejected student ",
+      "date": "2024-11-06"
     }
   ]
 }
 
 export const experiences = [
   {
-    "title": "Chief of Staff at sync. labs",
+    "title": "Head of Innovation at sync. labs",
     "slug": "sync-labs",
     "order": 1,
     "company": "sync. labs",
-    "role": "Chief of Staff",
+    "role": "Head of Innovation",
     "location": "San Francisco, CA",
     "dateStart": "2023-08-01",
-    "summary": "I work across research, engineering and production. A big part of my job is figuring out which of our prototypes to keep working on and which ones to let go.",
+    "summary": "I joined to cut demos. Since then I’ve built our YouTube channel, our productions team and a lot of experiments, and now I lead innovation across research, engineering and production.",
     "href": "https://sync.so",
     "visitLabel": "Visit sync. labs",
     "logo": "/media/logo-sync-labs.webp",
     "logoFit": "contain",
-    "html": "<p>I’m especially interested in the problems we’re likely to run into six months from now.</p>\n<p>I wanted editors to be able to lip sync a shot without leaving Premiere Pro. I spent over a month building <a href=\"/archives/writings/building-app-every-day-idk-how-code\">a working prototype</a>. It took our product team a few days to rebuild it.</p>\n<p>With <a href=\"/writing/the-aesthetic-look-that-filmmakers\">onegrain</a>, the test is different. Can you tell which part of a shot we changed? I work with our VFX artists to figure out where the texture gives it away.</p>\n<ul>\n<li>Chief of Staff, February 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
+    "html": "<p><strong>How I found it.</strong> In eleventh grade I was running a podcast called Journey Tellers and wanted to bring it to people in other languages. Then I saw a clip of Lex Fridman and Mark Zuckerberg dubbed into Hindi, with their lips moving to match. Prady, who made it, was building what became sync. labs. I asked him on Twitter for access, joined the Discord and offered to help run it. When he needed a video editor to make more demos, I sent him my work. I freelanced for a couple of weeks, then joined as a growth intern.</p>\n<p><strong>Demos by hand.</strong> There was no pipeline yet, so every demo was put together by hand. Pick a scene people know, translate it line by line, clone the voices, line up the audio and run the model one piece at a time. A Gladiator clip was one of our first launch demos. I spent about four hours on one from Across the Spider-Verse, my favorite film. The ones that failed were useful too, because they showed us exactly where the model broke.</p>\n<p><strong>Telling the story.</strong> Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into <a href=\"/archives/vlogumentaries/building-homies-french-alps\">Crafting Magic</a>. We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.</p>\n<p><strong>Building productions.</strong> Once studios started sending us real film and TV work, we needed far more than a web app. I pushed early for the formats they work in, like ProRes and EXR. I built a workflow where every shot has its own ID, version and status, so we only redo what still needs work, and I wrote the first tools that run it. One early delivery nearly fell apart. Fixing it is what turned a handful of improvised steps into a process we could repeat. I helped bring in specialists and a production manager, and that team is now <a href=\"/archives/miscellaneous/sync-productions\">sync. productions</a>.</p>\n<p><strong>Research by experiment.</strong> I like closing open questions quickly. <a href=\"https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers\">onegrain</a> removes film grain and puts it back, so our changes don’t give a shot away. I’ve also prototyped ways to match the right voice to the right face, replace a few words in a line without rerecording it and pull apart people talking over each other. Some of those ended up in the team’s hands. Others taught us what not to build. I also spent over a month building <a href=\"https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk\">a Premiere Pro prototype</a> so editors could lip sync without leaving their timeline. Our product team rebuilt it properly in a few days.</p>\n<ul>\n<li>Head of Innovation, 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
   },
   {
     "title": "Co-Founder at Awaiten Films",
@@ -252,7 +249,7 @@ export const experiences = [
     "summary": "In six weeks at UCLA we made a short film called Death and Life. I was the editor.",
     "logo": "/media/logo-ucla.webp",
     "logoFit": "contain",
-    "html": "<p>I wrote about <a href=\"/archives/writings/we-made-movie-six-weeks\">what I learned cutting the film</a>. You can also see <a href=\"/archives/photography/death-and-life-bts\">photos from the set</a>.</p>\n<p>I co-founded Section Twelve Productions and was nominated for best editing at the Los Angeles 48 Hour Film Festival.</p>\n"
+    "html": "<p>I wrote about <a href=\"https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks\">what I learned cutting the film</a>. You can also see <a href=\"/archives/photography/death-and-life-bts\">photos from the set</a>.</p>\n<p>I co-founded Section Twelve Productions and was nominated for best editing at the Los Angeles 48 Hour Film Festival.</p>\n"
   },
   {
     "title": "Founder & Host at Journey Tellers",
@@ -323,6 +320,24 @@ export const projects = [
     ],
     "featured": true,
     "html": "<p>I started filming the people I work with at sync. labs. Crafting Magic is the series that came out of that.</p>\n"
+  },
+  {
+    "slug": "sync-productions",
+    "title": "sync. productions",
+    "order": 2,
+    "category": "Miscellaneous",
+    "type": "Miscellaneous",
+    "status": "Active",
+    "dateStart": "2024-06-01T00:00:00.000Z",
+    "image": "/media/sync-productions.jpg",
+    "summary": "Visual dubbing and dialogue replacement for film and TV, from first shot to final delivery.",
+    "href": "https://sync.so/studios",
+    "relatedExperience": "sync-labs",
+    "platforms": [
+      "Website"
+    ],
+    "featured": true,
+    "html": "<p>sync. productions is the team inside sync. labs that takes our models into studio film and TV work.</p>\n"
   },
   {
     "slug": "journey-tellers-podcast",
@@ -484,6 +499,42 @@ export const archives: ArchiveItem[] = [
     "seoDescription": "I built rowmates so my friends can see the theater, pick a seat and pay me back for their ticket."
   },
   {
+    "slug": "master-of-my-prompt-master-of-the-universe",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "master of my prompt, master of the universe.",
+    "dek": "a reflection on iterating through ideas with artificial intelligence",
+    "date": "2026-08-09",
+    "href": "https://mhadimedia.substack.com/p/the-power-of-the-sun-in-the-palm",
+    "image": "https://substackcdn.com/image/fetch/$s_!7f-1!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8e431372-5f24-42bf-9b91-598d2a02d734_3840x2160.png",
+    "summary": "a reflection on iterating through ideas with artificial intelligence",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "master of my prompt, master of the universe. | Archives | M Hadi",
+    "seoDescription": "a reflection on iterating through ideas with artificial intelligence"
+  },
+  {
+    "slug": "the-aesthetic-look-that-filmmakers",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "the aesthetic look that filmmakers love yet artists hate",
+    "dek": "an exploration of film grain and an early preview of onegrain",
+    "date": "2026-07-07",
+    "href": "https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers",
+    "image": "https://substackcdn.com/image/fetch/$s_!sO6P!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdcc6fef1-a50d-4faf-842f-ba34e4f3c861_2400x1350.png",
+    "summary": "an exploration of film grain and an early preview of onegrain",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "the aesthetic look that filmmakers love yet artists hate | Archives | M Hadi",
+    "seoDescription": "an exploration of film grain and an early preview of onegrain"
+  },
+  {
     "slug": "built-davinci-resolve-mcp",
     "platform": "Linkedin",
     "category": "Tools",
@@ -547,7 +598,7 @@ export const archives: ArchiveItem[] = [
     "dek": "From a scanned page to an ebook you can read on your phone.",
     "date": "2026-05-11",
     "href": "https://github.com/mhadifilms/quire",
-    "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
+    "image": "/media/quire.webp",
     "summary": "I built quire to turn scanned books into ebooks, including ones where the text switches between languages in the middle of a sentence.",
     "projectType": "Tools",
     "seoTitle": "quire | Archives | M Hadi",
@@ -581,7 +632,7 @@ export const archives: ArchiveItem[] = [
     "dek": "A CLI, Python library, and MCP server for automating DaVinci Resolve.",
     "date": "2026-04-25",
     "href": "https://github.com/mhadifilms/dvr",
-    "image": "/publishing/media/72a820f3-8ffd-23a0-cd8e-4b37aa782857.webp",
+    "image": "/media/dvr.webp",
     "summary": "I built dvr so editors can automate repetitive work in DaVinci Resolve, from setting up timelines to queuing renders.",
     "projectType": "Tools",
     "seoTitle": "dvr for DaVinci Resolve | Archives | M Hadi",
@@ -7370,6 +7421,25 @@ export const archives: ArchiveItem[] = [
     "seoDescription": "Senior portrait photography sessions for RISE Academy students."
   },
   {
+    "slug": "sync-productions",
+    "platform": "Website",
+    "category": "Miscellaneous",
+    "project": "sync-productions",
+    "format": "team",
+    "entryType": "Project",
+    "title": "sync. productions",
+    "dek": "The team inside sync. labs that takes our models into film and TV.",
+    "date": "2024-06-01",
+    "displayDate": "2024 to present",
+    "href": "https://sync.so/studios",
+    "image": "/media/sync-productions.jpg",
+    "summary": "Studios send us their footage and we send back every shot with the actors’ lips matching the new language or the new line, delivered to their specs.",
+    "role": "Built the workflow and the team",
+    "projectType": "Miscellaneous",
+    "seoTitle": "sync. productions | Archives | M Hadi",
+    "seoDescription": "Studios send us their footage and we send back every shot with the actors’ lips matching the new language or the new line, delivered to their specs."
+  },
+  {
     "slug": "editing-how-write-edit-before-editing-edit",
     "platform": "Substack",
     "category": "Writings",
@@ -8031,6 +8101,78 @@ export const archives: ArchiveItem[] = [
     "seoDescription": "\"Productive procrastination\" - it's a term I learnt from screenwriter Rodney Rothman. A term that changed how I see work and could change how you see it too...."
   },
   {
+    "slug": "ideas-can-be-painkillers-vitamins",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Ideas can be painkillers, vitamins, or candies.",
+    "dek": "Tony Fadell describes ideas as being of two types. With the rise of AI, a third has been introduced.",
+    "date": "2023-11-18",
+    "href": "https://mhadimedia.substack.com/p/ideas-can-be-painkillers-vitamins",
+    "image": "https://substackcdn.com/image/fetch/$s_!4_FI!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6366b6f0-cc38-4ce9-81c7-c6cec3796bb7_2048x1365.avif",
+    "summary": "Tony Fadell describes ideas as being of two types. With the rise of AI, a third has been introduced.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Ideas can be painkillers, vitamins, or candies. | Archives | M Hadi",
+    "seoDescription": "Tony Fadell describes ideas as being of two types. With the rise of AI, a third has been introduced."
+  },
+  {
+    "slug": "reflections-on-reading",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Reflections on reading.",
+    "dek": "For two years, I thought reading was the nerdiest thing in the world. Here's why I was wrong.",
+    "date": "2023-11-12",
+    "href": "https://mhadimedia.substack.com/p/reflections-on-reading",
+    "image": "https://substackcdn.com/image/fetch/$s_!yNT6!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0f595bf7-c478-45e2-a831-1346680e2617_2048x1365.avif",
+    "summary": "For two years, I thought reading was the nerdiest thing in the world. Here's why I was wrong.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Reflections on reading. | Archives | M Hadi",
+    "seoDescription": "For two years, I thought reading was the nerdiest thing in the world. Here's why I was wrong."
+  },
+  {
+    "slug": "storytelling-of-across-the-spiderverse",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "A cinematic leap into imagination: Across the Spider-Verse.",
+    "dek": "There's a reason why everyone loves Spider-Man Across the Spider-Verse. Here's how you can use the exact same techniques as they did.",
+    "date": "2023-11-11",
+    "href": "https://mhadimedia.substack.com/p/storytelling-of-across-the-spiderverse",
+    "image": "https://substackcdn.com/image/fetch/$s_!lBIp!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faac450f3-e507-4aa4-89df-e9d828913f7c_2048x853.avif",
+    "summary": "There's a reason why everyone loves Spider-Man Across the Spider-Verse. Here's how you can use the exact same techniques as they did.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "A cinematic leap into imagination: Across the Spider-Verse. | Archives | M Hadi",
+    "seoDescription": "There's a reason why everyone loves Spider-Man Across the Spider-Verse. Here's how you can use the exact same techniques as they did."
+  },
+  {
+    "slug": "a-leap-of-faith-vs-the-leap-of-a",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "A leap of faith vs. the leap of a fool.",
+    "dek": "We've all heard the term 'leap of faith' before. But what makes a leap one of faith and not just one of a fool?",
+    "date": "2023-11-09",
+    "href": "https://mhadimedia.substack.com/p/a-leap-of-faith-vs-the-leap-of-a",
+    "image": "https://substackcdn.com/image/fetch/$s_!T0vB!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4e2418ad-d142-420a-bfdd-ea093419e91a_1280x720.avif",
+    "summary": "We've all heard the term 'leap of faith' before. But what makes a leap one of faith and not just one of a fool?",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "A leap of faith vs. the leap of a fool. | Archives | M Hadi",
+    "seoDescription": "We've all heard the term 'leap of faith' before. But what makes a leap one of faith and not just one of a fool?"
+  },
+  {
     "slug": "power-education-mindset-ft-raza-ali",
     "platform": "YouTube",
     "category": "Miscellaneous",
@@ -8050,6 +8192,60 @@ export const archives: ArchiveItem[] = [
     "seoDescription": "Join Muhammad Hadi Yusufali, Ali Almathkur, and Raza Ali, as they discuss topics including the best and worst of education, community service, lowering the stakes, and the power of the word \"yet\".…"
   },
   {
+    "slug": "human-nature-is-perplexing",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Human nature is perplexing.",
+    "dek": "If you pause for a second and think about the irony in human nature, it's really interesting.",
+    "date": "2023-11-01",
+    "href": "https://mhadimedia.substack.com/p/human-nature-is-perplexing",
+    "image": "https://substackcdn.com/image/fetch/$s_!IdKY!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5419d6d7-db82-4b2d-b499-5bd4dfd796db_2048x1365.avif",
+    "summary": "If you pause for a second and think about the irony in human nature, it's really interesting.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Human nature is perplexing. | Archives | M Hadi",
+    "seoDescription": "If you pause for a second and think about the irony in human nature, it's really interesting."
+  },
+  {
+    "slug": "sins-can-be-like-samosas",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Sins can be like Samosas.",
+    "dek": "I was at someone's house the other day. They were describing their love for Indian food, especially Samosas.",
+    "date": "2023-10-18",
+    "href": "https://mhadimedia.substack.com/p/sins-can-be-like-samosas",
+    "image": "https://substackcdn.com/image/fetch/$s_!4qkX!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe4f4bcc7-8bf6-4dc4-aca9-e75d5ccf3c75_900x554.avif",
+    "summary": "I was at someone's house the other day. They were describing their love for Indian food, especially Samosas.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Sins can be like Samosas. | Archives | M Hadi",
+    "seoDescription": "I was at someone's house the other day. They were describing their love for Indian food, especially Samosas."
+  },
+  {
+    "slug": "reflections-on-swearing-and-baby",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Reflections on swearing and baby steps (they're related).",
+    "dek": "Swearing is interesting. A set of words that you're never supposed to use. But everyone uses them anyways.",
+    "date": "2023-10-15",
+    "href": "https://mhadimedia.substack.com/p/reflections-on-swearing-and-baby",
+    "image": "https://substackcdn.com/image/fetch/$s_!jy_r!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F78cc4726-a604-41ea-ac75-d85b6c0ab1e4_2048x1152.avif",
+    "summary": "Swearing is interesting. A set of words that you're never supposed to use. But everyone uses them anyways.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Reflections on swearing and baby steps (they're related). | Archives | M Hadi",
+    "seoDescription": "Swearing is interesting. A set of words that you're never supposed to use. But everyone uses them anyways."
+  },
+  {
     "slug": "markitdown",
     "platform": "Website",
     "category": "Tools",
@@ -8065,6 +8261,60 @@ export const archives: ArchiveItem[] = [
     "projectType": "Tools",
     "seoTitle": "markitdown | Archives | M Hadi",
     "seoDescription": "Convert any text to clean Markdown, HTML, or plain text with AI."
+  },
+  {
+    "slug": "question-everything-but-be-open-to",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Question everything, but be open to learning.",
+    "dek": "We're sometimes told to just accept everything and never question. Here's why that's the wrong mindset.",
+    "date": "2023-10-05",
+    "href": "https://mhadimedia.substack.com/p/question-everything-but-be-open-to",
+    "image": "https://substackcdn.com/image/fetch/$s_!Vs40!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2cc02b7a-4c8f-4f81-8838-9ffacd1ff3e1_2048x1365.webp",
+    "summary": "We're sometimes told to just accept everything and never question. Here's why that's the wrong mindset.",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Question everything, but be open to learning. | Archives | M Hadi",
+    "seoDescription": "We're sometimes told to just accept everything and never question. Here's why that's the wrong mindset."
+  },
+  {
+    "slug": "writing-for-an-audience-vs-writing",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Writing for an audience vs. writing for the sake of writing",
+    "dek": "Writing can be a trap. Once there's an audience, that's all that matters. I fell into that trap...",
+    "date": "2023-09-29",
+    "href": "https://mhadimedia.substack.com/p/writing-for-an-audience-vs-writing",
+    "image": "https://substackcdn.com/image/fetch/$s_!AC0V!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0342878c-aa55-48c8-aafa-492b0ff40339_2048x1363.avif",
+    "summary": "Writing can be a trap. Once there's an audience, that's all that matters. I fell into that trap...",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Writing for an audience vs. writing for the sake of writing | Archives | M Hadi",
+    "seoDescription": "Writing can be a trap. Once there's an audience, that's all that matters. I fell into that trap..."
+  },
+  {
+    "slug": "hello-world",
+    "platform": "Substack",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
+    "entryType": "Article",
+    "title": "Hello, world.",
+    "dek": "Welcome, I guess?",
+    "date": "2023-09-27",
+    "href": "https://mhadimedia.substack.com/p/hello-world",
+    "image": "https://substackcdn.com/image/fetch/$s_!BkzW!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc9424eb4-1bda-469f-a6b5-4e8836cc0bd2_2048x1152.webp",
+    "summary": "Welcome, I guess?",
+    "role": "Writer",
+    "projectType": "Writings",
+    "seoTitle": "Hello, world. | Archives | M Hadi",
+    "seoDescription": "Welcome, I guess?"
   },
   {
     "unlisted": false,

@@ -25,8 +25,8 @@ export function AboutSection() {
       <div>
         <h2>About <b>me</b></h2>
         {site.bio.split(/\n+/).filter(Boolean).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-        <Link to="/archives/miscellaneous" className="text-link">
-          Journey Tellers episodes <ArrowUpRight size={17} aria-hidden="true" />
+        <Link to="/experiences#sync-labs" className="text-link">
+          The whole sync. labs story <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </div>
       <div className="photo-pair">

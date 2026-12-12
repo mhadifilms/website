@@ -2,7 +2,6 @@ import { collectionPage, focusCollectionPage } from "@/lib/collection-pagination
 import { CollectionPagination } from "@/components/collection-pagination"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { m, useReducedMotion } from "framer-motion"
-import { Link } from "react-router-dom"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search, X } from "lucide-react"
 
 import type { ArchiveCategory, ArchiveItem, Project } from "@/content/types"
@@ -11,12 +10,13 @@ import {
   ARCHIVE_OPEN_FOLDER_EVENT,
   archiveCategoryFromSlug,
   archiveCategorySlug,
-  archiveEntryPath,
+  SUBSTACK_URL,
   archiveFormatLabel,
   openArchiveFolder,
   type ArchiveOpenFolderDetail,
 } from "@/lib/archive-utils"
 import { cn } from "@/lib/utils"
+import { EntryLink } from "@/components/entry-link"
 
 import "./archive-folders.css"
 
@@ -187,7 +187,7 @@ function FolderView({ folder, focusSeries, onBack }: {
         <h3 ref={heading} tabIndex={-1}>{folder.category}</h3>
         <p>{FOLDER_DESCRIPTIONS[folder.category]}</p>
         {folder.category === "Photography" && <p>{folder.items.length} collections · {folder.items.reduce((total, item) => total + (item.gallery?.length ?? 0), 0).toLocaleString()} photographs</p>}
-        {folder.category === "Writings" && <Link to="/writing" className="archive-writing-link">Visit Creative Chaos <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+        {folder.category === "Writings" && <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className="archive-writing-link">Read Creative Chaos on Substack <ArrowUpRight size={16} aria-hidden="true" /></a>}
       </header>
       <div className="archive-library-controls">
         <label className="archive-library-search">
@@ -215,7 +215,7 @@ function FolderView({ folder, focusSeries, onBack }: {
       </div>
       <CollectionPagination page={pagination.page} count={pagination.count} onChange={changePage} position="top" />
       <div className="archive-library-list">
-        {pageItems.map((item, index) => <Link key={item.slug} to={archiveEntryPath(item)} className={cn("archive-library-entry", pagination.page === 1 && index === 0 && !query && filters.sort === "newest" && "is-featured")}>
+        {pageItems.map((item, index) => <EntryLink key={item.slug} item={item} className={cn("archive-library-entry", pagination.page === 1 && index === 0 && !query && filters.sort === "newest" && "is-featured")}>
           {item.image && <div className="archive-entry-image"><img src={item.image} alt="" loading="lazy" decoding="async" /></div>}
           <div className="archive-entry-copy">
             <div className="archive-entry-meta"><time dateTime={item.date}>{item.displayDate ?? new Date(item.date).toLocaleDateString("en-US", {month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})}</time><span>{item.category === "Photography" ? `${item.gallery?.length ?? 0} photographs` : archiveFormatLabel(item.format)}</span></div>
@@ -224,7 +224,7 @@ function FolderView({ folder, focusSeries, onBack }: {
             {collection === "all" && collections.length > 1 && <span className="archive-entry-collection">{collections.find(p => p.slug === item.project)?.title || "Other work"}</span>}
           </div>
           <ArrowUpRight className="archive-entry-arrow" size={20} aria-hidden="true" />
-        </Link>)}
+        </EntryLink>)}
       </div>
       <CollectionPagination page={pagination.page} count={pagination.count} onChange={changePage} position="bottom" />
       {visible.length === 0 && <div className="archive-library-empty">
