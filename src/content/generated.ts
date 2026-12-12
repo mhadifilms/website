@@ -132,7 +132,8 @@ export const site: SiteConfig = {
       "medium": "Prototype",
       "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days.",
       "image": "/media/work/premiere.jpg",
-      "category": "Tools"
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk"
     },
     {
       "slug": "rowmates",
@@ -710,9 +711,9 @@ export const archives: ArchiveItem[] = [
   {
     "slug": "building-app-every-day-idk-how-code",
     "platform": "Substack",
-    "category": "Tools",
-    "project": "creative-tools",
-    "format": "tool",
+    "category": "Writings",
+    "project": "creative-chaos",
+    "format": "essay",
     "entryType": "Article",
     "title": "building an app every day but idk how to code...",
     "dek": "for the past month, I’ve been building an app almost every single day using AI to bring whatever random idea I have to…",
@@ -720,9 +721,9 @@ export const archives: ArchiveItem[] = [
     "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk",
     "image": "https://substackcdn.com/image/fetch/$s_!SadC!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9a983c58-9242-4321-b4ec-91ff4ef3be3c_1584x446.png",
     "summary": "for the past month, I’ve been building an app almost every single day using AI to bring whatever random idea I have to life. mac apps, websites, python...",
-    "role": "Builder",
+    "role": "Writer",
     "featured": true,
-    "projectType": "Tools",
+    "projectType": "Writings",
     "seoTitle": "building an app every day but idk how to code... | Archives | M Hadi",
     "seoDescription": "for the past month, I’ve been building an app almost every single day using AI to bring whatever random idea I have to life. mac apps, websites, python..."
   },
@@ -7001,7 +7002,7 @@ export const archives: ArchiveItem[] = [
     "dek": "In the past 24 hours, I’ve been greeted with “Salaamun Alaykum” (peace be upon you in Arabic, a greeting Muslims use)…",
     "date": "2024-09-27",
     "href": "https://mhadimedia.substack.com/p/im-officially-done-with-waymos",
-    "image": "https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa9674421-9a03-49b2-8d0e-648929530016_1584x891.jpeg",
+    "image": "https://substackcdn.com/image/fetch/$s_!E2ot!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0bbbcb23-2bc0-4a4b-bcda-c006e6552074_1502x934.png",
     "summary": "In the past 24 hours, I’ve been greeted with “Salaamun Alaykum” (peace be upon you in Arabic, a greeting Muslims use) in three out of four Uber rides I took....",
     "role": "Writer",
     "projectType": "Writings",

@@ -234,6 +234,10 @@ function assertArchiveShape(archives, projectBySlug) {
     assertEnum(archive.category, ARCHIVE_CATEGORIES, "category", archive)
     assertEnum(archive.projectType, ARCHIVE_CATEGORIES, "projectType", archive)
     assertEnum(archive.entryType, ARCHIVE_ENTRY_TYPES, "entryType", archive)
+    // Writing lives on Substack, and only Writings entries link out instead of getting a page here.
+    if (archive.platform === "Substack" && archive.category !== "Writings") {
+      throw new Error(`archives/${archive.slug} is a Substack post, so its category must be "Writings", not "${archive.category}"`)
+    }
     const project = archive.project ? projectBySlug.get(archive.project) : undefined
     if (project && archive.category !== project.category) {
       throw new Error(`archives/${archive.slug} has category "${archive.category}" but project "${archive.project}" is "${project.category}"`)

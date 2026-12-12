@@ -57,7 +57,8 @@ test("every old writing URL on this site points at Substack", async () => {
     assert.match(from, /^\/(writing|archives\/writings)(\/|$)/)
     assert.match(to, /^https:\/\/mhadimedia\.substack\.com(\/p\/[a-z0-9-]+)?$/)
   }
-  // Writing has no page here any more, so every entry needs somewhere to open.
+  // Substack posts are writing, and writing has no page here, so every entry needs somewhere to open.
+  assert.deepEqual(archives.filter(entry => entry.platform === "Substack" && entry.category !== "Writings").map(entry => entry.slug), [])
   for (const entry of archives.filter(entry => entry.category === "Writings")) {
     assert.match(entry.href ?? "", /^https:\/\//, entry.slug)
   }
