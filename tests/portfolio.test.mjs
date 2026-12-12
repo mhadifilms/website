@@ -60,11 +60,15 @@ test("the section registry and generated portfolio agree with the CMS and local 
   const sections = portfolioSections(site.description)
   assert.equal(sections.find(s => s.id === "work").path, "/work")
   assert.equal(new Set(sections.map(s => s.path)).size, sections.length)
-  assert.equal(site.role, source.role)
+  assert.ok(site.intro.trim() && site.currentWork.trim())
+  assert.equal(site.intro, source.intro)
+  assert.equal(site.currentWork, source.currentWork)
   assert.equal(site.description, source.description)
   for (const item of site.featuredWork) {
     assert.ok(!archives.some(entry => entry.slug === item.slug && entry.unlisted))
-    if (item.image.startsWith("/")) await access("public" + item.image)
+    for (const image of [item.image, ...(item.sideImages ?? [])]) {
+      if (image.startsWith("/")) await access("public" + image)
+    }
   }
   for (const photo of site.polaroids) {
     if (photo.src.startsWith("/")) await access("public" + photo.src)

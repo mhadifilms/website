@@ -9,17 +9,17 @@ export function portfolioSections(description) {
     {
       id: "work", path: "/work", label: "Work",
       title: "Selected work | Muhammad Hadi Yusufali",
-      description: "Documentary films, editing tools and visual effects projects by Muhammad Hadi Yusufali, with his notes on how he made them.",
+      description: "Experiments and projects by Muhammad Hadi Yusufali, from matching film grain to making scanned books easier to read on a phone.",
     },
     {
       id: "about", path: "/about", label: "About", canonicalPath: "/",
       title: "About Muhammad Hadi Yusufali | M Hadi",
-      description: "How making a podcast about Muslims in the West led Bay Area filmmaker and creative engineer Muhammad Hadi Yusufali to sync. labs.",
+      description: "How wanting to dub his podcast into Arabic, Spanish and Urdu got Muhammad Hadi Yusufali interested in AI and brought him to sync. labs.",
     },
     {
       id: "experiences", path: "/experiences", label: "Experience",
       title: "Experience | Muhammad Hadi Yusufali",
-      description: "Muhammad Hadi Yusufali’s work at sync. labs, Awaiten Films and Journey Tellers, and his background in editing and production.",
+      description: "Muhammad Hadi Yusufali’s work on innovation at sync. labs and his earlier work in production, at Awaiten Films and on Journey Tellers.",
     },
     {
       id: "archives", path: "/archives", label: "Archives",

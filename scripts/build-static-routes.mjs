@@ -474,9 +474,9 @@ function sectionPrerender(routePath, experiences, categoryRoutes) {
   if (routePath === "/experiences") {
     const items = [...experiences]
       .sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0))
-      .map((exp) => `<li><strong>${escapeText(exp.role)}</strong>, ${escapeText(exp.company)}${exp.summary ? ` — ${escapeText(exp.summary)}` : ""}</li>`)
+      .map((exp) => `<li id="${escapeAttr(exp.slug)}"><strong>${escapeText(exp.role)}</strong> at ${escapeText(exp.company)}${exp.summary ? `<p>${escapeText(exp.summary)}</p>` : ""}</li>`)
       .join("")
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Experiences</h1><p>Muhammad Hadi Yusufali's work across sync. labs, Journey Tellers, Awaiten Films, collaborators, and freelance filmmaking.</p><ul>${items}</ul><p><a href="/archives">Browse the archive</a></p></article></main>`
+    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Experience</h1><p>${escapeText(site.description)}</p><ul>${items}</ul><p><a href="/archives">Browse the archive</a></p></article></main>`
   }
   const section = routes.find(route => route.path === routePath)
   if (section) return renderPortfolio(section.id, routePath)

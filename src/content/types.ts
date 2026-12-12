@@ -12,7 +12,8 @@ export type PolaroidImage = {
 export type SiteConfig = {
   name: string
   shortName?: string
-  role: string
+  intro: string
+  currentWork: string
   description: string
   email: string
   bio: string
@@ -23,6 +24,7 @@ export type SiteConfig = {
     medium: string
     summary: string
     image: string
+    sideImages?: string[]
     category: ArchiveCategory
     nativePath?: string
     video?: { type: "youtube" | "file"; src: string }

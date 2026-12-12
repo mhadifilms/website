@@ -69,11 +69,9 @@ export function HomeSection() {
         <h1>Hey, I’m <span>Hadi.<svg viewBox="0 0 264 25" fill="none" aria-hidden="true">
           <path d="M3 18C57 5 170 -1 260 9C214 5 112 9 54 21" />
         </svg></span></h1>
-        <p className="intro-lead">
-          I’m a {site.role} in the Bay Area. I shoot documentaries and build tools for the parts of editing I got tired of doing by hand.
-        </p>
+        <p className="intro-lead">{site.intro}</p>
         <p className="intro-current">
-          Currently Chief of Staff at <Link to="/experiences#sync-labs">sync. labs</Link>.
+          At <Link to="/experiences#sync-labs">sync. labs</Link>, {site.currentWork}
         </p>
         <div className="intro-contact">
           <a href={`mailto:${site.email}`} className="email-link">

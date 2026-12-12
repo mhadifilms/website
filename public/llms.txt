@@ -1,6 +1,6 @@
 # mhadifilms.com
 
-> Muhammad Hadi Yusufali is a Bay Area filmmaker, creative engineer and Chief of Staff at sync. labs. He makes documentaries and builds tools for video editors.
+> Muhammad Hadi Yusufali focuses on innovation across tech, research, and creativity at sync. labs. His work spans generative video, software and storytelling.
 
 This site is the canonical profile and work archive for Muhammad Hadi Yusufali. He goes by Hadi and publishes as M Hadi. The site is organized as a single-page experience with stable section URLs.
 
@@ -9,14 +9,14 @@ Core facts:
 - Canonical site: https://mhadifilms.com/
 - Contact: hello@mhadifilms.com
 - Current role: Chief of Staff at sync. labs
-- Known for: filmmaking, digital media, storytelling, video production, Journey Tellers, Awaiten Films, and creative technology work
+- Hadi runs experiments with researchers and artists and builds prototypes to test ideas. His past work includes production at sync. labs, Awaiten Films and the Journey Tellers podcast.
 - Social identity: mhadifilms
 
 ## Primary Pages
 
 - [Home](https://mhadifilms.com/) introduces Hadi and links to his email and social profiles.
-- [Selected work](https://mhadifilms.com/work) pairs documentary and short films with tools for editing and visual effects.
-- [Writing](https://mhadifilms.com/writing) collects his essays and notes on making films and building software.
+- [Selected work](https://mhadifilms.com/work) includes onegrain, Hadi’s month of app prototypes, quire and the Crafting Magic series.
+- [Writing](https://mhadifilms.com/writing) collects his essays and notes on creativity, AI and what he’s been experimenting with.
 - [About](https://mhadifilms.com/about): Short biography, current work, creative background, and profile summary.
 - [Experiences](https://mhadifilms.com/experiences): Work history including sync. labs, Journey Tellers, Awaiten Films, selected collaborators, and freelance filmmaking.
 - [Archives](https://mhadifilms.com/archives): Writing, film, photography, podcast episodes and software.

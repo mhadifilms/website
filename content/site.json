@@ -1,10 +1,11 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "role": "filmmaker and creative engineer",
-  "description": "Muhammad Hadi Yusufali is a Bay Area filmmaker, creative engineer and Chief of Staff at sync. labs. He makes documentaries and builds tools for video editors.",
+  "intro": "I’m focused on innovation across tech, research, and creativity.",
+  "currentWork": "I help decide what we explore next in generative video and build prototypes with researchers and artists. My favorite problems are the ones we’ve gotten used to working around.",
+  "description": "Muhammad Hadi Yusufali focuses on innovation across tech, research, and creativity at sync. labs. His work spans generative video, software and storytelling.",
   "email": "hello@mhadifilms.com",
-  "bio": "My friend Ali and I started a podcast called Journey Tellers about the lives of Muslims in the West. We went to our local mosque and asked around for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to dub the show into Arabic, Spanish and Urdu. Then I saw a demo of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs.",
+  "bio": "I got into AI because I wanted to dub a podcast.\n\nMy friend Ali and I started Journey Tellers to share stories of Muslims in the West. We’d ask around at our local mosque for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to share those conversations in Arabic, Spanish and Urdu. Then I saw a video of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs. I still think about what it would take to watch one of those interviews in Urdu and forget we recorded it in English.",
   "polaroids": [
     {
       "src": "/media/polaroid-on-set.webp",
@@ -60,32 +61,36 @@
   ],
   "featuredWork": [
     {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Applied research",
+      "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
+      "summary": "When we change an actor’s lips, the new pixels can look a little too clean. I worked with our VFX artists on onegrain to put back the grain that was there in the first place."
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "An app a day",
+      "medium": "Prototyping",
+      "image": "/publishing/media/02527a02-08bf-c98b-410f-8a8e5cc903da.webp",
+      "summary": "For a month I built an app almost every day. One let me save songs I found online to Spotify. Another convinced our team to bring lip sync into Premiere Pro.",
+      "sideImages": [
+        "/publishing/media/470ae288-c894-8f4a-463f-704e33226932.webp",
+        "/publishing/media/7a0d6571-ef3b-7cdd-4072-e40eb33a8508.webp"
+      ]
+    },
+    {
+      "slug": "quire",
+      "title": "quire",
+      "medium": "Open source",
+      "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
+      "summary": "I built quire to turn scanned books into ebooks. The fun part was figuring out what to do when a sentence switches from English to Arabic and back."
+    },
+    {
       "slug": "building-homies-french-alps",
       "title": "Crafting Magic",
       "medium": "Documentary series",
       "image": "/media/crafting-magic.jpg",
-      "summary": "I joined a startup and started filming my coworkers. This is the episode where we all moved into a house in the French Alps for two weeks."
-    },
-    {
-      "slug": "the-aesthetic-look-that-filmmakers",
-      "title": "onegrain",
-      "medium": "Visual effects",
-      "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
-      "summary": "We strip out the film grain before doing visual effects. I built onegrain to put it back across a whole sequence, matching each shot to the original."
-    },
-    {
-      "slug": "dvr",
-      "title": "dvr",
-      "medium": "Open source",
-      "image": "/publishing/media/72a820f3-8ffd-23a0-cd8e-4b37aa782857.webp",
-      "summary": "I had over 200 clips that needed the same handful of clicks in DaVinci Resolve. With dvr, I can script jobs like that from the command line."
-    },
-    {
-      "slug": "we-made-movie-six-weeks",
-      "title": "Death and Life",
-      "medium": "Short film",
-      "image": "/media/death-and-life.jpg",
-      "summary": "We had six weeks to make a ten-minute short at UCLA. Two days to shoot it, then a week for me to cut it together."
+      "summary": "I started filming the people I work with at sync. labs. In this episode, we all moved into a house in the French Alps for two weeks."
     }
   ]
 }

@@ -4,10 +4,11 @@ import type { ArchiveItem, Experience, Project, SiteConfig } from "./types"
 export const site: SiteConfig = {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "role": "filmmaker and creative engineer",
-  "description": "Muhammad Hadi Yusufali is a Bay Area filmmaker, creative engineer and Chief of Staff at sync. labs. He makes documentaries and builds tools for video editors.",
+  "intro": "I’m focused on innovation across tech, research, and creativity.",
+  "currentWork": "I help decide what we explore next in generative video and build prototypes with researchers and artists. My favorite problems are the ones we’ve gotten used to working around.",
+  "description": "Muhammad Hadi Yusufali focuses on innovation across tech, research, and creativity at sync. labs. His work spans generative video, software and storytelling.",
   "email": "hello@mhadifilms.com",
-  "bio": "My friend Ali and I started a podcast called Journey Tellers about the lives of Muslims in the West. We went to our local mosque and asked around for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to dub the show into Arabic, Spanish and Urdu. Then I saw a demo of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs.",
+  "bio": "I got into AI because I wanted to dub a podcast.\n\nMy friend Ali and I started Journey Tellers to share stories of Muslims in the West. We’d ask around at our local mosque for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to share those conversations in Arabic, Spanish and Urdu. Then I saw a video of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs. I still think about what it would take to watch one of those interviews in Urdu and forget we recorded it in English.",
   "polaroids": [
     {
       "src": "/media/polaroid-on-set.webp",
@@ -63,22 +64,10 @@ export const site: SiteConfig = {
   ],
   "featuredWork": [
     {
-      "slug": "building-homies-french-alps",
-      "title": "Crafting Magic",
-      "medium": "Documentary series",
-      "summary": "I joined a startup and started filming my coworkers. This is the episode where we all moved into a house in the French Alps for two weeks.",
-      "image": "/media/crafting-magic.jpg",
-      "category": "Vlogumentaries",
-      "video": {
-        "type": "youtube",
-        "src": "https://www.youtube.com/watch?v=roBRsbM5RTM"
-      }
-    },
-    {
       "slug": "the-aesthetic-look-that-filmmakers",
       "title": "onegrain",
-      "medium": "Visual effects",
-      "summary": "We strip out the film grain before doing visual effects. I built onegrain to put it back across a whole sequence, matching each shot to the original.",
+      "medium": "Applied research",
+      "summary": "When we change an actor’s lips, the new pixels can look a little too clean. I worked with our VFX artists on onegrain to put back the grain that was there in the first place.",
       "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
       "category": "Writings",
       "nativePath": "/writing/the-aesthetic-look-that-filmmakers",
@@ -88,21 +77,37 @@ export const site: SiteConfig = {
       }
     },
     {
-      "slug": "dvr",
-      "title": "dvr",
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "An app a day",
+      "medium": "Prototyping",
+      "summary": "For a month I built an app almost every day. One let me save songs I found online to Spotify. Another convinced our team to bring lip sync into Premiere Pro.",
+      "image": "/publishing/media/02527a02-08bf-c98b-410f-8a8e5cc903da.webp",
+      "sideImages": [
+        "/publishing/media/470ae288-c894-8f4a-463f-704e33226932.webp",
+        "/publishing/media/7a0d6571-ef3b-7cdd-4072-e40eb33a8508.webp"
+      ],
+      "category": "Writings",
+      "nativePath": "/archives/writings/building-app-every-day-idk-how-code"
+    },
+    {
+      "slug": "quire",
+      "title": "quire",
       "medium": "Open source",
-      "summary": "I had over 200 clips that needed the same handful of clicks in DaVinci Resolve. With dvr, I can script jobs like that from the command line.",
-      "image": "/publishing/media/72a820f3-8ffd-23a0-cd8e-4b37aa782857.webp",
+      "summary": "I built quire to turn scanned books into ebooks. The fun part was figuring out what to do when a sentence switches from English to Arabic and back.",
+      "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
       "category": "Tools"
     },
     {
-      "slug": "we-made-movie-six-weeks",
-      "title": "Death and Life",
-      "medium": "Short film",
-      "summary": "We had six weeks to make a ten-minute short at UCLA. Two days to shoot it, then a week for me to cut it together.",
-      "image": "/media/death-and-life.jpg",
-      "category": "Writings",
-      "nativePath": "/archives/writings/we-made-movie-six-weeks"
+      "slug": "building-homies-french-alps",
+      "title": "Crafting Magic",
+      "medium": "Documentary series",
+      "summary": "I started filming the people I work with at sync. labs. In this episode, we all moved into a house in the French Alps for two weeks.",
+      "image": "/media/crafting-magic.jpg",
+      "category": "Vlogumentaries",
+      "video": {
+        "type": "youtube",
+        "src": "https://www.youtube.com/watch?v=roBRsbM5RTM"
+      }
     }
   ],
   "recentWriting": [
@@ -112,9 +117,9 @@ export const site: SiteConfig = {
       "date": "2026-08-09T18:33:45.284Z"
     },
     {
-      "path": "/archives/writings/building-app-every-day-idk-how-code",
-      "title": "building an app every day but idk how to code...",
-      "date": "2025-12-26T16:16:41.991Z"
+      "path": "/archives/writings/we-made-movie-six-weeks",
+      "title": "we made a movie in six weeks.",
+      "date": "2025-09-26T00:31:46.896Z"
     },
     {
       "path": "/archives/writings/know-what-you-want-learn-what-you",
@@ -133,12 +138,12 @@ export const experiences = [
     "role": "Chief of Staff",
     "location": "San Francisco, CA",
     "dateStart": "2023-08-01",
-    "summary": "I joined sync. labs in 2023 as a growth intern, went on to lead production, and became Chief of Staff in February 2026.",
+    "summary": "I work across research, engineering and production. A big part of my job is figuring out which of our prototypes to keep working on and which ones to let go.",
     "href": "https://sync.so",
     "visitLabel": "Visit sync. labs",
     "logo": "/media/logo-sync-labs.webp",
     "logoFit": "contain",
-    "html": "<p>One problem we kept running into was film grain. If you change someone’s mouth in a shot, you have to make sure the texture of the new pixels matches the rest of their face. Then you have to do that again for every shot in the movie.</p>\n<p>I worked with our VFX artists on <a href=\"/writing/the-aesthetic-look-that-filmmakers\">onegrain</a>, a tool that lets us do that across a whole sequence.</p>\n<ul>\n<li>Chief of Staff, February 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
+    "html": "<p>I’m especially interested in the problems we’re likely to run into six months from now.</p>\n<p>I wanted editors to be able to lip sync a shot without leaving Premiere Pro. I spent over a month building <a href=\"/archives/writings/building-app-every-day-idk-how-code\">a working prototype</a>. It took our product team a few days to rebuild it.</p>\n<p>With <a href=\"/writing/the-aesthetic-look-that-filmmakers\">onegrain</a>, the test is different. Can you tell which part of a shot we changed? I work with our VFX artists to figure out where the texture gives it away.</p>\n<ul>\n<li>Chief of Staff, February 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
   },
   {
     "title": "Co-Founder at Awaiten Films",
@@ -468,14 +473,14 @@ export const archives: ArchiveItem[] = [
     "format": "tool",
     "entryType": "Tool",
     "title": "quire",
-    "dek": "A reflowable-EPUB pipeline for image-heavy or garbled PDFs.",
+    "dek": "From a scanned page to an ebook you can read on your phone.",
     "date": "2026-05-11",
     "href": "https://github.com/mhadifilms/quire",
-    "image": "https://opengraph.githubassets.com/1/mhadifilms/quire",
-    "summary": "A reflowable-EPUB pipeline for image-heavy or garbled PDFs.",
+    "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
+    "summary": "I built quire to turn scanned books into ebooks, including ones where the text switches between languages in the middle of a sentence.",
     "projectType": "Tools",
     "seoTitle": "quire | Archives | M Hadi",
-    "seoDescription": "A reflowable-EPUB pipeline for image-heavy or garbled PDFs."
+    "seoDescription": "I built quire to turn scanned books into ebooks, including ones where the text switches between languages in the middle of a sentence."
   },
   {
     "slug": "cropaway",

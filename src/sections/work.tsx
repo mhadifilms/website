@@ -13,6 +13,15 @@ function ProjectImage({ item }: { item: typeof site.featuredWork[number] }) {
     if (watching) video.current?.focus({ preventScroll: true })
   }, [watching])
   const poster = <img src={item.image} alt="" width={1200} height={675} loading="lazy" />
+  if (!item.video && item.sideImages?.length === 2) {
+    return (
+      <div className="project-image project-screens">
+        <img src={item.sideImages[0]} alt="" loading="lazy" />
+        {poster}
+        <img src={item.sideImages[1]} alt="" loading="lazy" />
+      </div>
+    )
+  }
   if (!item.video) return <div className="project-image">{poster}</div>
 
   const youtube = item.video.type === "youtube"

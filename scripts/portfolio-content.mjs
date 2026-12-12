@@ -26,8 +26,8 @@ export function portfolioContent(site, archives, { posts, managedPaths }) {
   const featuredWork = (site.featuredWork ?? []).flatMap(pick => {
     const entry = entries.get(pick.slug)
     if (!entry) return []
-    const { slug, title, medium, summary, image } = pick
-    return [{ slug, title, medium, summary, image, ...entry }]
+    const { slug, title, medium, summary, image, sideImages } = pick
+    return [{ slug, title, medium, summary, image, sideImages, ...entry }]
   })
   const recentWriting = posts
     .filter(post => !featuredWork.some(item => item.nativePath === post.path))

@@ -264,6 +264,22 @@ html:has(.portfolio) { scroll-behavior: auto; }
   object-fit: cover;
   transition: transform .45s cubic-bezier(.25,.65,.35,1);
 }
+.project-screens {
+  display: grid;
+  grid-template-columns: 46% 36% 46%;
+  grid-template-rows: 100%;
+  justify-content: center;
+  gap: 3%;
+  padding-top: 7%;
+  background: #c7d8e9;
+}
+.project-screens img {
+  border-radius: 4% / 3%;
+  object-position: top;
+  box-shadow: 0 2px 18px #101c2633;
+}
+.project-screens img:first-child { margin-top: 8%; rotate: -7deg; }
+.project-screens img:last-child { margin-top: 17%; rotate: 7deg; }
 .project-image[hidden] { display: none; }
 .project-image:is(a, button), video.project-image { z-index: 1; }
 .project-play {
