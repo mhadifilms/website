@@ -5,7 +5,6 @@ dist-ssr
 .env
 .env.*
 !.env.example
-!.env.cms.example
 *.local
 
 # TypeScript and Vite caches
@@ -32,7 +31,6 @@ lerna-debug.log*
 *.sln
 *.sw?
 
-# Private publishing data and browser reports
-.cms-data/
+# Browser reports
 playwright-report/
 test-results/

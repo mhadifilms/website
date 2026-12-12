@@ -1,23 +1,152 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "role": "Creative Technologist & Producer",
-  "description": "Writing my story as you read it. A creator experimenting across many mediums at the intersection of tech and creativity.",
+  "intro": "I work on innovation across tech, research and creativity. Right now I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
+  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I’m a creator experimenting across many mediums at the intersection of tech and creativity. With over 8 years of experience in digital media, I’m currently Chief of Staff at sync. labs, where we’re building technology to modify humans in video.\n\nI've had the privilege of learning from the world's top creatives including UCLA professors and Emmy-winning filmmakers, allowing my contribution to hundreds of projects gaining 1M+ views and international recognition.",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
   "polaroids": [
-    { "src": "/media/polaroid-on-set.webp", "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors", "caption": "on set" },
-    { "src": "/media/polaroid-beach.webp", "alt": "Muhammad Hadi Yusufali filming at sunset on a beach", "caption": "golden hour" },
-    { "src": "/media/polaroid-mountains.webp", "alt": "Muhammad Hadi Yusufali photographing a mountain landscape", "caption": "the lens" },
-    { "src": "/media/polaroid-podcast.webp", "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio", "caption": "journey tellers" },
-    { "src": "/media/polaroid-camera.webp", "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone", "caption": "behind camera" }
+    {
+      "src": "/media/hadi.jpg",
+      "alt": "Muhammad Hadi Yusufali smiling in warm light",
+      "caption": "me :)"
+    },
+    {
+      "src": "/media/alps-ridge.jpg",
+      "alt": "Friends on a rocky ridge in the French Alps",
+      "caption": "the Alps"
+    },
+    {
+      "src": "/media/death-and-life.jpg",
+      "alt": "A blue-lit scene on a monitor on the set of Death and Life",
+      "caption": "on set"
+    },
+    {
+      "src": "/media/tanzania-crossing.jpg",
+      "alt": "Zebras taking their time crossing a dirt road in Tanzania",
+      "caption": "rush hour"
+    },
+    {
+      "src": "/media/rooftop.jpg",
+      "alt": "Two silhouettes watching the sun set between buildings",
+      "caption": "rooftop"
+    }
   ],
   "socials": [
-    { "label": "Substack", "href": "https://mhadimedia.substack.com" },
-    { "label": "YouTube", "href": "https://www.youtube.com/@mhadifilms" },
-    { "label": "Instagram", "href": "https://www.instagram.com/mhadifilms" },
-    { "label": "Twitter", "href": "https://x.com/mhadifilms" },
-    { "label": "Linkedin", "href": "https://www.linkedin.com/in/mhadifilms" },
-    { "label": "GitHub", "href": "https://github.com/mhadifilms" }
+    {
+      "label": "Substack",
+      "href": "https://mhadimedia.substack.com"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@mhadifilms"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mhadifilms"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://x.com/mhadifilms"
+    },
+    {
+      "label": "Linkedin",
+      "href": "https://www.linkedin.com/in/mhadifilms"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/mhadifilms"
+    }
+  ],
+  "featuredWork": [
+    {
+      "slug": "sync-productions",
+      "title": "sync. productions",
+      "medium": "Production",
+      "image": "/media/work/sync-productions.jpg",
+      "summary": "The team inside sync. labs that takes our models into film and TV. It started as two of us cutting demos by hand. I built the workflow and the team around it."
+    },
+    {
+      "slug": "how-we-built-worlds-first-human-editing-tool",
+      "title": "react-1",
+      "medium": "AI research",
+      "image": "/media/work/react-1.jpg",
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it."
+    },
+    {
+      "slug": "building-homies-french-alps",
+      "title": "Crafting Magic",
+      "medium": "Documentary series",
+      "image": "/media/work/crafting-magic.jpg",
+      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps."
+    },
+    {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Research",
+      "image": "/media/work/onegrain.jpg",
+      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them."
+    },
+    {
+      "title": "Creative Chaos",
+      "medium": "Writing",
+      "image": "/media/work/creative-chaos.jpg",
+      "href": "https://mhadimedia.substack.com",
+      "summary": "My Substack. Essays about building, filmmaking and figuring things out as I go."
+    },
+    {
+      "title": "Awaiten Films",
+      "medium": "Film company",
+      "image": "/media/work/awaiten.jpg",
+      "href": "https://awaiten.com",
+      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community."
+    },
+    {
+      "slug": "started-podcast-share-stories",
+      "title": "Journey Tellers",
+      "medium": "Podcast",
+      "image": "/media/work/journey-tellers.jpg",
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do."
+    },
+    {
+      "slug": "we-made-movie-six-weeks",
+      "title": "Death and Life",
+      "medium": "Short film",
+      "image": "/media/work/death-and-life.jpg",
+      "summary": "A short film we made in six weeks at UCLA. I was the editor."
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "sync. for Premiere",
+      "medium": "Prototype",
+      "image": "/media/work/premiere.jpg",
+      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days."
+    },
+    {
+      "slug": "rowmates",
+      "title": "rowmates",
+      "medium": "Web app",
+      "image": "/media/work/rowmates.jpg",
+      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back."
+    },
+    {
+      "slug": "streets-of-new-york",
+      "title": "Streets of New York",
+      "medium": "Photography",
+      "image": "/media/work/new-york.jpg",
+      "summary": "Street photography from a trip to New York."
+    },
+    {
+      "slug": "coglayer",
+      "title": "coglayer",
+      "medium": "Product design",
+      "image": "/media/work/coglayer.jpg",
+      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users."
+    }
+  ],
+  "writingPicks": [
+    "master-of-my-prompt-master-of-the-universe",
+    "just-rented-seven-electric-scooters-one-day",
+    "living-berkeley-rejected-student"
   ]
 }

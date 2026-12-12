@@ -6,15 +6,17 @@ project: "journey-tellers"
 format: "video"
 entryType: "Video"
 title: "We Spent a Week Exploring Tanzania"
-dek: "A few months ago, I had the chance to travel to Tanzania with friends for a week."
+dek: "A week in Tanzania for a friend’s wedding."
 date: "2025-09-27"
 href: "https://www.youtube.com/watch?v=Vy6LJhDH3Bk"
 image: "https://i.ytimg.com/vi/Vy6LJhDH3Bk/sddefault.jpg"
-summary: "A few months ago, I had the chance to travel to Tanzania with friends for a week. Join us we chill with lions, swim with dolphins, visit one of the biggest..."
+summary: "We went to Tanzania for a wedding and spent the week exploring with friends."
 role: "Director & Editor"
 featured: true
 ---
 
-A few months ago, I had the chance to travel to Tanzania with friends for a week. Join us we chill with lions, swim with dolphins, visit one of the biggest schools, and celebrate a friend's wedding together. Stay up to date on
+A friend of ours was getting married in Tanzania. We made a week of it, went on safari, swam with dolphins and somehow found time to film the whole thing.
 
-[Watch on YouTube](https://www.youtube.com/watch?v=Vy6LJhDH3Bk)
+[Watch the film on YouTube](https://www.youtube.com/watch?v=Vy6LJhDH3Bk)
+
+[Photos from the trip](/archives/photography/frames-from-tanzania)

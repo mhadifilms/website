@@ -12,11 +12,23 @@ export type PolaroidImage = {
 export type SiteConfig = {
   name: string
   shortName?: string
-  role: string
+  /** Paragraphs separated by a blank line. */
+  intro: string
   description: string
   email: string
   bio: string
   polaroids?: PolaroidImage[]
+  /** Archive picks have a slug. External highlights and Substack writing have an href. */
+  featuredWork: {
+    slug?: string
+    title: string
+    medium: string
+    summary: string
+    image: string
+    category?: ArchiveCategory
+    href?: string
+  }[]
+  selectedWriting: { title: string; href: string; date: string }[]
   socials: SocialLink[]
 }
 
@@ -34,11 +46,6 @@ export type Experience = {
   href?: string
   visitLabel?: string
   logo?: string
-  /**
-   * How the logo sits in the polaroid frame. "contain" keeps the artwork
-   * uncropped and fills the gaps with a color sampled from the logo itself;
-   * "cover" (default) crops to fill like a photo.
-   */
   logoFit?: "contain" | "cover"
   media?: ExperienceMedia[]
   html: string
@@ -64,6 +71,7 @@ export type ArchiveFormat =
   | "commercial"
   | "photo-set"
   | "tool"
+  | "team"
 
 export type Project = {
   slug: string
@@ -84,7 +92,6 @@ export type Project = {
 }
 
 export type ArchiveItem = {
-  nativePath?: string
   slug: string
   platform: ArchivePlatform
   category: ArchiveCategory

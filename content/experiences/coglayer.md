@@ -6,18 +6,11 @@ company: coglayer
 role: Chief Marketing Officer
 dateStart: "2023-03-01"
 dateEnd: "2024-01-01"
-summary: Helped build and scale coglayer from an early product into a learning tool with 35,000 users while shaping product, positioning, and launch motion.
+summary: We built a learning tool that grew to 35,000 users. We called it training wheels for your brain.
 href: https://worthy-chart-537025.framer.app/
 visitLabel: View prototype
 logo: /media/logo-coglayer.webp
 logoFit: contain
 ---
 
-coglayer was a product and growth chapter: part positioning, part product management, and part figuring out what students and users actually needed from a tool that called itself training wheels for your brain.
-
-Highlights:
-
-- Helped build and scale from 0 to 35,000 users.
-- Worked across product management, project management, beta testing, marketing, and SEO.
-- Redesigned the initial UI prototype around floating cards and interactive questions so the interface could adapt to the user instead of feeling like a static lesson page.
-- Helped translate the product idea into clearer messaging, feedback loops, and launch motion.
+I redesigned the first prototype around floating cards. As you answered questions, the lesson could change based on what you already knew. I also worked on beta testing, marketing and SEO.

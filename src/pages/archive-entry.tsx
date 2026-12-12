@@ -67,6 +67,7 @@ export default function ArchiveEntryPage() {
   }, [item])
 
   if (!item) return <NotFoundPage />
+  if (item.category === "Writings") return <OpenOnSubstack href={item.href} />
   if (item.category === "Photography") return <PhotographyEntry item={item} bodyHtml={bodyHtml} pathname={location.pathname} />
 
   const project = projects.find((candidate) => candidate.slug === item.project)
@@ -269,5 +270,15 @@ function ArchiveArtifact({ item }: { item: ArchiveItem }) {
         {archiveFormatLabel(item.format)} · {item.platform}
       </figcaption>
     </figure>
+  )
+}
+
+// Writing is published on Substack. An old link to its archive page opens the post there.
+function OpenOnSubstack({ href }: { href: string }) {
+  useEffect(() => window.location.replace(href), [href])
+  return (
+    <main id="content" className="grid min-h-svh place-items-center p-8 text-center">
+      <p>Opening <a href={href}>this post on Substack</a>…</p>
+    </main>
   )
 }

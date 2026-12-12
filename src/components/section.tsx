@@ -1,49 +1,24 @@
-import { useEffect, useRef } from "react"
-import type { ReactNode } from "react"
-
-import { useSectionContext } from "@/hooks/section-context"
-import { cn } from "@/lib/utils"
+import type { ReactNode, Ref } from "react"
 
 type SectionProps = {
+  ref?: Ref<HTMLElement>
   id: string
-  label?: string
+  label: string
   className?: string
-  innerClassName?: string
   children: ReactNode
-  as?: "section" | "article" | "main"
 }
 
-export function Section({
-  id,
-  label,
-  className,
-  innerClassName,
-  children,
-  as: As = "section",
-}: SectionProps) {
-  const ctx = useSectionContext()
-  const ref = useRef<HTMLElement | null>(null)
-
-  useEffect(() => {
-    if (!ctx) return
-    ctx.register(id, ref.current)
-    return () => ctx.register(id, null)
-  }, [ctx, id])
-
+export function Section({ ref, id, label, className, children }: SectionProps) {
   return (
-    <As
-      ref={(node) => {
-        ref.current = node as HTMLElement | null
-      }}
+    <section
+      ref={ref}
       id={id}
       data-section-id={id}
+      tabIndex={-1}
       aria-label={label}
-      className={cn(
-        "relative flex min-h-svh w-full flex-col",
-        className,
-      )}
+      className={className}
     >
-      <div className={cn("relative flex w-full flex-1 flex-col", innerClassName)}>{children}</div>
-    </As>
+      {children}
+    </section>
   )
 }

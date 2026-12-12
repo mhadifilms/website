@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react"
-import { ArticleMedia } from "@/cms/article-media"
+import { ArticleMedia } from "@/components/article-media"
 import type { ArchiveItem } from "@/content/types"
-import "@/cms/cms.css"
+import "@/components/article-media.css"
 import "./photo-gallery.css"
 
 const escape = (value: string) => value.replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!)

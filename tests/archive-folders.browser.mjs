@@ -1,4 +1,4 @@
-/* global scrollY, getComputedStyle, document, innerWidth */
+/* global getComputedStyle, document, innerWidth */
 import {chromium, expect} from '@playwright/test'
 const base=process.env.ARCHIVE_TEST_URL || 'http://127.0.0.1:5199'
 const browser=await chromium.launch({channel:'chrome',headless:true})
@@ -24,11 +24,10 @@ try {
   const titles=await folder.locator('h4').allTextContents()
   expect(titles).toEqual([...titles].sort((a,b)=>a.localeCompare(b)))
   await search.fill('master of my prompt')
+  // Writing lives on Substack, so entries open there in a new tab.
   const article=folder.locator('.archive-library-entry').first()
-  await article.click()
-  await expect(page.locator('.native-post h1')).toBeVisible()
-  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeLessThan(3)
-  await page.goBack()
+  await expect(article).toHaveAttribute('href',/^https:\/\/mhadimedia\.substack\.com\/p\//)
+  await expect(article).toHaveAttribute('target','_blank')
   await expect(page.locator('.archive-library input')).toHaveValue('master of my prompt')
   await expect(page.locator('.archive-library-sort select')).toHaveValue('title')
   await page.getByRole('button',{name:'Clear filters'}).click()
@@ -50,7 +49,7 @@ try {
   await expect(page.locator('.archive-library h3')).toHaveText('Writings')
   await expect.poll(()=>page.locator('.archive-library').evaluate(el=>Math.abs(el.getBoundingClientRect().top-32))).toBeLessThan(8)
   await page.screenshot({path:`/private/tmp/archive-final-${width}.png`})
-  console.log(`${width}px: deep link, search, sorting, article/back, focus, collections, readability, and width passed`)
+  console.log(`${width}px: deep link, search, sorting, Substack links, focus, collections, readability, and width passed`)
   await context.close()
  }
 } finally {await browser.close()}

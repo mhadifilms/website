@@ -5,6 +5,7 @@ import { BrowserRouter } from "react-router-dom"
 
 import App from "@/App"
 import "@/index.css"
+import "@/pages/site.css"
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

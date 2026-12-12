@@ -1,10 +1,9 @@
-import { POST_REDIRECTS } from "../shared/post-redirects.js"
+import { runnerImport } from "vite"
+import { portfolioSections } from "../shared/portfolio-sections.js"
 import fs from "node:fs/promises"
 import path from "node:path"
-import { buildPostSocialImages } from "./post-social-images.mjs"
 import matter from "gray-matter"
 import { marked } from "marked"
-import {loadPublication,publicationRoute,writingIndexRoute} from "./publishing-routes.mjs"
 
 const root = process.cwd()
 const distDir = path.join(root, "dist")
@@ -20,37 +19,14 @@ marked.use({
   breaks: false,
 })
 
-const routes = [
-  {
-    path: "/",
-    output: "index.html",
-    title: "Muhammad Hadi Yusufali | M Hadi",
-    description:
-      "Writing my story as you read it. A creator experimenting across many mediums at the intersection of tech and creativity.",
-  },
-  {
-    path: "/about",
-    canonicalPath: "/",
-    output: "about/index.html",
-    title: "About Muhammad Hadi Yusufali | M Hadi",
-    description:
-      "Learn about Muhammad Hadi Yusufali, a creator and filmmaker working across storytelling, video production, creative technology, and digital media.",
-  },
-  {
-    path: "/experiences",
-    output: "experiences/index.html",
-    title: "Experiences | Muhammad Hadi Yusufali",
-    description:
-      "Explore Muhammad Hadi Yusufali's work across sync. labs, Journey Tellers, Awaiten Films, selected collaborators, and freelance filmmaking.",
-  },
-  {
-    path: "/archives",
-    output: "archives/index.html",
-    title: "Archives | Muhammad Hadi Yusufali",
-    description:
-      "Selected public posts and creative work from Muhammad Hadi Yusufali across writings, vlogumentaries, films, the Journey Tellers Podcast, and creative tools.",
-  },
-]
+const site = JSON.parse(await fs.readFile(path.join(contentDir, "site.json"), "utf8"))
+const routes = portfolioSections(site.description).map(section => ({
+  ...section,
+  output: section.path === "/" ? "index.html" : `${section.path.slice(1)}/index.html`,
+}))
+const { module: { renderPortfolio } } = await runnerImport("./src/pages/static-portfolio.tsx", {
+  resolve: { alias: { "@": path.join(root, "src") } },
+})
 
 const fallbackRoute = {
   path: "/404.html",
@@ -59,7 +35,7 @@ const fallbackRoute = {
   description: "This page could not be found. Return to Muhammad Hadi Yusufali's portfolio and creative archive.",
   noindex: true,
   notFound: true,
-  prerenderHtml: `<main data-static-not-found style="min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;background:#fffff6;padding:32px;text-align:center;font-family:Raleway,Arial,sans-serif"><a href="/" style="font-weight:500">M Hadi</a><p>404</p><h1 style="font-size:24px;font-weight:500">Page not found</h1><img src="/media/figma-macintosh.svg" alt="A Macintosh computer" width="320" height="313" style="max-width:100%;height:auto"><p>Open a disk</p><nav aria-label="Find a page" style="display:flex;gap:32px"><a href="/">Home</a><a href="/archives">Archives</a><a href="/writing">Writing</a></nav></main>`,
+  prerenderHtml: `<main data-static-not-found style="min-height:100svh;display:grid;place-content:center;justify-items:center;gap:24px;background:#fffff6;padding:32px;text-align:center;font-family:Raleway,Arial,sans-serif"><a href="/" style="font-weight:500">M Hadi</a><p>404</p><h1 style="font-size:24px;font-weight:500">Page not found</h1><img src="/media/figma-macintosh.svg" alt="A Macintosh computer" width="320" height="313" style="max-width:100%;height:auto"><p>Open a disk</p><nav aria-label="Find a page" style="display:flex;gap:32px"><a href="/">Home</a><a href="/archives">Archives</a><a href="https://mhadimedia.substack.com">Writing</a></nav></main>`,
 }
 
 const CATEGORY_SLUGS = {
@@ -136,7 +112,12 @@ function categoryPath(category) {
 }
 
 function archivePath(item) {
-  return item.nativePath || `/archives/${CATEGORY_SLUGS[item.category]}/${item.slug}`
+  return `/archives/${CATEGORY_SLUGS[item.category]}/${item.slug}`
+}
+
+// Writing opens on Substack. Everything else links to its page in the archive.
+function entryHref(item) {
+  return item.category === "Writings" ? item.href : archivePath(item)
 }
 
 function absoluteAsset(value) {
@@ -175,6 +156,7 @@ function escapeText(value) {
 }
 
 function canonicalFor(routePath) {
+  if (/^https?:\/\//.test(routePath)) return routePath
   return `${SITE_URL}${routePath === "/" ? "/" : routePath}`
 }
 
@@ -243,7 +225,7 @@ function routeHtml(template, route) {
   let html = template
 
   html = setTitle(html, route.title)
-  html = setLink(html, "canonical", route.noindex && !route.unlisted ? SITE_URL : canonical)
+  html = setLink(html, "canonical", route.noindex && !route.unlisted && !route.redirectTo ? SITE_URL : canonical)
   html = setMetaName(html, "description", route.description)
   html = setMetaName(html, "robots", robots)
   html = setMetaName(html, "googlebot", robots)
@@ -251,7 +233,7 @@ function routeHtml(template, route) {
   html = setMetaProperty(html, "og:type", route.ogType ?? "website")
   html = setMetaProperty(html, "og:title", route.socialTitle ?? route.title)
   html = setMetaProperty(html, "og:description", route.socialDescription ?? route.description)
-  html = setMetaProperty(html, "og:url", route.noindex && !route.unlisted ? SITE_URL : canonical)
+  html = setMetaProperty(html, "og:url", route.noindex && !route.unlisted && !route.redirectTo ? SITE_URL : canonical)
   html = setMetaProperty(html, "og:image", image)
   html = setMetaProperty(html, "og:image:secure_url", image)
   html = setMetaProperty(html, "og:image:type", route.socialImage ? "image/jpeg" : route.imageType ?? "image/png")
@@ -263,7 +245,7 @@ function routeHtml(template, route) {
   html = setMetaName(html, "twitter:image", image)
   html = setMetaName(html, "twitter:image:alt", imageAlt)
   html = injectBeforeHead(html, extraMetaTags(route))
-  if (route.redirectTo) html = injectBeforeHead(html, `<meta http-equiv="refresh" content="0;url=${escapeAttr(route.redirectTo)}/" />`)
+  if (route.redirectTo) html = injectBeforeHead(html, `<meta http-equiv="refresh" content="0;url=${escapeAttr(route.redirectTo)}" />`)
   html = injectJsonLd(html, route)
   html = injectPrerenderedRoot(html, route)
   if (route.notFound) {
@@ -339,7 +321,7 @@ function seriesLinksHtml(item, siblings) {
   const others = siblings.filter((s) => s.slug !== item.slug).slice(0, 6)
   if (others.length === 0) return ""
   const links = others
-    .map((s) => `<li><a href="${escapeAttr(archivePath(s))}">${escapeText(s.title)}</a></li>`)
+    .map((s) => `<li><a href="${escapeAttr(entryHref(s))}">${escapeText(s.title)}</a></li>`)
     .join("")
   return `<nav aria-label="More in this series"><h2>More in this series</h2><ul>${links}</ul></nav>`
 }
@@ -435,7 +417,7 @@ function categoryRoute(category, entries, projectBySlug) {
       const project = projectBySlug.get(key)
       const heading = project?.title ?? "Selected work"
       const lis = items
-        .map((entry) => `<li><a href="${escapeAttr(archivePath(entry))}">${escapeText(entry.title)}</a>${entry.dek ? ` — ${escapeText(entry.dek)}` : ""}</li>`)
+        .map((entry) => `<li><a href="${escapeAttr(entryHref(entry))}">${escapeText(entry.title)}</a>${entry.dek ? ` — ${escapeText(entry.dek)}` : ""}</li>`)
         .join("")
       return `<section><h2>${escapeText(heading)}</h2>${project?.summary ? `<p>${escapeText(project.summary)}</p>` : ""}<ul>${lis}</ul></section>`
     })
@@ -458,7 +440,7 @@ function categoryRoute(category, entries, projectBySlug) {
       itemListElement: sorted.map((entry, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        url: canonicalFor(archivePath(entry)),
+        url: entry.category === "Writings" ? entry.href : canonicalFor(archivePath(entry)),
         name: entry.title,
       })),
     },
@@ -490,18 +472,17 @@ function sectionPrerender(routePath, experiences, categoryRoutes) {
     const links = categoryRoutes
       .map((route) => `<li><a href="${escapeAttr(route.path)}">${escapeText(route.title)}</a> — ${escapeText(route.description)}</li>`)
       .join("")
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Archives</h1><p>Being a creative means experimenting across formats. This is the working archive — writings, vlogumentaries, films, the Journey Tellers Podcast, and creative tools.</p><nav aria-label="Archive categories"><ul>${links}</ul></nav></article></main>`
+    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Archives</h1><p>Browse my films, writing, photographs, podcast episodes and tools.</p><nav aria-label="Archive categories"><ul>${links}</ul></nav></article></main>`
   }
   if (routePath === "/experiences") {
     const items = [...experiences]
       .sort((a, b) => Number(a.order ?? 0) - Number(b.order ?? 0))
-      .map((exp) => `<li><strong>${escapeText(exp.role)}</strong>, ${escapeText(exp.company)}${exp.summary ? ` — ${escapeText(exp.summary)}` : ""}</li>`)
+      .map((exp) => `<li id="${escapeAttr(exp.slug)}"><strong>${escapeText(exp.role)}</strong> at ${escapeText(exp.company)}${exp.summary ? `<p>${escapeText(exp.summary)}</p>` : ""}</li>`)
       .join("")
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Experiences</h1><p>Muhammad Hadi Yusufali's work across sync. labs, Journey Tellers, Awaiten Films, collaborators, and freelance filmmaking.</p><ul>${items}</ul><p><a href="/archives">Browse the archive</a></p></article></main>`
+    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Experience</h1><p>${escapeText(site.description)}</p><ul>${items}</ul><p><a href="/archives">Browse the archive</a></p></article></main>`
   }
-  if (routePath === "/about" || routePath === "/") {
-    return `<main class="bg-background text-foreground"><article style="max-width:1040px;margin:0 auto;padding:56px 24px"><h1>Muhammad Hadi Yusufali</h1><p>M Hadi is a filmmaker and creator experimenting across many mediums at the intersection of tech and creativity. He is Chief of Staff at sync. labs and works across filmmaking, storytelling, video production, podcasting, and creative technology.</p><nav aria-label="Primary sections"><a href="/about">About</a> · <a href="/experiences">Experiences</a> · <a href="/archives">Archives</a></nav></article></main>`
-  }
+  const section = routes.find(route => route.path === routePath)
+  if (section) return renderPortfolio(section.id, routePath)
   return undefined
 }
 
@@ -544,33 +525,27 @@ const template = await fs.readFile(path.join(distDir, "index.html"), "utf8")
 const projects = await readCollection("projects")
 const projectBySlug = new Map(projects.map((project) => [project.slug, project]))
 const experiences = await readCollection("experiences")
-const publication = await loadPublication(root)
 const archives = (await readCollection("archives"))
-  .filter(item => !publication.managedPaths.includes(archivePath(item)))
   .filter((item) => item.category && CATEGORY_SLUGS[item.category])
   .sort((a, b) => new Date(b.date ?? 0) - new Date(a.date ?? 0))
+// Writing lives on Substack, so only the rest of the archive gets pages here.
+const archivePages = archives.filter((item) => item.category !== "Writings")
 
-const nativeEntries = publication.posts.map(post => ({
-  slug: post.path.split('/').pop(), nativePath: post.path, category: 'Writings',
-  project: 'creative-chaos', title: post.snapshot.title, dek: post.snapshot.subtitle,
-  date: post.snapshot.date, image: post.snapshot.cover, format: post.snapshot.format,
-  platform: 'Website', href: post.path, html: post.snapshot.html,
-}))
 // Series siblings for "more in this series" internal links.
 const siblingsByProject = new Map()
-for (const item of archives.filter(item => !item.unlisted)) {
+for (const item of archivePages.filter(item => !item.unlisted)) {
   const key = item.project ?? "_loose"
   if (!siblingsByProject.has(key)) siblingsByProject.set(key, [])
   siblingsByProject.get(key).push(item)
 }
 
-const archiveRoutes = archives.map((item) =>
+const archiveRoutes = archivePages.map((item) =>
   archiveRoute(item, projectBySlug.get(item.project), siblingsByProject.get(item.project ?? "_loose") ?? []),
 )
 
 // Category hub pages (only categories that actually have entries).
 const entriesByCategory = new Map()
-for (const item of [...archives, ...nativeEntries].filter(item => !item.unlisted)) {
+for (const item of archives.filter(item => !item.unlisted)) {
   if (!entriesByCategory.has(item.category)) entriesByCategory.set(item.category, [])
   entriesByCategory.get(item.category).push(item)
 }
@@ -583,15 +558,23 @@ for (const route of routes) {
   route.prerenderHtml = sectionPrerender(route.path, experiences, categoryRoutes)
 }
 
-await buildPostSocialImages(publication.posts, distDir)
-const nativeRoutes = publication.posts.map(post => publicationRoute(post, SITE_URL, publication.posts))
-const redirectRoutes = Object.entries(POST_REDIRECTS).flatMap(([from, to]) => {
-  const target = nativeRoutes.find(route => route.path === to)
-  if (!target) return []
-  return [{...target, path:from, output:`${from.slice(1)}/index.html`, redirectTo:to}]
-})
-const withdrawnRoutes = publication.managedPaths.filter(p => !redirectRoutes.some(route => route.path === p)).filter(p => !publication.posts.some(post => post.path === p)).map(p => ({path:p,output:`${p.slice(1)}/index.html`,title:"Article unavailable | M Hadi",description:"This article is no longer published.",noindex:true,prerenderHtml:'<main><h1>This article is no longer published.</h1><a href="/writing">Browse the writing archive</a></main>'}))
-const allRoutes = [...routes, ...categoryRoutes, ...archiveRoutes, ...nativeRoutes, writingIndexRoute(publication.posts), ...withdrawnRoutes, ...redirectRoutes]
+// Old links to writing on this site, from the retired reader and from
+// archive pages, open the same post on Substack.
+const writingRedirects = JSON.parse(await fs.readFile(path.join(root, "content", "writing-redirects.json"), "utf8"))
+for (const item of archives.filter((item) => item.category === "Writings")) {
+  writingRedirects[archivePath(item)] ??= item.href
+}
+const redirectRoutes = Object.entries(writingRedirects).map(([from, to]) => ({
+  path: from,
+  output: `${from.slice(1)}/index.html`,
+  canonicalPath: to,
+  title: "Opening on Substack | M Hadi",
+  description: "This post is on Muhammad Hadi Yusufali's Substack, Creative Chaos.",
+  noindex: true,
+  redirectTo: to,
+  prerenderHtml: `<main><p>Opening <a href="${escapeAttr(to)}">this post on Substack</a>…</p></main>`,
+}))
+const allRoutes = [...routes, ...categoryRoutes, ...archiveRoutes, ...redirectRoutes]
 for (const route of allRoutes) {
   await writeRoute(template, route)
 }

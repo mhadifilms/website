@@ -7,17 +7,11 @@ role: Founder, Host & Producer
 location: San Francisco Bay Area
 dateStart: "2023-01-01"
 dateEnd: "2025-01-01"
-summary: Built and hosted a long-form podcast with Ali Almathkur about real people, hard-earned lessons, and the story of the Muslim West.
+summary: We interviewed Muslims in the West about how they ended up doing what they do.
 href: https://awaiten.com/podcast/
 visitLabel: Visit Journey Tellers
 logo: /media/logo-journey-tellers.webp
 logoFit: contain
 ---
 
-Journey Tellers started as a way to have slower, better conversations than social media usually allows. I co-hosted with [Ali Almathkur](https://youtube.com/@alialmathkur/) and worked across guest research, interview prep, production, editing, and distribution.
-
-Highlights:
-
-- Hosted founders, community builders, creatives, and people with stories that deserved more time.
-- Produced episodes for YouTube and major podcast platforms.
-- Used the show as a way to practice listening, pacing, and long-form narrative.
+My co-host [Ali Almathkur](https://youtube.com/@alialmathkur/) and I found guests and prepared for each conversation. I also filmed and edited the episodes for YouTube and podcast platforms.

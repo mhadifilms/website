@@ -7,7 +7,7 @@ export const DEFAULT_SOCIAL_IMAGE_ALT =
 export type PageMeta = {
   title: string
   description: string
-  /** Path used for canonical + og:url, e.g. "/archives/writings/some-post". */
+  /** Path used for canonical + og:url, e.g. "/archives/photography/some-set". */
   canonicalPath: string
   socialTitle?: string
   socialDescription?: string

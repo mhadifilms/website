@@ -1,13 +1,13 @@
 ---
 slug: sync-crafting-magic
-title: sync. Crafting Magic
+title: Crafting Magic
 order: 2
 category: Vlogumentaries
 type: Vlogumentaries
 status: Active
-dateStart: 2025-01-01
+dateStart: 2024-09-03
 image: /media/polaroid-camera.webp
-summary: Build logs and creative-tech reflections from working around AI video, product, and storytelling at sync. labs.
+summary: A documentary series about the people building sync. labs, filmed while working alongside them.
 href: https://sync.so
 relatedExperience: sync-labs
 platforms:
@@ -16,4 +16,4 @@ platforms:
 featured: true
 ---
 
-sync. Crafting Magic is the archive for creative-tech experiments, product-adjacent field notes, and behind-the-scenes thinking from working close to AI video and storytelling tools.
+I started filming the people I work with at sync. labs. Crafting Magic is the series that came out of that.
