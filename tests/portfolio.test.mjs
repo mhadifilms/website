@@ -29,30 +29,26 @@ test("work can only resolve to listed entries or live posts, even with an old im
     ["public", "Photography", undefined],
     ["moved", "Writings", "/writing/moved"],
   ])
-  assert.deepEqual(result.recentWriting, [])
+  assert.deepEqual(result.selectedWriting, [])
 })
 
-test("recent writing skips featured posts and only exports three public links, titles and dates", () => {
+test("without editorial picks, recent writing skips featured posts and only exports three public links, titles and dates", () => {
   const posts = [1, 4, 5, 3, 2].map(day => post("article-" + day, day))
   const result = portfolioContent({ featuredWork: [{ slug: "article-4" }] }, [], { posts, managedPaths: [] })
-  assert.deepEqual(result.recentWriting.map(p => p.title), ["article-5", "article-3", "article-2"])
-  assert.deepEqual(Object.keys(result.recentWriting[0]).sort(), ["date", "path", "title"])
+  assert.deepEqual(result.selectedWriting.map(p => p.title), ["article-5", "article-3", "article-2"])
+  assert.deepEqual(Object.keys(result.selectedWriting[0]).sort(), ["date", "path", "title"])
   assert.equal(posts[0].snapshot.title, "article-1")
 })
 
-test("inline playback selects only the public video matching the chosen cover", () => {
-  const source = { featuredWork: [{ slug: "demo", image: "/poster.webp" }] }
-  const article = post("demo", 2)
-  const clip = (poster, src) => ({ type: "nativeVideo", attrs: { poster, src } })
-  article.snapshot.document = { content: [
-    clip("/other.webp", "/publishing/media/other.mp4"),
-    clip("/poster.webp", "https://example.com/unrelated.mp4"),
-    clip("/poster.webp", "/publishing/media/demo.mp4"),
-  ] }
-  const build = () => portfolioContent(source, [], { posts: [article], managedPaths: [] })
-  assert.deepEqual(build().featuredWork[0].video, { type: "file", src: "/publishing/media/demo.mp4" })
-  article.snapshot.document.content.pop()
-  assert.equal(build().featuredWork[0].video, undefined)
+test("writing picks respect editorial order and fill withdrawn or duplicate slots from live posts", () => {
+  const settings = {
+    featuredWork: [{ slug: "article-3" }],
+    writingPicks: ["article-2", "withdrawn", "article-1", "article-2", "article-3"],
+  }
+  const posts = [1, 2, 3, 4, 5].map(day => post("article-" + day, day))
+  const result = portfolioContent(settings, [], { posts, managedPaths: ["/writing/withdrawn"] })
+  assert.deepEqual(result.selectedWriting.map(p => p.title), ["article-2", "article-1", "article-5"])
+  assert.equal(JSON.stringify(result).includes("withdrawn"), false)
 })
 
 test("the section registry and generated portfolio agree with the CMS and local covers", async () => {
@@ -60,15 +56,16 @@ test("the section registry and generated portfolio agree with the CMS and local 
   const sections = portfolioSections(site.description)
   assert.equal(sections.find(s => s.id === "work").path, "/work")
   assert.equal(new Set(sections.map(s => s.path)).size, sections.length)
-  assert.ok(site.intro.trim() && site.currentWork.trim())
+  assert.ok(site.intro.trim())
   assert.equal(site.intro, source.intro)
-  assert.equal(site.currentWork, source.currentWork)
   assert.equal(site.description, source.description)
+  // Every pick in the CMS must reach the page. One that stops resolving should fail here, not vanish.
+  assert.deepEqual(site.featuredWork.map(item => item.slug), source.featuredWork.map(item => item.slug))
   for (const item of site.featuredWork) {
     assert.ok(!archives.some(entry => entry.slug === item.slug && entry.unlisted))
-    for (const image of [item.image, ...(item.sideImages ?? [])]) {
-      if (image.startsWith("/")) await access("public" + image)
-    }
+    assert.deepEqual(Object.keys(item).sort(), ["category", "image", "medium", "nativePath", "slug", "summary", "title"]
+      .filter(key => key !== "nativePath" || item.nativePath))
+    if (item.image.startsWith("/")) await access("public" + item.image)
   }
   for (const photo of site.polaroids) {
     if (photo.src.startsWith("/")) await access("public" + photo.src)

@@ -1,36 +1,35 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": "I’m focused on innovation across tech, research, and creativity.",
-  "currentWork": "I help decide what we explore next in generative video and build prototypes with researchers and artists. My favorite problems are the ones we’ve gotten used to working around.",
-  "description": "Muhammad Hadi Yusufali focuses on innovation across tech, research, and creativity at sync. labs. His work spans generative video, software and storytelling.",
+  "intro": "I work on innovation across tech, research and creativity. Right now that’s at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
+  "description": "Muhammad Hadi Yusufali works on innovation across tech, research and creativity at sync. labs. See his experiments in AI video, software, film and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I got into AI because I wanted to dub a podcast.\n\nMy friend Ali and I started Journey Tellers to share stories of Muslims in the West. We’d ask around at our local mosque for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to share those conversations in Arabic, Spanish and Urdu. Then I saw a video of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs. I still think about what it would take to watch one of those interviews in Urdu and forget we recorded it in English.",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nA few years later my friend Ali and I started a podcast called Journey Tellers. We went to our local mosque and asked who had an interesting story. Turns out you give anyone a mic and they’ll gladly talk for hours.\n\nI wanted to dub the episodes into Arabic, Spanish and Urdu, but the technology wasn’t there yet. So I reached out to the CEO of a startup that was working on it. The first clip I ever ran through their lip sync model was from Journey Tellers.\n\nI joined sync. labs as an intern, went full time after graduating high school and I’m now Chief of Staff.",
   "polaroids": [
     {
-      "src": "/media/polaroid-on-set.webp",
-      "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors",
-      "caption": "On set"
+      "src": "/media/hadi.jpg",
+      "alt": "Muhammad Hadi Yusufali smiling in warm light",
+      "caption": "me :)"
     },
     {
-      "src": "/media/polaroid-mountains.webp",
-      "alt": "Muhammad Hadi Yusufali photographing a mountain landscape",
-      "caption": "French Alps, 2024"
+      "src": "/media/alps-ridge.jpg",
+      "alt": "Friends on a rocky ridge in the French Alps",
+      "caption": "the Alps"
     },
     {
-      "src": "/media/polaroid-beach.webp",
-      "alt": "Muhammad Hadi Yusufali filming at sunset on a beach",
-      "caption": "Golden hour"
+      "src": "/media/death-and-life.jpg",
+      "alt": "A blue-lit scene on a monitor on the set of Death and Life",
+      "caption": "on set"
     },
     {
-      "src": "/media/polaroid-podcast.webp",
-      "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio",
-      "caption": "Journey Tellers"
+      "src": "/media/tanzania-crossing.jpg",
+      "alt": "Zebras taking their time crossing a dirt road in Tanzania",
+      "caption": "rush hour"
     },
     {
-      "src": "/media/polaroid-camera.webp",
-      "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone",
-      "caption": "Behind the camera"
+      "src": "/media/rooftop.jpg",
+      "alt": "Two silhouettes watching the sun set between buildings",
+      "caption": "rooftop"
     }
   ],
   "socials": [
@@ -61,36 +60,93 @@
   ],
   "featuredWork": [
     {
-      "slug": "the-aesthetic-look-that-filmmakers",
-      "title": "onegrain",
-      "medium": "Applied research",
-      "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
-      "summary": "When we change an actor’s lips, the new pixels can look a little too clean. I worked with our VFX artists on onegrain to put back the grain that was there in the first place."
-    },
-    {
-      "slug": "building-app-every-day-idk-how-code",
-      "title": "An app a day",
-      "medium": "Prototyping",
-      "image": "/publishing/media/02527a02-08bf-c98b-410f-8a8e5cc903da.webp",
-      "summary": "For a month I built an app almost every day. One let me save songs I found online to Spotify. Another convinced our team to bring lip sync into Premiere Pro.",
-      "sideImages": [
-        "/publishing/media/470ae288-c894-8f4a-463f-704e33226932.webp",
-        "/publishing/media/7a0d6571-ef3b-7cdd-4072-e40eb33a8508.webp"
-      ]
-    },
-    {
-      "slug": "quire",
-      "title": "quire",
-      "medium": "Open source",
-      "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
-      "summary": "I built quire to turn scanned books into ebooks. The fun part was figuring out what to do when a sentence switches from English to Arabic and back."
+      "slug": "how-we-built-worlds-first-human-editing-tool",
+      "title": "react-1",
+      "medium": "AI research",
+      "image": "/media/work/react-1.jpg",
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it."
     },
     {
       "slug": "building-homies-french-alps",
       "title": "Crafting Magic",
       "medium": "Documentary series",
-      "image": "/media/crafting-magic.jpg",
-      "summary": "I started filming the people I work with at sync. labs. In this episode, we all moved into a house in the French Alps for two weeks."
+      "image": "/media/work/crafting-magic.jpg",
+      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps."
+    },
+    {
+      "slug": "dvr",
+      "title": "dvr",
+      "medium": "Open source",
+      "image": "/media/work/dvr.jpg",
+      "summary": "A CLI and MCP server for DaVinci Resolve, so an AI agent can take the tedious parts of an edit."
+    },
+    {
+      "slug": "started-podcast-share-stories",
+      "title": "Journey Tellers",
+      "medium": "Podcast",
+      "image": "/media/work/journey-tellers.jpg",
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do."
+    },
+    {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Research",
+      "image": "/media/work/onegrain.jpg",
+      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them."
+    },
+    {
+      "slug": "we-made-movie-six-weeks",
+      "title": "Death and Life",
+      "medium": "Short film",
+      "image": "/media/work/death-and-life.jpg",
+      "summary": "A short film we made in six weeks at UCLA. I was the editor."
+    },
+    {
+      "slug": "rowmates",
+      "title": "rowmates",
+      "medium": "Web app",
+      "image": "/media/work/rowmates.jpg",
+      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back."
+    },
+    {
+      "slug": "streets-of-new-york",
+      "title": "Streets of New York",
+      "medium": "Photography",
+      "image": "/media/work/new-york.jpg",
+      "summary": "Street photography from a trip to New York."
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "sync. for Premiere",
+      "medium": "Prototype",
+      "image": "/media/work/premiere.jpg",
+      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days."
+    },
+    {
+      "slug": "trailerdb",
+      "title": "TrailerDB",
+      "medium": "Open data",
+      "image": "/media/work/trailerdb.jpg",
+      "summary": "Over 300,000 trailers and clips in 30 languages, so you can see how the same film gets sold around the world."
+    },
+    {
+      "slug": "quire",
+      "title": "quire",
+      "medium": "Tool",
+      "image": "/media/work/quire.jpg",
+      "summary": "Turns scanned books into ebooks you can read on a phone, including Arabic and Persian ones."
+    },
+    {
+      "slug": "coglayer",
+      "title": "coglayer",
+      "medium": "Product design",
+      "image": "/media/work/coglayer.jpg",
+      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users."
     }
+  ],
+  "writingPicks": [
+    "master-of-my-prompt-master-of-the-universe",
+    "just-rented-seven-electric-scooters-one-day",
+    "living-berkeley-rejected-student"
   ]
 }

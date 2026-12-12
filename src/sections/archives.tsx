@@ -15,7 +15,7 @@ export function ArchivesSection() {
   const archives = useNativeArchives(nearby || location.pathname.startsWith("/archives"))
   return (
     <Section ref={section} id="archives" label="Archives" className="archives-section">
-      <h2 className="archives-intro">Archives</h2>
+      <h2 className="archives-intro">The <b>Archives</b></h2>
       <ArchiveFolders key={location.key} items={archives} projects={projects} />
     </Section>
   )

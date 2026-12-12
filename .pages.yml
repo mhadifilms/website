@@ -15,10 +15,7 @@ content:
         label: Short name
         type: string
       - name: intro
-        label: Introduction
-        type: text
-      - name: currentWork
-        label: Current work (after "At sync. labs,")
+        label: Introduction (leave a blank line between paragraphs)
         type: text
       - name: description
         label: SEO / meta description
@@ -66,15 +63,15 @@ content:
             label: Cover
             type: image
             required: true
-          - name: sideImages
-            label: Optional screenshots on either side of the cover (left, then right)
-            type: image
-            list:
-              max: 2
           - name: summary
             label: What I did
             type: text
             required: true
+      - name: writingPicks
+        label: Featured writing (published slugs, in order)
+        type: string
+        list:
+          max: 3
       - name: socials
         label: Social links
         type: object

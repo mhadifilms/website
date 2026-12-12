@@ -9,12 +9,12 @@ export function portfolioSections(description) {
     {
       id: "work", path: "/work", label: "Work",
       title: "Selected work | Muhammad Hadi Yusufali",
-      description: "Experiments and projects by Muhammad Hadi Yusufali, from matching film grain to making scanned books easier to read on a phone.",
+      description: "Muhammad Hadi Yusufali’s work across AI research, open source tools, film, photography and writing, including react-1, onegrain, dvr, TrailerDB and Journey Tellers.",
     },
     {
       id: "about", path: "/about", label: "About", canonicalPath: "/",
       title: "About Muhammad Hadi Yusufali | M Hadi",
-      description: "How wanting to dub his podcast into Arabic, Spanish and Urdu got Muhammad Hadi Yusufali interested in AI and brought him to sync. labs.",
+      description: "How Muhammad Hadi Yusufali went from making videos in high school and hosting the Journey Tellers podcast to Chief of Staff at sync. labs.",
     },
     {
       id: "experiences", path: "/experiences", label: "Experience",

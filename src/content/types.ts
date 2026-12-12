@@ -12,8 +12,8 @@ export type PolaroidImage = {
 export type SiteConfig = {
   name: string
   shortName?: string
+  /** Paragraphs separated by a blank line. */
   intro: string
-  currentWork: string
   description: string
   email: string
   bio: string
@@ -24,12 +24,10 @@ export type SiteConfig = {
     medium: string
     summary: string
     image: string
-    sideImages?: string[]
     category: ArchiveCategory
     nativePath?: string
-    video?: { type: "youtube" | "file"; src: string }
   }[]
-  recentWriting: { title: string; path: string; date: string }[]
+  selectedWriting: { title: string; path: string; date: string }[]
   socials: SocialLink[]
 }
 

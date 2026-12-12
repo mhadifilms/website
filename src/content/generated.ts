@@ -4,36 +4,35 @@ import type { ArchiveItem, Experience, Project, SiteConfig } from "./types"
 export const site: SiteConfig = {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": "I’m focused on innovation across tech, research, and creativity.",
-  "currentWork": "I help decide what we explore next in generative video and build prototypes with researchers and artists. My favorite problems are the ones we’ve gotten used to working around.",
-  "description": "Muhammad Hadi Yusufali focuses on innovation across tech, research, and creativity at sync. labs. His work spans generative video, software and storytelling.",
+  "intro": "I work on innovation across tech, research and creativity. Right now that’s at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
+  "description": "Muhammad Hadi Yusufali works on innovation across tech, research and creativity at sync. labs. See his experiments in AI video, software, film and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I got into AI because I wanted to dub a podcast.\n\nMy friend Ali and I started Journey Tellers to share stories of Muslims in the West. We’d ask around at our local mosque for people with interesting stories. Turns out if you give just about anyone a mic, they’ll talk for hours.\n\nI wanted to share those conversations in Arabic, Spanish and Urdu. Then I saw a video of Mark Zuckerberg speaking Hindi. Even his lips matched. I kept messaging the founder behind the demo until one day he posted that he needed a video editor.\n\nThat’s how I ended up at sync. labs. I still think about what it would take to watch one of those interviews in Urdu and forget we recorded it in English.",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nA few years later my friend Ali and I started a podcast called Journey Tellers. We went to our local mosque and asked who had an interesting story. Turns out you give anyone a mic and they’ll gladly talk for hours.\n\nI wanted to dub the episodes into Arabic, Spanish and Urdu, but the technology wasn’t there yet. So I reached out to the CEO of a startup that was working on it. The first clip I ever ran through their lip sync model was from Journey Tellers.\n\nI joined sync. labs as an intern, went full time after graduating high school and I’m now Chief of Staff.",
   "polaroids": [
     {
-      "src": "/media/polaroid-on-set.webp",
-      "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors",
-      "caption": "On set"
+      "src": "/media/hadi.jpg",
+      "alt": "Muhammad Hadi Yusufali smiling in warm light",
+      "caption": "me :)"
     },
     {
-      "src": "/media/polaroid-mountains.webp",
-      "alt": "Muhammad Hadi Yusufali photographing a mountain landscape",
-      "caption": "French Alps, 2024"
+      "src": "/media/alps-ridge.jpg",
+      "alt": "Friends on a rocky ridge in the French Alps",
+      "caption": "the Alps"
     },
     {
-      "src": "/media/polaroid-beach.webp",
-      "alt": "Muhammad Hadi Yusufali filming at sunset on a beach",
-      "caption": "Golden hour"
+      "src": "/media/death-and-life.jpg",
+      "alt": "A blue-lit scene on a monitor on the set of Death and Life",
+      "caption": "on set"
     },
     {
-      "src": "/media/polaroid-podcast.webp",
-      "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio",
-      "caption": "Journey Tellers"
+      "src": "/media/tanzania-crossing.jpg",
+      "alt": "Zebras taking their time crossing a dirt road in Tanzania",
+      "caption": "rush hour"
     },
     {
-      "src": "/media/polaroid-camera.webp",
-      "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone",
-      "caption": "Behind the camera"
+      "src": "/media/rooftop.jpg",
+      "alt": "Two silhouettes watching the sun set between buildings",
+      "caption": "rooftop"
     }
   ],
   "socials": [
@@ -64,67 +63,120 @@ export const site: SiteConfig = {
   ],
   "featuredWork": [
     {
-      "slug": "the-aesthetic-look-that-filmmakers",
-      "title": "onegrain",
-      "medium": "Applied research",
-      "summary": "When we change an actor’s lips, the new pixels can look a little too clean. I worked with our VFX artists on onegrain to put back the grain that was there in the first place.",
-      "image": "/publishing/media/91b045af-05fd-8e59-0873-11051eed5b05.webp",
-      "category": "Writings",
-      "nativePath": "/writing/the-aesthetic-look-that-filmmakers",
-      "video": {
-        "type": "file",
-        "src": "/publishing/media/812f8ab7-025a-69c9-48e9-45e867d0af6c.mp4"
-      }
-    },
-    {
-      "slug": "building-app-every-day-idk-how-code",
-      "title": "An app a day",
-      "medium": "Prototyping",
-      "summary": "For a month I built an app almost every day. One let me save songs I found online to Spotify. Another convinced our team to bring lip sync into Premiere Pro.",
-      "image": "/publishing/media/02527a02-08bf-c98b-410f-8a8e5cc903da.webp",
-      "sideImages": [
-        "/publishing/media/470ae288-c894-8f4a-463f-704e33226932.webp",
-        "/publishing/media/7a0d6571-ef3b-7cdd-4072-e40eb33a8508.webp"
-      ],
-      "category": "Writings",
-      "nativePath": "/archives/writings/building-app-every-day-idk-how-code"
-    },
-    {
-      "slug": "quire",
-      "title": "quire",
-      "medium": "Open source",
-      "summary": "I built quire to turn scanned books into ebooks. The fun part was figuring out what to do when a sentence switches from English to Arabic and back.",
-      "image": "/publishing/media/616de265-0e69-079b-d6c2-6e5f8159c4e7.webp",
-      "category": "Tools"
+      "slug": "how-we-built-worlds-first-human-editing-tool",
+      "title": "react-1",
+      "medium": "AI research",
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it.",
+      "image": "/media/work/react-1.jpg",
+      "category": "Vlogumentaries"
     },
     {
       "slug": "building-homies-french-alps",
       "title": "Crafting Magic",
       "medium": "Documentary series",
-      "summary": "I started filming the people I work with at sync. labs. In this episode, we all moved into a house in the French Alps for two weeks.",
-      "image": "/media/crafting-magic.jpg",
-      "category": "Vlogumentaries",
-      "video": {
-        "type": "youtube",
-        "src": "https://www.youtube.com/watch?v=roBRsbM5RTM"
-      }
+      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps.",
+      "image": "/media/work/crafting-magic.jpg",
+      "category": "Vlogumentaries"
+    },
+    {
+      "slug": "dvr",
+      "title": "dvr",
+      "medium": "Open source",
+      "summary": "A CLI and MCP server for DaVinci Resolve, so an AI agent can take the tedious parts of an edit.",
+      "image": "/media/work/dvr.jpg",
+      "category": "Tools"
+    },
+    {
+      "slug": "started-podcast-share-stories",
+      "title": "Journey Tellers",
+      "medium": "Podcast",
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do.",
+      "image": "/media/work/journey-tellers.jpg",
+      "category": "Miscellaneous"
+    },
+    {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "medium": "Research",
+      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them.",
+      "image": "/media/work/onegrain.jpg",
+      "category": "Writings",
+      "nativePath": "/writing/the-aesthetic-look-that-filmmakers"
+    },
+    {
+      "slug": "we-made-movie-six-weeks",
+      "title": "Death and Life",
+      "medium": "Short film",
+      "summary": "A short film we made in six weeks at UCLA. I was the editor.",
+      "image": "/media/work/death-and-life.jpg",
+      "category": "Writings",
+      "nativePath": "/archives/writings/we-made-movie-six-weeks"
+    },
+    {
+      "slug": "rowmates",
+      "title": "rowmates",
+      "medium": "Web app",
+      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back.",
+      "image": "/media/work/rowmates.jpg",
+      "category": "Tools"
+    },
+    {
+      "slug": "streets-of-new-york",
+      "title": "Streets of New York",
+      "medium": "Photography",
+      "summary": "Street photography from a trip to New York.",
+      "image": "/media/work/new-york.jpg",
+      "category": "Photography"
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "sync. for Premiere",
+      "medium": "Prototype",
+      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days.",
+      "image": "/media/work/premiere.jpg",
+      "category": "Writings",
+      "nativePath": "/archives/writings/building-app-every-day-idk-how-code"
+    },
+    {
+      "slug": "trailerdb",
+      "title": "TrailerDB",
+      "medium": "Open data",
+      "summary": "Over 300,000 trailers and clips in 30 languages, so you can see how the same film gets sold around the world.",
+      "image": "/media/work/trailerdb.jpg",
+      "category": "Tools"
+    },
+    {
+      "slug": "quire",
+      "title": "quire",
+      "medium": "Tool",
+      "summary": "Turns scanned books into ebooks you can read on a phone, including Arabic and Persian ones.",
+      "image": "/media/work/quire.jpg",
+      "category": "Tools"
+    },
+    {
+      "slug": "coglayer",
+      "title": "coglayer",
+      "medium": "Product design",
+      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users.",
+      "image": "/media/work/coglayer.jpg",
+      "category": "Tools"
     }
   ],
-  "recentWriting": [
+  "selectedWriting": [
     {
       "path": "/writing/master-of-my-prompt-master-of-the-universe",
       "title": "master of my prompt, master of the universe.",
       "date": "2026-08-09T18:33:45.284Z"
     },
     {
-      "path": "/archives/writings/we-made-movie-six-weeks",
-      "title": "we made a movie in six weeks.",
-      "date": "2025-09-26T00:31:46.896Z"
+      "path": "/archives/writings/just-rented-seven-electric-scooters-one-day",
+      "title": "just rented seven electric scooters in one day",
+      "date": "2025-08-22T19:58:31.789Z"
     },
     {
-      "path": "/archives/writings/know-what-you-want-learn-what-you",
-      "title": "to know what you want, learn what you don't",
-      "date": "2025-09-03T23:22:12.247Z"
+      "path": "/archives/writings/living-berkeley-rejected-student",
+      "title": "living in berkeley as a rejected student",
+      "date": "2024-11-06T18:02:15.568Z"
     }
   ]
 }
@@ -413,6 +465,25 @@ export const projects = [
 
 export const archives: ArchiveItem[] = [
   {
+    "slug": "rowmates",
+    "platform": "Website",
+    "category": "Tools",
+    "project": "creative-tools",
+    "format": "tool",
+    "entryType": "Tool",
+    "title": "rowmates",
+    "dek": "Pick a seat next to your friends and pay back whoever bought the tickets.",
+    "date": "2026-09-01",
+    "displayDate": "2026",
+    "href": "https://rowmates.app/",
+    "image": "/media/rowmates.jpg",
+    "summary": "I built rowmates so my friends can see the theater, pick a seat and pay me back for their ticket.",
+    "role": "Design & build",
+    "projectType": "Tools",
+    "seoTitle": "rowmates | Archives | M Hadi",
+    "seoDescription": "I built rowmates so my friends can see the theater, pick a seat and pay me back for their ticket."
+  },
+  {
     "slug": "built-davinci-resolve-mcp",
     "platform": "Linkedin",
     "category": "Tools",
@@ -540,15 +611,15 @@ export const archives: ArchiveItem[] = [
     "project": "creative-tools",
     "format": "tool",
     "entryType": "Tool",
-    "title": "trailerdb — The Trailer Database",
-    "dek": "An open database of movie trailers across every film and language.",
+    "title": "TrailerDB",
+    "dek": "One place to look up trailers for the same film across countries and languages.",
     "date": "2026-03-29",
     "href": "https://github.com/mhadifilms/trailerdb",
     "image": "https://opengraph.githubassets.com/1/mhadifilms/trailerdb",
-    "summary": "An open database of movie trailers across every film and language.",
+    "summary": "An open database of more than 300,000 movie trailers and clips in 30 languages.",
     "projectType": "Tools",
-    "seoTitle": "trailerdb — The Trailer Database | Archives | M Hadi",
-    "seoDescription": "An open database of movie trailers across every film and language."
+    "seoTitle": "TrailerDB | Archives | M Hadi",
+    "seoDescription": "An open database of more than 300,000 movie trailers and clips in 30 languages."
   },
   {
     "slug": "swifteditor",
@@ -612,15 +683,15 @@ export const archives: ArchiveItem[] = [
     "format": "video",
     "entryType": "Video",
     "title": "how we built the world's first human editing tool",
-    "dek": "we've been heads down for the past few months building the world's first human editing tool.",
+    "dek": "Behind the scenes of react-1 at sync. labs.",
     "date": "2025-12-19",
     "href": "https://www.youtube.com/watch?v=KsGSF5ITDcg",
     "image": "https://i.ytimg.com/vi/KsGSF5ITDcg/sddefault.jpg",
-    "summary": "we've been heads down for the past few months building the world's first human editing tool. today, we get to show it to the world for the first time.",
+    "summary": "We’d been working on changing what people say in a video. What if we could change how they say it?",
     "role": "Producer & Editor",
     "projectType": "Vlogumentaries",
     "seoTitle": "how we built the world's first human editing tool | Archives | M Hadi",
-    "seoDescription": "we've been heads down for the past few months building the world's first human editing tool. today, we get to show it to the world for the first time."
+    "seoDescription": "We’d been working on changing what people say in a video. What if we could change how they say it?"
   },
   {
     "unlisted": false,
@@ -790,16 +861,16 @@ export const archives: ArchiveItem[] = [
     "format": "video",
     "entryType": "Video",
     "title": "We Spent a Week Exploring Tanzania",
-    "dek": "A few months ago, I had the chance to travel to Tanzania with friends for a week.",
+    "dek": "A week in Tanzania for a friend’s wedding.",
     "date": "2025-09-27",
     "href": "https://www.youtube.com/watch?v=Vy6LJhDH3Bk",
     "image": "https://i.ytimg.com/vi/Vy6LJhDH3Bk/sddefault.jpg",
-    "summary": "A few months ago, I had the chance to travel to Tanzania with friends for a week. Join us we chill with lions, swim with dolphins, visit one of the biggest...",
+    "summary": "We went to Tanzania for a wedding and spent the week exploring with friends.",
     "role": "Director & Editor",
     "featured": true,
     "projectType": "Vlogumentaries",
     "seoTitle": "We Spent a Week Exploring Tanzania | Archives | M Hadi",
-    "seoDescription": "A few months ago, I had the chance to travel to Tanzania with friends for a week. Join us we chill with lions, swim with dolphins, visit one of the biggest..."
+    "seoDescription": "We went to Tanzania for a wedding and spent the week exploring with friends."
   },
   {
     "slug": "we-made-movie-six-weeks",
@@ -8640,6 +8711,25 @@ export const archives: ArchiveItem[] = [
     "projectType": "Miscellaneous",
     "seoTitle": "Entrepreneurs, Leaders, and Mentors: The Journey of Ahmad Ahmadzia | Archives | M Hadi",
     "seoDescription": "Starting a business at the age of 15 - it might seem tough. But most good entrepreneurs start at a young age."
+  },
+  {
+    "slug": "coglayer",
+    "platform": "Website",
+    "category": "Tools",
+    "project": "creative-tools",
+    "format": "tool",
+    "entryType": "Tool",
+    "title": "coglayer",
+    "dek": "We called it training wheels for your brain.",
+    "date": "2023-03-01",
+    "displayDate": "2023",
+    "href": "https://worthy-chart-537025.framer.app/",
+    "image": "/media/coglayer.jpg",
+    "summary": "I redesigned the first prototype of a learning tool that asked you questions before answering yours.",
+    "role": "Product design & growth",
+    "projectType": "Tools",
+    "seoTitle": "coglayer | Archives | M Hadi",
+    "seoDescription": "I redesigned the first prototype of a learning tool that asked you questions before answering yours."
   },
   {
     "slug": "extreme-hide-seek-school",

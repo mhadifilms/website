@@ -7,7 +7,7 @@ export function ExperiencesSection() {
   const location = useLocation()
   return (
     <Section id="experiences" label="Experiences" className="experience-list">
-      <h2>Experience</h2>
+      <h2>The <b>Experiences</b></h2>
       <Timeline key={location.key} items={experiences} />
     </Section>
   )
