@@ -54,7 +54,7 @@ test("every old writing URL on this site points at Substack", async () => {
   const redirects = JSON.parse(await readFile("content/writing-redirects.json", "utf8"))
   assert.ok(Object.keys(redirects).length >= 34)
   for (const [from, to] of Object.entries(redirects)) {
-    assert.match(from, /^\/(writing|archives\/writings)(\/|$)/)
+    assert.match(from, /^\/(writing|archives\/(writings|tools))(\/|$)/)
     assert.match(to, /^https:\/\/mhadimedia\.substack\.com(\/p\/[a-z0-9-]+)?$/)
   }
   // Substack posts are writing, and writing has no page here, so every entry needs somewhere to open.

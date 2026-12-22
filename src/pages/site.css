@@ -156,6 +156,8 @@ html:has(.portfolio) { scroll-behavior: auto; }
   color: #fff;
   opacity: calc(1 - var(--leave, 0));
 }
+/* Faded out, its links shouldn't catch clicks meant for the Macintosh. */
+.portfolio[data-intro-gone] .intro-frame { visibility: hidden; }
 .intro-copy {
   max-width: 21em;
   font-size: clamp(1.25rem, min(3.6vw + .56rem, 5.9svh), 4.25rem);

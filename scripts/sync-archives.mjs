@@ -26,7 +26,7 @@ const SOURCES = {
   },
 }
 
-const PRESERVED_FIELDS = ["slug", "category", "project", "format", "entryType", "dek", "role", "credits", "gallery", "relatedEntries", "seoTitle", "seoDescription", "featured"]
+const PRESERVED_FIELDS = ["slug", "category", "project", "format", "entryType", "dek", "summary", "role", "credits", "gallery", "relatedEntries", "seoTitle", "seoDescription", "featured"]
 const ARCHIVE_FIELD_ORDER = ["slug", "platform", "category", "project", "format", "entryType", "title", "dek", "date", "href", "image", "summary", "role", "credits", "featured"]
 
 function decodeHtml(value = "") {

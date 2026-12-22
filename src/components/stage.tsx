@@ -76,7 +76,9 @@ export function Stage({ children }: { children: (stage: StageState) => ReactNode
       set("--pan-x", `${((width / 2 - mac.offsetLeft - macWidth * MAC.x) * away).toFixed(1)}px`)
       set("--pan-y", `${((height / 2 - mac.offsetTop - macHeight * MAC.y) * away).toFixed(1)}px`)
       set("--pull", progress.toFixed(4))
-      set("--leave", Math.min(1, Math.max(0, (window.scrollY / height - 0.04) / 0.26)).toFixed(3))
+      const leave = Math.min(1, Math.max(0, (window.scrollY / height - 0.04) / 0.26))
+      set("--leave", leave.toFixed(3))
+      page?.toggleAttribute("data-intro-gone", leave === 1)
       set("--slot-x", `${mac.offsetLeft + macWidth * 0.56}px`)
       set("--slot-y", `${mac.offsetTop + macHeight * 0.58}px`)
       page?.toggleAttribute("data-film", progress < 0.35)
@@ -92,6 +94,7 @@ export function Stage({ children }: { children: (stage: StageState) => ReactNode
       window.removeEventListener("scroll", schedule)
       window.removeEventListener("resize", schedule)
       page?.removeAttribute("data-film")
+      page?.removeAttribute("data-intro-gone")
     }
   }, [])
 

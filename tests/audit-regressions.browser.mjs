@@ -1,4 +1,4 @@
-/* global document, MouseEvent, innerHeight, innerWidth, scrollY, clearTimeout */
+/* global document, MouseEvent, innerHeight, innerWidth, scrollY, window, clearTimeout */
 import { chromium, expect, firefox, webkit } from "@playwright/test"
 import { site } from "../src/content/generated.ts"
 
@@ -169,6 +169,11 @@ try {
     await screen.getByRole("button", { name: "Pause footage" }).click()
     await expect.poll(() => screen.locator(".mac-screen video").evaluate(video => video.paused)).toBe(true)
     await screen.getByRole("button", { name: "Play footage" }).click()
+    // Once the paragraph has faded, nothing invisible is left to click.
+    await screen.evaluate(() => window.scrollTo({ top: innerHeight * .4, behavior: "instant" }))
+    await expect(screen.locator(".email-link")).toBeHidden()
+    await screen.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }))
+    await expect(screen.locator(".email-link")).toBeVisible()
     await screen.locator("#work").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
     await expect(screen).toHaveURL(`${base}/work`)
     await screen.reload()
