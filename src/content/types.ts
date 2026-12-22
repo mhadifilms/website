@@ -3,21 +3,14 @@ export type SocialLink = {
   href: string
 }
 
-export type PolaroidImage = {
-  src: string
-  alt?: string
-  caption?: string
-}
-
 export type SiteConfig = {
   name: string
   shortName?: string
-  /** Paragraphs separated by a blank line. */
-  intro: string
+  /** One paragraph, split into phrases. Each phrase has the shot that plays with it. */
+  intro: { text: string; media: string }[]
   description: string
   email: string
   bio: string
-  polaroids?: PolaroidImage[]
   /** Archive picks have a slug. External highlights and Substack writing have an href. */
   featuredWork: {
     slug?: string
@@ -25,6 +18,8 @@ export type SiteConfig = {
     medium: string
     summary: string
     image: string
+    /** Silent loop for the Macintosh. The cover plays its part when there is none. */
+    clip?: string
     category?: ArchiveCategory
     href?: string
   }[]

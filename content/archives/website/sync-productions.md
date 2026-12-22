@@ -21,8 +21,6 @@ It started as two of us cutting demos by hand. Studio work needs things a web ap
 
 So I built the work around the shot. Every shot gets an ID, a version and a status, and notes attach to the exact version they were written about. When notes come back, we redo only what still needs work and deliver only what changed.
 
-One early delivery nearly fell apart. We slowed down, fixed what was there and came back with a stricter review standard. That was the point where productions stopped being a handful of improvised steps and became a process we could repeat.
-
-From there I helped bring in specialists and a production manager, wrote the runbooks and built the first tools that prepare, track and deliver shots. Today the team handles a project from first shot to final delivery.
+I helped bring in specialists and a production manager, wrote the runbooks and built the first tools that prepare, track and deliver shots. Today the team handles a project from first shot to final delivery.
 
 [See sync. for studios](https://sync.so/studios)

@@ -15,8 +15,19 @@ content:
         label: Short name
         type: string
       - name: intro
-        label: Introduction (leave a blank line between paragraphs)
-        type: text
+        label: Introduction (one paragraph, split into phrases that each play a shot)
+        type: object
+        list:
+          min: 1
+        fields:
+          - name: text
+            label: Phrase
+            type: string
+            required: true
+          - name: media
+            label: Shot (path to a silent mp4 with a jpg of the same name beside it, or an image)
+            type: string
+            required: true
       - name: description
         label: SEO / meta description
         type: text
@@ -26,22 +37,6 @@ content:
       - name: bio
         label: About bio
         type: text
-      - name: polaroids
-        label: Home photos (first photo appears on top)
-        type: object
-        list:
-          min: 0
-          max: 8
-        fields:
-          - name: src
-            label: Image
-            type: image
-          - name: alt
-            label: Alt text
-            type: string
-          - name: caption
-            label: Caption
-            type: string
       - name: featuredWork
         label: Selected work
         type: object
@@ -65,6 +60,9 @@ content:
             label: Cover
             type: image
             required: true
+          - name: clip
+            label: Clip for the Macintosh (optional path to a silent mp4)
+            type: string
           - name: summary
             label: What I did
             type: text

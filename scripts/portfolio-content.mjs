@@ -5,13 +5,14 @@ export function portfolioContent(site, archives) {
   const writing = archives.filter(entry => !entry.unlisted && entry.category === "Writings")
 
   const featuredWork = (site.featuredWork ?? []).flatMap(pick => {
-    const { slug, title, medium, summary, image, href } = pick
-    if (!slug) return href ? [{ title, medium, summary, image, href }] : []
+    const { slug, title, medium, summary, image, clip, href } = pick
+    const shown = { title, medium, summary, image, ...(clip && { clip }) }
+    if (!slug) return href ? [{ ...shown, href }] : []
     const entry = entries.get(slug)
     if (!entry) return []
     // Writing opens on Substack rather than on a page of its own.
     const external = entry.category === "Writings" ? { href: entry.href } : {}
-    return [{ slug, title, medium, summary, image, category: entry.category, ...external }]
+    return [{ slug, ...shown, category: entry.category, ...external }]
   })
 
   const { writingPicks = [], ...settings } = site

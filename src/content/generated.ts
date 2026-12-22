@@ -4,37 +4,47 @@ import type { ArchiveItem, Experience, Project, SiteConfig } from "./types"
 export const site: SiteConfig = {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": "I work on innovation across tech, research and creativity. Right now I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
-  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
-  "email": "hello@mhadifilms.com",
-  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
-  "polaroids": [
+  "intro": [
     {
-      "src": "/media/hadi.jpg",
-      "alt": "Muhammad Hadi Yusufali smiling in warm light",
-      "caption": "me :)"
+      "text": "Hey, I’m Hadi.",
+      "media": "/media/clips/hadi.mp4"
     },
     {
-      "src": "/media/alps-ridge.jpg",
-      "alt": "Friends on a rocky ridge in the French Alps",
-      "caption": "the Alps"
+      "text": "I’m Head of Innovation at sync. labs,",
+      "media": "/media/clips/sync-hq.mp4"
     },
     {
-      "src": "/media/death-and-life.jpg",
-      "alt": "A blue-lit scene on a monitor on the set of Death and Life",
-      "caption": "on set"
+      "text": "where we edit people in video.",
+      "media": "/media/clips/emotions.mp4"
     },
     {
-      "src": "/media/tanzania-crossing.jpg",
-      "alt": "Zebras taking their time crossing a dirt road in Tanzania",
-      "caption": "rush hour"
+      "text": "I look for new things we can make with that,",
+      "media": "/media/clips/flying.mp4"
     },
     {
-      "src": "/media/rooftop.jpg",
-      "alt": "Two silhouettes watching the sun set between buildings",
-      "caption": "rooftop"
+      "text": "build the first version myself",
+      "media": "/media/clips/first-version.mp4"
+    },
+    {
+      "text": "and test it with the people who’d actually use it.",
+      "media": "/media/clips/hackroom.mp4"
+    },
+    {
+      "text": "One of those grew into a whole team.",
+      "media": "/media/clips/dinner.mp4"
+    },
+    {
+      "text": "My first nickname in high school was paparazzi.",
+      "media": "/media/clips/filming.mp4"
+    },
+    {
+      "text": "I still film everything.",
+      "media": "/media/clips/everything.mp4"
     }
   ],
+  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
+  "email": "hello@mhadifilms.com",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. I spent a year filming everything at my school, then did it again the next year.\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
   "socials": [
     {
       "label": "Substack",
@@ -66,8 +76,9 @@ export const site: SiteConfig = {
       "slug": "sync-productions",
       "title": "sync. productions",
       "medium": "Production",
-      "summary": "The team inside sync. labs that takes our models into film and TV. It started as two of us cutting demos by hand. I built the workflow and the team around it.",
+      "summary": "Our visual dubbing service for studios, and the team that runs it. I helped build it and wrote the first version of its tools.",
       "image": "/media/work/sync-productions.jpg",
+      "clip": "/media/clips/productions.mp4",
       "category": "Miscellaneous"
     },
     {
@@ -76,6 +87,7 @@ export const site: SiteConfig = {
       "medium": "AI research",
       "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it.",
       "image": "/media/work/react-1.jpg",
+      "clip": "/media/clips/react.mp4",
       "category": "Vlogumentaries"
     },
     {
@@ -84,13 +96,14 @@ export const site: SiteConfig = {
       "medium": "Documentary series",
       "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps.",
       "image": "/media/work/crafting-magic.jpg",
+      "clip": "/media/clips/crafting-magic.mp4",
       "category": "Vlogumentaries"
     },
     {
       "slug": "the-aesthetic-look-that-filmmakers",
       "title": "onegrain",
       "medium": "Research",
-      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them.",
+      "summary": "VFX artists take the film grain off a shot, then have to bring it back after. I built a way to do both and tested it against the tools they use today.",
       "image": "/media/work/onegrain.jpg",
       "category": "Writings",
       "href": "https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers"
@@ -107,6 +120,7 @@ export const site: SiteConfig = {
       "medium": "Film company",
       "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community.",
       "image": "/media/work/awaiten.jpg",
+      "clip": "/media/clips/awaiten.mp4",
       "href": "https://awaiten.com"
     },
     {
@@ -115,6 +129,7 @@ export const site: SiteConfig = {
       "medium": "Podcast",
       "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do.",
       "image": "/media/work/journey-tellers.jpg",
+      "clip": "/media/clips/podcast.mp4",
       "category": "Miscellaneous"
     },
     {
@@ -130,7 +145,7 @@ export const site: SiteConfig = {
       "slug": "building-app-every-day-idk-how-code",
       "title": "sync. for Premiere",
       "medium": "Prototype",
-      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days.",
+      "summary": "I hated leaving my timeline to use our product, so I prototyped a plugin. Our product team rebuilt it properly in a few days.",
       "image": "/media/work/premiere.jpg",
       "category": "Writings",
       "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk"
@@ -188,12 +203,12 @@ export const experiences = [
     "role": "Head of Innovation",
     "location": "San Francisco, CA",
     "dateStart": "2023-08-01",
-    "summary": "I joined to cut demos. Since then I’ve built our YouTube channel, our productions team and a lot of experiments, and now I lead innovation across research, engineering and production.",
+    "summary": "I joined to cut demos. Since then I’ve worked on our YouTube channel, helped build our productions team and prototyped a lot of things nobody asked for.",
     "href": "https://sync.so",
     "visitLabel": "Visit sync. labs",
     "logo": "/media/logo-sync-labs.webp",
     "logoFit": "contain",
-    "html": "<p><strong>How I found it.</strong> In eleventh grade I was running a podcast called Journey Tellers and wanted to bring it to people in other languages. Then I saw a clip of Lex Fridman and Mark Zuckerberg dubbed into Hindi, with their lips moving to match. Prady, who made it, was building what became sync. labs. I asked him on Twitter for access, joined the Discord and offered to help run it. When he needed a video editor to make more demos, I sent him my work. I freelanced for a couple of weeks, then joined as a growth intern.</p>\n<p><strong>Demos by hand.</strong> There was no pipeline yet, so every demo was put together by hand. Pick a scene people know, translate it line by line, clone the voices, line up the audio and run the model one piece at a time. A Gladiator clip was one of our first launch demos. I spent about four hours on one from Across the Spider-Verse, my favorite film. The ones that failed were useful too, because they showed us exactly where the model broke.</p>\n<p><strong>Telling the story.</strong> Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into <a href=\"/archives/vlogumentaries/building-homies-french-alps\">Crafting Magic</a>. We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.</p>\n<p><strong>Building productions.</strong> Once studios started sending us real film and TV work, we needed far more than a web app. I pushed early for the formats they work in, like ProRes and EXR. I built a workflow where every shot has its own ID, version and status, so we only redo what still needs work, and I wrote the first tools that run it. One early delivery nearly fell apart. Fixing it is what turned a handful of improvised steps into a process we could repeat. I helped bring in specialists and a production manager, and that team is now <a href=\"/archives/miscellaneous/sync-productions\">sync. productions</a>.</p>\n<p><strong>Research by experiment.</strong> I like closing open questions quickly. <a href=\"https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers\">onegrain</a> removes film grain and puts it back, so our changes don’t give a shot away. I’ve also prototyped ways to match the right voice to the right face, replace a few words in a line without rerecording it and pull apart people talking over each other. Some of those ended up in the team’s hands. Others taught us what not to build. I also spent over a month building <a href=\"https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk\">a Premiere Pro prototype</a> so editors could lip sync without leaving their timeline. Our product team rebuilt it properly in a few days.</p>\n<ul>\n<li>Head of Innovation, 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
+    "html": "<p><strong>How I found it.</strong> In eleventh grade I was running a podcast called Journey Tellers and wanted to bring it to people in other languages. Then I saw a clip of Lex Fridman and Mark Zuckerberg dubbed into Hindi, with their lips moving to match. Prady, who made it, was building what became sync. labs. I asked him on Twitter for access, joined the Discord and offered to help run it. When he needed a video editor to make more demos, I sent him my work. I freelanced for a couple of weeks, then joined as a growth intern.</p>\n<p><strong>Demos by hand.</strong> There was no pipeline yet, so every demo was put together by hand. Pick a scene people know, translate it line by line, clone the voices, line up the audio and run the model one piece at a time. A Gladiator clip was one of our first launch demos. I spent about four hours on one from Across the Spider-Verse, my favorite film. The ones that failed were useful too, because they showed us exactly where the model broke.</p>\n<p><strong>Telling the story.</strong> Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into <a href=\"/archives/vlogumentaries/building-homies-french-alps\">Crafting Magic</a>. We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.</p>\n<p><strong>Building productions.</strong> Studios started sending us real film and TV work, and a web app wasn’t enough for it. I helped build <a href=\"/archives/miscellaneous/sync-productions\">sync. productions</a>, which turned our lip sync technology into a visual dubbing service. I pushed early for the formats studios work in, like ProRes and EXR, and wrote the first version of our toolkit so several people could work on the same episode at once and revise single shots as notes came in. It has its own team now.</p>\n<p><strong>Trying things.</strong> When research shows me something new, my first question is what we can make with it that we couldn’t before. It works the other way around too. I hated leaving my timeline to use our product, so I spent over a month building <a href=\"https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk\">a Premiere Pro prototype</a> before our product team rebuilt it properly in a few days. <a href=\"https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers\">onegrain</a> takes the film grain off a shot and puts it back, so our changes don’t give it away. I worked with VFX artists on how they do it by hand and tested mine against their tools. Some of what I try ends up with the team. The rest teaches us what not to build.</p>\n<ul>\n<li>Head of Innovation, 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
   },
   {
     "title": "Co-Founder at Awaiten Films",

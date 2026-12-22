@@ -82,14 +82,14 @@ export default function ArchiveEntryPage() {
       <article className="mx-auto w-full max-w-[1040px]">
         <Link
           to="/archives"
-          className="inline-flex items-center gap-2 text-xs font-light uppercase tracking-[0.2em] text-black/45 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className="inline-flex items-center gap-2 text-xs font-medium text-black/75 transition hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <ArrowLeft className="size-4" strokeWidth={1.6} />
           Back to archives
         </Link>
 
         <header className="mt-12">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-light uppercase tracking-[0.22em] text-black/45">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-black/75">
             <span>{item.category}</span>
             {project && (
               <>
@@ -103,12 +103,12 @@ export default function ArchiveEntryPage() {
             <time dateTime={item.date}>{item.displayDate ?? formatDate(item.date)}</time>
           </div>
 
-          <h1 className="mt-4 text-balance font-display text-[clamp(2.35rem,7vw,5.25rem)] font-normal leading-[0.92] tracking-[-0.055em] text-black/90">
+          <h1 className="mt-4 text-balance font-display text-[clamp(2.35rem,7vw,5.25rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-black/90">
             {item.title}
           </h1>
 
           {item.dek && (
-            <p className="mt-6 max-w-[46rem] text-pretty text-lg font-light leading-8 text-black/65 sm:text-xl">
+            <p className="mt-6 max-w-[46rem] text-pretty text-lg font-normal leading-8 text-black/85 sm:text-xl">
               {item.dek}
             </p>
           )}
@@ -126,7 +126,7 @@ export default function ArchiveEntryPage() {
         <div className="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-14">
           {bodyHtml ? (
             <div
-              className="prose-content max-w-none text-[1.02rem] font-light leading-8 text-black/72"
+              className="prose-content max-w-none text-[1.02rem] font-normal leading-8 text-black/85"
               dangerouslySetInnerHTML={{ __html: bodyHtml }}
             />
           ) : (
@@ -143,7 +143,7 @@ export default function ArchiveEntryPage() {
               href={item.href}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex w-full items-center justify-center gap-2 border border-black bg-black px-5 py-3 text-xs font-light uppercase tracking-[0.18em] text-background shadow-[4px_4px_0_0_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_rgba(0,0,0,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              className="inline-flex w-full items-center justify-center gap-2 border border-black bg-black px-5 py-3 text-xs font-medium text-background shadow-[4px_4px_0_0_rgba(0,0,0,0.22)] transition hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_rgba(0,0,0,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
             >
               {archiveSourceCtaLabel(item)}
               <ArrowUpRight className="size-4" strokeWidth={1.8} />
@@ -151,16 +151,16 @@ export default function ArchiveEntryPage() {
 
             {item.credits && (
               <div className="border border-black/10 bg-white/30 p-4">
-                <p className="text-[10px] font-light uppercase tracking-[0.22em] text-black/40">Credits</p>
-                <p className="mt-2 whitespace-pre-line text-sm font-light leading-6 text-black/65">{item.credits}</p>
+                <p className="text-sm font-medium text-black/75">Credits</p>
+                <p className="mt-2 whitespace-pre-line text-sm font-normal leading-6 text-black/85">{item.credits}</p>
               </div>
             )}
 
             {project && (
               <div className="border border-black/10 bg-white/30 p-4">
-                <p className="text-[10px] font-light uppercase tracking-[0.22em] text-black/40">Series</p>
+                <p className="text-sm font-medium text-black/75">Series</p>
                 <p className="mt-2 font-display text-2xl font-normal leading-none tracking-[-0.035em] text-black/85">{project.title}</p>
-                <p className="mt-3 text-xs font-light leading-5 text-black/55">{project.summary}</p>
+                <p className="mt-3 text-xs font-normal leading-5 text-black/75">{project.summary}</p>
               </div>
             )}
           </aside>
@@ -175,7 +175,7 @@ export default function ArchiveEntryPage() {
 
         {related.length > 0 && (
           <section className="mt-12 border-t border-black/10 pt-8">
-            <p className="text-[10px] font-light uppercase tracking-[0.24em] text-black/40">More from this series</p>
+            <p className="text-sm font-medium text-black/75">More from this series</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {related.map((relatedItem) => (
                 <Link
@@ -183,10 +183,10 @@ export default function ArchiveEntryPage() {
                   to={archiveEntryPath(relatedItem)}
                   className="group border border-black/10 bg-white/25 p-4 transition hover:-translate-y-1 hover:border-black/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                 >
-                  <p className="text-[10px] font-light uppercase tracking-[0.18em] text-black/40">
+                  <p className="text-sm font-medium text-black/75">
                     {archiveFormatLabel(relatedItem.format)} / {contentYear(relatedItem.date)}
                   </p>
-                  <p className="mt-2 line-clamp-3 text-sm font-light leading-5 text-black/75 group-hover:text-black">{relatedItem.title}</p>
+                  <p className="mt-2 line-clamp-3 text-sm font-normal leading-5 text-black/75 group-hover:text-black">{relatedItem.title}</p>
                 </Link>
               ))}
             </div>
@@ -201,7 +201,7 @@ function Field({ label, value }: { label: string; value?: string }) {
   if (!value) return null
   return (
     <div className="min-w-0">
-      <dt className="text-[10px] font-light uppercase tracking-[0.22em] text-black/40">{label}</dt>
+      <dt className="text-sm font-medium text-black/75">{label}</dt>
       <dd className="mt-1 text-sm font-normal text-black/80">{value}</dd>
     </div>
   )
@@ -215,12 +215,12 @@ function SeriesNavLink({ item, direction }: { item?: ArchiveItem; direction: "pr
       to={archiveEntryPath(item)}
       className={`group flex flex-col gap-2 border border-black/10 bg-white/25 p-4 transition hover:-translate-y-0.5 hover:border-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background ${isNext ? "sm:text-right" : ""}`}
     >
-      <span className={`inline-flex items-center gap-1 text-[10px] font-light uppercase tracking-[0.2em] text-black/40 ${isNext ? "sm:justify-end" : ""}`}>
+      <span className={`inline-flex items-center gap-1 text-sm font-medium text-black/75 ${isNext ? "sm:justify-end" : ""}`}>
         {!isNext && <ArrowLeft className="size-3.5" strokeWidth={1.6} />}
         {isNext ? "Next in series" : "Previous in series"}
         {isNext && <ArrowRight className="size-3.5" strokeWidth={1.6} />}
       </span>
-      <span className="line-clamp-2 text-sm font-light leading-5 text-black/80 group-hover:text-black">{item.title}</span>
+      <span className="line-clamp-2 text-sm font-normal leading-5 text-black/80 group-hover:text-black">{item.title}</span>
     </Link>
   )
 }
@@ -241,7 +241,7 @@ function ArchiveArtifact({ item }: { item: ArchiveItem }) {
             className="aspect-video w-full"
           />
         </div>
-        <figcaption className="mt-2 text-[10px] font-light uppercase tracking-[0.2em] text-black/40">
+        <figcaption className="mt-2 text-sm font-medium text-black/75">
           {archiveFormatLabel(item.format)} · {item.platform}
         </figcaption>
       </figure>
@@ -266,7 +266,7 @@ function ArchiveArtifact({ item }: { item: ArchiveItem }) {
           className="block aspect-video w-full object-cover"
         />
       </div>
-      <figcaption className="mt-2 text-[10px] font-light uppercase tracking-[0.2em] text-black/40">
+      <figcaption className="mt-2 text-sm font-medium text-black/75">
         {archiveFormatLabel(item.format)} · {item.platform}
       </figcaption>
     </figure>

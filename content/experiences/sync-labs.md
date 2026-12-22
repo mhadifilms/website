@@ -6,7 +6,7 @@ company: sync. labs
 role: Head of Innovation
 location: San Francisco, CA
 dateStart: "2023-08-01"
-summary: I joined to cut demos. Since then I’ve built our YouTube channel, our productions team and a lot of experiments, and now I lead innovation across research, engineering and production.
+summary: I joined to cut demos. Since then I’ve worked on our YouTube channel, helped build our productions team and prototyped a lot of things nobody asked for.
 href: https://sync.so
 visitLabel: Visit sync. labs
 logo: /media/logo-sync-labs.webp
@@ -19,9 +19,9 @@ logoFit: contain
 
 **Telling the story.** Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into [Crafting Magic](/archives/vlogumentaries/building-homies-french-alps). We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.
 
-**Building productions.** Once studios started sending us real film and TV work, we needed far more than a web app. I pushed early for the formats they work in, like ProRes and EXR. I built a workflow where every shot has its own ID, version and status, so we only redo what still needs work, and I wrote the first tools that run it. One early delivery nearly fell apart. Fixing it is what turned a handful of improvised steps into a process we could repeat. I helped bring in specialists and a production manager, and that team is now [sync. productions](/archives/miscellaneous/sync-productions).
+**Building productions.** Studios started sending us real film and TV work, and a web app wasn’t enough for it. I helped build [sync. productions](/archives/miscellaneous/sync-productions), which turned our lip sync technology into a visual dubbing service. I pushed early for the formats studios work in, like ProRes and EXR, and wrote the first version of our toolkit so several people could work on the same episode at once and revise single shots as notes came in. It has its own team now.
 
-**Research by experiment.** I like closing open questions quickly. [onegrain](https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers) removes film grain and puts it back, so our changes don’t give a shot away. I’ve also prototyped ways to match the right voice to the right face, replace a few words in a line without rerecording it and pull apart people talking over each other. Some of those ended up in the team’s hands. Others taught us what not to build. I also spent over a month building [a Premiere Pro prototype](https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk) so editors could lip sync without leaving their timeline. Our product team rebuilt it properly in a few days.
+**Trying things.** When research shows me something new, my first question is what we can make with it that we couldn’t before. It works the other way around too. I hated leaving my timeline to use our product, so I spent over a month building [a Premiere Pro prototype](https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk) before our product team rebuilt it properly in a few days. [onegrain](https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers) takes the film grain off a shot and puts it back, so our changes don’t give it away. I worked with VFX artists on how they do it by hand and tested mine against their tools. Some of what I try ends up with the team. The rest teaches us what not to build.
 
 - Head of Innovation, 2026 to present
 - Head of Production, June 2024 to March 2026

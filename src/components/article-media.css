@@ -18,7 +18,7 @@
 .post-prose h2,
 .post-prose h3 {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 650;
   line-height: 1.2;
   margin: 1.6em 0 0.65em !important;
   color: #000;
@@ -60,7 +60,7 @@
   font-style: italic;
   font-size: 23px;
   line-height: 1.6;
-  color: #5e5c51;
+  color: #35332a;
 }
 
 .post-prose pre {
@@ -108,7 +108,7 @@
   font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.6;
-  color: #656358;
+  color: #35332a;
   margin-top: 10px;
   text-align: center;
 }
@@ -150,7 +150,7 @@
   }
 }
 
-.post-prose figcaption { font-size:14px; line-height:1.6; max-width:65ch; margin:12px auto 0; color:#565449; }
+.post-prose figcaption { font-size:14px; line-height:1.6; max-width:65ch; margin:12px auto 0; color:#35332a; }
 
 .post-prose h2,
 .post-prose h3 { scroll-margin-top:32px; }

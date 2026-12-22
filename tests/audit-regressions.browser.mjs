@@ -1,7 +1,8 @@
-/* global document, getComputedStyle, MouseEvent, innerHeight, innerWidth, scrollY, clearTimeout */
+/* global document, MouseEvent, innerHeight, innerWidth, scrollY, clearTimeout */
 import { chromium, expect, firefox, webkit } from "@playwright/test"
 import { site } from "../src/content/generated.ts"
 
+const introText = site.intro.map(phrase => phrase.text).join(" ")
 const base = process.env.AUDIT_TEST_URL || "http://127.0.0.1:5213"
 const engine = process.env.AUDIT_TEST_BROWSER || "chrome"
 const browser = await ({ chrome: chromium, firefox, webkit })[engine].launch({
@@ -67,7 +68,7 @@ try {
   await expect(page.locator('script[data-page-jsonld]')).toHaveCount(1)
   const articleSchema = JSON.parse(await page.locator('script[data-page-jsonld]').textContent())
   expect(articleSchema.some(node => node["@type"] === "Article" && node.url?.replace(/\/$/, "") === "https://mhadifilms.com/archives/tools/chorus")).toBe(true)
-  expect(site.intro).toMatch(/innovation across tech, research and creativity.*sync\. labs/i)
+  expect(introText).toMatch(/Hadi.*sync\. labs/)
   expect(site.description).toMatch(/innovation.*tech.*research.*creativity/i)
   const siteSchema = await page.locator('script[type="application/ld+json"]:not([data-page-jsonld])').allTextContents()
   expect(siteSchema.length).toBeGreaterThan(0)
@@ -77,32 +78,32 @@ try {
   expect(await page.locator('script[type="application/ld+json"]').allTextContents()).toEqual(siteSchema)
 
   const nav = page.getByRole("navigation", { name: "Sections", exact: true })
-  const photo = page.getByRole("button", { name: "Next photo" })
-  const front = page.locator('.mac-screen img[data-depth="0"]')
-  // Every other photo hangs from the string, and the one on screen is put away.
-  await expect(page.locator('.photo-print:not([data-depth="0"])')).toHaveCount(site.polaroids.length - 1)
-  await expect(page.locator('.photo-print[data-depth="0"]')).toHaveCSS("opacity", "0")
-  await expect(page.locator(".photo-caption")).toHaveText(site.polaroids[0].caption)
-  const first = await front.getAttribute("src")
-  await photo.click()
-  await expect(front).not.toHaveAttribute("src", first)
-  await expect(page.locator(".photo-caption")).toHaveText(site.polaroids[1].caption)
-  await photo.press("ArrowLeft")
-  await expect(front).toHaveAttribute("src", first)
-  for (const moving of [front, page.locator(".photo-print").first(), page.locator(".project-link").first()]) {
-    expect(await moving.evaluate(element => parseFloat(getComputedStyle(element).transitionDuration))).toBeLessThan(0.01)
-  }
+  // Someone who asked for less motion gets stills, and nothing advances on its own.
+  await expect(page.locator(".mac-screen img")).toHaveAttribute("src", site.intro[0].media.replace(".mp4", ".jpg"))
+  await expect(page.locator("video, .film-toggle")).toHaveCount(0)
+  await page.locator(".phrase").nth(3).hover()
+  await expect(page.locator(".mac-screen img")).toHaveAttribute("src", site.intro[3].media.replace(".mp4", ".jpg"))
+  await expect(page.locator(".phrase[data-on]")).toHaveText(site.intro[3].text)
   await nav.getByRole("link", { name: "Home" }).press("ArrowRight")
   await expect(nav.getByRole("link", { name: "Work" })).toBeFocused()
   await nav.getByRole("link", { name: "Work" }).press("Enter")
   await sectionInView(page, "work")
   await expect(page).toHaveURL(`${base}/work`)
   await expect(page.locator("#work")).toBeFocused()
-  // The wall shows the range of the work, with one print for each pick.
+  // The list shows the range of the work.
   expect(site.featuredWork.length).toBe(12)
   expect(new Set(site.featuredWork.map(item => item.category)).size).toBeGreaterThanOrEqual(5)
   await expect(page.locator(".project h3")).toHaveText(site.featuredWork.map(item => item.title))
   await expect(page.locator(".project-medium")).toHaveText(site.featuredWork.map(item => item.medium))
+  // Prints come out as projects are read, and each one jumps back to its project.
+  const prints = page.locator(".prints button")
+  await expect(prints).toHaveCount(site.featuredWork.length)
+  await page.locator(".project").nth(6).evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }))
+  await expect(page.locator(".project[data-on] h3")).toHaveText(site.featuredWork[6].title)
+  await expect(page.locator(".prints button[data-hung]")).toHaveCount(7)
+  await expect(page.locator(".mac-screen img")).toHaveAttribute("src", site.featuredWork[6].clip.replace(".mp4", ".jpg"))
+  await prints.nth(1).click()
+  await expect(page.locator(".project[data-on] h3")).toHaveText(site.featuredWork[1].title)
   await page.locator(".project-link").filter({ hasText: "react-1" }).click()
   await expect(page.locator("h1")).toContainText("human editing tool")
   await page.goBack()
@@ -151,45 +152,54 @@ try {
     screen.on("request", request => downloads.push(request.url()))
     screen.setDefaultTimeout(10000)
     await screen.goto(`${base}/`)
-    await expect(screen.getByRole("button", { name: "Next photo" })).toBeEnabled()
     await expect(screen.locator("#home h1")).toHaveText("Hey, I’m Hadi.")
-    await expect(screen.locator(".intro-lead, .intro-more")).toHaveText(site.intro.split(/\n{2,}/))
+    await expect(screen.locator(".intro-copy")).toHaveText(introText)
     await expect(screen.locator('meta[name="description"]')).toHaveAttribute("content", site.description)
     await expect(screen.locator(".email-link")).toHaveAttribute("href", /^mailto:/)
     await screen.evaluate(() => document.fonts.ready)
-    expect(downloads.filter(url => /\.mp4$/.test(url))).toEqual([])
+    // Only the shot on screen downloads, not the whole reel.
+    expect(new Set(downloads.filter(url => /\.mp4$/.test(url))).size).toBeLessThanOrEqual(2)
     expect(await screen.evaluate(() => scrollY)).toBe(0)
-    for (const selector of ["#home h1", ".intro-lead", ".intro-more", ".intro-contact"]) {
+    for (const selector of ["#home h1", ".intro-lead", ".intro-contact", ".profile-icons a:last-child", ".film-toggle"]) {
       await expect(screen.locator(selector)).toBeInViewport({ ratio: 0.99 })
     }
     expect(await screen.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    expect(await screen.locator(".photo-stack").evaluate(el => el.getBoundingClientRect().top < innerHeight)).toBe(true)
-    if (width < 500) {
-      const button = screen.locator(".photo-deck")
-      const live = screen.locator("[aria-live=polite]").first()
-      const touch = { identifier: 1, clientY: 220 }
-      await button.dispatchEvent("touchstart", { touches: [{ ...touch, clientX: 230 }] })
-      await button.dispatchEvent("touchend", { changedTouches: [{ ...touch, clientX: 70 }] })
-      await expect(live).toContainText("2 of")
-    }
+    // The paragraph plays itself until it is paused.
+    await expect(screen.locator(".phrase").nth(1)).toHaveAttribute("data-on")
+    await screen.getByRole("button", { name: "Pause footage" }).click()
+    await expect.poll(() => screen.locator(".mac-screen video").evaluate(video => video.paused)).toBe(true)
+    await screen.getByRole("button", { name: "Play footage" }).click()
     await screen.locator("#work").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
     await expect(screen).toHaveURL(`${base}/work`)
     await screen.reload()
     await sectionInView(screen, "work")
     await expect(screen).toHaveTitle(/Selected work/)
+    await expect(screen).toHaveURL(`${base}/work`)
+    // On a phone the Macintosh is pinned, and jumps have to land below it.
+    if (width < 860) {
+      const pin = await screen.locator(".stage").evaluate(el => {
+        const probe = document.createElement("div")
+        probe.style.height = "var(--pin)"
+        el.append(probe)
+        const { height } = probe.getBoundingClientRect()
+        probe.remove()
+        return height
+      })
+      expect(pin).toBeGreaterThan(64)
+      expect(await screen.locator("#work h2").evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(pin)
+      const jumped = screen.locator(".project").nth(4)
+      await jumped.evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
+      expect(await jumped.locator("h3").evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(pin)
+    }
+    // The pinned screen lets go before the writing starts.
+    await screen.locator(".writing-picks").evaluate(el => el.scrollIntoView({ block: "start", behavior: "instant" }))
+    expect(await screen.evaluate(() => document.querySelector(".stage").getBoundingClientRect().bottom <= document.querySelector(".writing-picks").getBoundingClientRect().top + 1)).toBe(true)
     await expect(screen.locator(".project")).toHaveCount(site.featuredWork.length)
-    await expect.poll(() => screen.locator(".project img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
-    // The string runs unbroken along each row, whatever the number of columns.
-    expect(await screen.locator(".project").evaluateAll(cells => cells.every((cell, i) => {
-      const next = cells[i + 1]?.getBoundingClientRect()
-      const rect = cell.getBoundingClientRect()
-      return !next || Math.abs(next.top - rect.top) > 1 || Math.abs(next.left - rect.right) < 1
-    }))).toBe(true)
     // Highlights without a page here open the outside site in a new tab.
     const chaos = screen.locator('.project-link[href="https://mhadimedia.substack.com"]')
     await expect(chaos).toHaveAttribute("target", "_blank")
     await expect(screen.locator('.project-link[href*="github.com"]')).toHaveCount(0)
-    // A print low on the wall, so the reader returns to the same spot in the work section.
+    // A project low on the list, so the reader returns to the same spot in the work section.
     const trailer = screen.locator('.project-link[href="/archives/tools/rowmates"]')
     await trailer.evaluate(link => link.scrollIntoView({ block: "center", behavior: "instant" }))
     const before = await trailer.evaluate(link => link.getBoundingClientRect().top)
@@ -208,8 +218,10 @@ try {
 
   const staticPage = await browser.newPage({ javaScriptEnabled: false })
   await staticPage.goto(`${base}/`)
-  await expect(staticPage.locator("[data-static-portfolio] :is(.intro-lead, .intro-more)")).toHaveText(site.intro.split(/\n{2,}/))
-  await expect(staticPage.locator('.photo-print:not([data-depth="0"])')).toHaveCount(site.polaroids.length - 1)
+  await expect(staticPage.locator("[data-static-portfolio] .intro-copy")).toHaveText(introText)
+  // Without scripts the opening shot scrolls away and every project shows its cover.
+  await expect(staticPage.locator('.stage')).toHaveCSS('position', 'static')
+  await expect(staticPage.locator('.project-link img').first()).toBeVisible()
   await expect(staticPage.locator('meta[property="og:description"]')).toHaveAttribute("content", site.description)
   await expect(staticPage.locator(".email-link")).toBeInViewport()
   await staticPage.locator(".intro-lead a").click()

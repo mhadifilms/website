@@ -24,7 +24,7 @@ try {
     const fontFamilies = await page.locator('.lost-wordmark, .lost-screen-code, .lost-screen-title, .lost-screen-detail, .lost-disk-label, .lost-prompt, .lost-path').evaluateAll(elements =>
       elements.map(element => getComputedStyle(element).fontFamily.split(',')[0].replace(/["']/g, '').trim()),
     )
-    assert(fontFamilies.every(font => font === 'Raleway'), `One typeface throughout the 404: ${fontFamilies.join(', ')}`)
+    assert(fontFamilies.every(font => font === 'Radio Canada Big'), `One typeface throughout the 404: ${fontFamilies.join(', ')}`)
     for (const disk of await page.locator('[data-disk]').all()) {
       const bounds = await disk.boundingBox()
       assert(bounds && bounds.x >= -.5 && bounds.x + bounds.width <= width + .5, `Disk edges visible at ${width}px`)

@@ -39,7 +39,9 @@ export function useSectionRouter() {
       const line = atBottom ? window.innerHeight : Math.min(window.innerHeight * 0.3, 240)
       let current = sections[0]
       for (const { section, node } of targets) {
-        if (node && node.getBoundingClientRect().top <= line) current = section
+        // A jump stops below anything pinned to the top, which can be past the line.
+        const stop = node ? parseFloat(getComputedStyle(node).scrollMarginTop) + 4 : 0
+        if (node && node.getBoundingClientRect().top <= Math.max(line, stop)) current = section
       }
       setActiveId(current.id)
       const path = window.location.pathname.replace(/\/+$/, "") || "/"

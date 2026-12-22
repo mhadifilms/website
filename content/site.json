@@ -1,37 +1,47 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": "I work on innovation across tech, research and creativity. Right now I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video.\n\nI treat every idea as an experiment. Build a prototype, get it into people’s hands and iterate.",
-  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
-  "email": "hello@mhadifilms.com",
-  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. My first nickname at school was “paparazzi.”\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
-  "polaroids": [
+  "intro": [
     {
-      "src": "/media/hadi.jpg",
-      "alt": "Muhammad Hadi Yusufali smiling in warm light",
-      "caption": "me :)"
+      "text": "Hey, I’m Hadi.",
+      "media": "/media/clips/hadi.mp4"
     },
     {
-      "src": "/media/alps-ridge.jpg",
-      "alt": "Friends on a rocky ridge in the French Alps",
-      "caption": "the Alps"
+      "text": "I’m Head of Innovation at sync. labs,",
+      "media": "/media/clips/sync-hq.mp4"
     },
     {
-      "src": "/media/death-and-life.jpg",
-      "alt": "A blue-lit scene on a monitor on the set of Death and Life",
-      "caption": "on set"
+      "text": "where we edit people in video.",
+      "media": "/media/clips/emotions.mp4"
     },
     {
-      "src": "/media/tanzania-crossing.jpg",
-      "alt": "Zebras taking their time crossing a dirt road in Tanzania",
-      "caption": "rush hour"
+      "text": "I look for new things we can make with that,",
+      "media": "/media/clips/flying.mp4"
     },
     {
-      "src": "/media/rooftop.jpg",
-      "alt": "Two silhouettes watching the sun set between buildings",
-      "caption": "rooftop"
+      "text": "build the first version myself",
+      "media": "/media/clips/first-version.mp4"
+    },
+    {
+      "text": "and test it with the people who’d actually use it.",
+      "media": "/media/clips/hackroom.mp4"
+    },
+    {
+      "text": "One of those grew into a whole team.",
+      "media": "/media/clips/dinner.mp4"
+    },
+    {
+      "text": "My first nickname in high school was paparazzi.",
+      "media": "/media/clips/filming.mp4"
+    },
+    {
+      "text": "I still film everything.",
+      "media": "/media/clips/everything.mp4"
     }
   ],
+  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
+  "email": "hello@mhadifilms.com",
+  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. I spent a year filming everything at my school, then did it again the next year.\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
   "socials": [
     {
       "label": "Substack",
@@ -64,28 +74,31 @@
       "title": "sync. productions",
       "medium": "Production",
       "image": "/media/work/sync-productions.jpg",
-      "summary": "The team inside sync. labs that takes our models into film and TV. It started as two of us cutting demos by hand. I built the workflow and the team around it."
+      "summary": "Our visual dubbing service for studios, and the team that runs it. I helped build it and wrote the first version of its tools.",
+      "clip": "/media/clips/productions.mp4"
     },
     {
       "slug": "how-we-built-worlds-first-human-editing-tool",
       "title": "react-1",
       "medium": "AI research",
       "image": "/media/work/react-1.jpg",
-      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it."
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it.",
+      "clip": "/media/clips/react.mp4"
     },
     {
       "slug": "building-homies-french-alps",
       "title": "Crafting Magic",
       "medium": "Documentary series",
       "image": "/media/work/crafting-magic.jpg",
-      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps."
+      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps.",
+      "clip": "/media/clips/crafting-magic.mp4"
     },
     {
       "slug": "the-aesthetic-look-that-filmmakers",
       "title": "onegrain",
       "medium": "Research",
       "image": "/media/work/onegrain.jpg",
-      "summary": "VFX artists remove film grain before they work on a shot, then bring it back after. Both steps are tedious. This is my attempt at fixing them."
+      "summary": "VFX artists take the film grain off a shot, then have to bring it back after. I built a way to do both and tested it against the tools they use today."
     },
     {
       "title": "Creative Chaos",
@@ -99,14 +112,16 @@
       "medium": "Film company",
       "image": "/media/work/awaiten.jpg",
       "href": "https://awaiten.com",
-      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community."
+      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community.",
+      "clip": "/media/clips/awaiten.mp4"
     },
     {
       "slug": "started-podcast-share-stories",
       "title": "Journey Tellers",
       "medium": "Podcast",
       "image": "/media/work/journey-tellers.jpg",
-      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do."
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do.",
+      "clip": "/media/clips/podcast.mp4"
     },
     {
       "slug": "we-made-movie-six-weeks",
@@ -120,7 +135,7 @@
       "title": "sync. for Premiere",
       "medium": "Prototype",
       "image": "/media/work/premiere.jpg",
-      "summary": "I spent over a month vibe coding a Premiere Pro extension. Our product team rebuilt it properly in a few days."
+      "summary": "I hated leaving my timeline to use our product, so I prototyped a plugin. Our product team rebuilt it properly in a few days."
     },
     {
       "slug": "rowmates",

@@ -69,7 +69,8 @@ test("local images in content exist and none point at the retired publishing fol
   const paths = [
     ...archives.map(entry => entry.image),
     ...source.featuredWork.map(item => item.image),
-    ...source.polaroids.map(photo => photo.src),
+    ...[...source.intro.map(phrase => phrase.media), ...source.featuredWork.map(item => item.clip)]
+      .flatMap(path => path?.endsWith(".mp4") ? [path, path.replace(/\.mp4$/, ".jpg")] : [path]),
   ].filter(path => path?.startsWith("/"))
   for (const path of paths) {
     assert.ok(!path.startsWith("/publishing/"), path)
@@ -82,8 +83,8 @@ test("the section registry and generated portfolio agree with the CMS and local 
   const sections = portfolioSections(site.description)
   assert.equal(sections.find(s => s.id === "work").path, "/work")
   assert.equal(new Set(sections.map(s => s.path)).size, sections.length)
-  assert.ok(site.intro.trim())
-  assert.equal(site.intro, source.intro)
+  assert.ok(site.intro.every(phrase => phrase.text.trim() && phrase.media))
+  assert.deepEqual(site.intro, source.intro)
   assert.equal(site.description, source.description)
   // Every pick in the CMS must reach the page. One that stops resolving should fail here, not vanish.
   assert.deepEqual(site.featuredWork.map(item => item.title), source.featuredWork.map(item => item.title))
@@ -94,8 +95,5 @@ test("the section registry and generated portfolio agree with the CMS and local 
     // Code repositories live in the archive, not among the highlights.
     assert.ok(!archives.some(entry => entry.slug === item.slug && entry.href?.startsWith("https://github.com/")), item.title)
     if (item.image.startsWith("/")) await access("public" + item.image)
-  }
-  for (const photo of site.polaroids) {
-    if (photo.src.startsWith("/")) await access("public" + photo.src)
   }
 })

@@ -1,4 +1,4 @@
-.collection-pagination {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 24px;color:#45453c;font-size:14px;}
+.collection-pagination {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 24px;color:#35332a;font-size:14px;}
 .collection-pagination button {display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:8px 10px;border:1px solid #25252235;border-radius:3px;background:transparent;font:inherit;cursor:pointer;}
 .collection-pagination button:hover:not(:disabled) {border-color:#252522;background:#25252208;}
 .collection-pagination button:disabled {opacity:.4;cursor:default;}

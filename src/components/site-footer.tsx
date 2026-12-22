@@ -6,7 +6,7 @@ import { SocialLinks } from "./social-links"
 export function SiteFooter() {
   return (
     <footer className="portfolio-footer portfolio-width">
-      <p className="footer-tagline">Writing my <span>story</span> as you <b>read</b> it.<i aria-hidden="true" /></p>
+      <p className="footer-tagline">Writing my story as you read it.<i aria-hidden="true" /></p>
       <div>
         <a className="footer-email" href={`mailto:${site.email}`}>{site.email} <ArrowUpRight aria-hidden="true" /></a>
         <SocialLinks />

@@ -23,7 +23,7 @@ export function AboutSection() {
   return (
     <Section id="about" label="About" className="about-me">
       <div>
-        <h2>About <b>me</b></h2>
+        <h2>About me</h2>
         {site.bio.split(/\n+/).filter(Boolean).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         <Link to="/experiences#sync-labs" className="text-link">
           The whole sync. labs story <ArrowUpRight size={17} aria-hidden="true" />
