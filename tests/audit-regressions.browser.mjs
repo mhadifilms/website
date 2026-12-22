@@ -1,4 +1,4 @@
-/* global document, MouseEvent, innerHeight, innerWidth, scrollY, window, clearTimeout */
+/* global document, MouseEvent, innerHeight, innerWidth, scrollY, window, clearTimeout, requestAnimationFrame */
 import { chromium, expect, firefox, webkit } from "@playwright/test"
 import { site } from "../src/content/generated.ts"
 
@@ -204,11 +204,41 @@ async function openingAt(width, height) {
   await last.focus()
   await expect(last).toHaveAttribute("data-typed")
   await expect(last).toBeInViewport()
+  // The same goes for every link in between, and what can be read can be clicked.
+  for (const link of (await page.locator(".story-scroll a").all()).reverse()) {
+    await link.focus()
+    await expect(link).toHaveAttribute("data-typed")
+    await expect(link, at).toBeInViewport({ ratio: 0.9 })
+    await link.click({ trial: true })
+  }
+  // So can the print on top of the pile, which stays there while the mouse is on plain words.
+  await last.focus()
+  await expect(page.locator(".story-wall [data-down]")).toHaveCount(prints)
+  const plain = page.locator(".story-scroll span[data-run]")
+  await plain.nth(await plain.count() - 2).hover()
+  await expect(page.locator(".story-wall [data-lifted]")).toHaveCount(0)
+  // It has to land first. A click that needs a second try scrolls the page, and scrolling is what types the story.
+  const top = page.locator(".story-wall [data-new] a")
+  await expect.poll(() => top.evaluate(print => print.getAnimations().length)).toBe(0)
+  await top.click({ trial: true })
   await scrollScreens(page, 0)
   await nav.getByRole("link", { name: "About" }).click()
   await expect(page).toHaveURL(`${base}/about`)
   await expect(page.locator(".story-scroll .caret")).toBeInViewport()
   await expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page")
+
+  if (width === 390) {
+    // On its side a phone is too short for the opening, so it becomes two plain sections and back.
+    await nav.getByRole("link", { name: "Home" }).click()
+    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+    for (const size of [{ width: height, height: width }, { width, height }]) {
+      await page.setViewportSize(size)
+      await expect(page.locator(".opening[data-live]")).toHaveCount(size.height > size.width ? 1 : 0)
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+      await expect(nav.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page")
+      expect(new URL(page.url()).pathname).toBe("/")
+    }
+  }
 
   if (width === 1440) {
     // Things can be pulled around by the string, and letting go of one doesn't open it.
@@ -230,9 +260,15 @@ async function openingAt(width, height) {
     }).toBeLessThan(25)
     await page.mouse.up()
     await expect(page).toHaveURL(`${base}/work`)
+    // Letting go somewhere else entirely doesn't use up the next click.
+    await page.mouse.move(...await middle())
+    await page.mouse.down()
+    await page.mouse.move(x, 4, { steps: 6 })
+    await page.mouse.up()
     // It's still swinging, so no waiting for it to stop.
     await tape.click({ force: true })
     await expect(page.locator("h1")).toContainText("Podcast")
+    await expect(page.locator("main[data-reading-route]")).toBeVisible()
     await page.goBack()
   }
 
@@ -246,6 +282,8 @@ async function openingAt(width, height) {
   const before = await ticket.evaluate(link => link.getBoundingClientRect().top)
   await ticket.click()
   await expect(page.locator("h1")).toHaveText("rowmates")
+  // Leaving while its text is still loading counts as an error in Safari.
+  await expect(page.locator("main[data-reading-route]")).toBeVisible()
   await page.goBack()
   await expect(page).toHaveURL(`${base}/work`)
   await sectionInView(page, "work")

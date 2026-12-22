@@ -36,7 +36,6 @@ export function useSectionRouter() {
   }, [location.key, location.pathname])
 
   useEffect(() => {
-    const targets = sections.map(section => ({ section, node: spotFor(section.id, "start") }))
     let frame = 0
     const measure = () => {
       frame = 0
@@ -45,7 +44,9 @@ export function useSectionRouter() {
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       const line = atBottom ? window.innerHeight : Math.min(window.innerHeight * 0.3, 240)
       let current = sections[0]
-      for (const { section, node } of targets) {
+      for (const section of sections) {
+        // Looked up every time, because turning a phone can swap the opening for two plain sections.
+        const node = spotFor(section.id, "start")
         // A jump stops below anything pinned to the top, which can be past the line.
         const stop = node ? parseFloat(getComputedStyle(node).scrollMarginTop) + 4 : 0
         if (node && node.getBoundingClientRect().top <= Math.max(line, stop)) current = section

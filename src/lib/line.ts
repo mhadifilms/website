@@ -264,6 +264,12 @@ export function hang(wall: HTMLElement, { still = false, when = () => true }: Op
   }
 
   const tick = (now: number) => {
+    // Everything has left the string, so it goes straight back to rest instead of swinging them somewhere else.
+    if (!when()) {
+      rest()
+      measure()
+      return
+    }
     frame = requestAnimationFrame(tick)
     let due = Math.min(12, Math.floor((now - clock) / STEP))
     if (due < 1) return
@@ -315,6 +321,8 @@ export function hang(wall: HTMLElement, { still = false, when = () => true }: Op
     grab = { ...found, ...at, gx: dx * cos - dy * sin, gy: dx * sin + dy * cos, fromX: event.clientX, fromY: event.clientY }
   }
   const move = (event: PointerEvent) => {
+    // A press that opened a menu never says it ended.
+    if (grab && !event.buttons) release()
     if (grab) {
       Object.assign(grab, place(event))
       if (!dragged && Math.hypot(event.clientX - grab.fromX, event.clientY - grab.fromY) > 5) {
@@ -341,11 +349,11 @@ export function hang(wall: HTMLElement, { still = false, when = () => true }: Op
     grab = undefined
     delete wall.dataset.dragging
     wake()
+    setTimeout(() => { dragged = false })
   }
   // A drag ends in a click on whatever was dragged. That one isn't meant.
   const click = (event: MouseEvent) => {
     if (!dragged) return
-    dragged = false
     event.preventDefault()
     event.stopPropagation()
   }

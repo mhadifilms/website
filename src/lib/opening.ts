@@ -84,7 +84,7 @@ export function playOpening(track: HTMLElement) {
 
   track.dataset.live = ""
   const typed = typewriter(scroller)
-  const flash = scroller.textContent!.indexOf("paparazzi")
+  const flash = typed.runs.map(({ text }) => text).join("").indexOf("paparazzi")
 
   let W = 0
   let H = 0
@@ -255,12 +255,15 @@ export function playOpening(track: HTMLElement) {
     if (!link.matches(":focus-visible")) return
     const run = typed.runs.findIndex(({ element }) => element === link)
     let when = [0, 0.05]
+    let gone = false
     if (run >= 0) {
       const end = typed.starts[run] + typed.runs[run].text.length + 12
       when = [mix(TYPE[0], TYPE[1], Math.min(1, end / typed.total)), EXIT[0]]
+      // On a small screen it may have scrolled off the top of the story since.
+      gone = link.getBoundingClientRect().top < text.getBoundingClientRect().top + 20
     } else if (!hero.contains(link)) return
     const here = (window.scrollY - top) / H
-    if (here >= when[0] && here <= when[1]) return
+    if (here >= when[0] && here <= when[1] && !gone) return
     window.scrollTo({ top: top + when[0] * H, behavior: "instant" })
     // Catch up right away, or Safari goes looking for the link where it was before.
     count = look()
@@ -268,7 +271,7 @@ export function playOpening(track: HTMLElement) {
   }
   const lift = (event: Event) => {
     const slug = (event.target as Element).closest?.<HTMLElement>("[data-run][data-print]")?.dataset.print
-    prints.forEach(print => print.toggleAttribute("data-lifted", event.type !== "pointerout" && print.dataset.print === slug))
+    prints.forEach(print => print.toggleAttribute("data-lifted", event.type !== "pointerout" && !!slug && print.dataset.print === slug))
   }
 
   type()
