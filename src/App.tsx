@@ -36,6 +36,8 @@ export default function App() {
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/writing/*" element={<WritingRedirect />} />
+            {/* This post used to be filed under Tools. */}
+            <Route path="/archives/tools/building-app-every-day-idk-how-code" element={<WritingRedirect />} />
             <Route path="*" element={<NotFoundPage />} />
             <Route element={<SiteShell />}>
               <Route path="/archives/:categorySlug/:entrySlug" element={<ArchiveEntryPage />} />

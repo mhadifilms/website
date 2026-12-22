@@ -73,7 +73,7 @@ try {
   // Writing moved to Substack. Old links, including unknown ones, land there instead of a 404.
   const redirects = JSON.parse(await fs.readFile('content/writing-redirects.json', 'utf8'))
   await page.route('https://mhadimedia.substack.com/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Substack</title>' }))
-  for (const [from, to] of [['/writing/hello-world', redirects['/writing/hello-world']], ['/writing/not-a-real-post', 'https://mhadimedia.substack.com/']]) {
+  for (const [from, to] of [['/writing/hello-world', redirects['/writing/hello-world']], ['/archives/tools/building-app-every-day-idk-how-code', redirects['/archives/tools/building-app-every-day-idk-how-code']], ['/writing/not-a-real-post', 'https://mhadimedia.substack.com/']]) {
     await page.goto(base + from)
     await page.waitForURL(url => url.href.replace(/\/$/, '') === to.replace(/\/$/, ''))
   }
