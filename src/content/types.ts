@@ -3,27 +3,47 @@ export type SocialLink = {
   href: string
 }
 
+/** Where a pick opens: an archive entry on this site, or a link somewhere else. */
+type Destination = {
+  slug?: string
+  category?: ArchiveCategory
+  href?: string
+}
+
+/** One stretch of the story. A stretch that opens something can drop a photo of it too. */
+export type StoryPiece = Destination & {
+  text: string
+  image?: string
+  alt?: string
+  caption?: string
+}
+
+/** The physical thing a project hangs from the string as. */
+export type WorkForm =
+  | "print" | "film" | "booth" | "grain" | "pass" | "cassette"
+  | "slate" | "ticket" | "floppy" | "photos" | "card"
+
+export type WorkItem = Destination & {
+  title: string
+  summary: string
+  form: WorkForm
+  /** Pictures on the object, for the forms that have any. */
+  images?: string[]
+}
+
 export type SiteConfig = {
   name: string
   shortName?: string
-  /** One paragraph, split into phrases. Each phrase has the shot that plays with it. */
-  intro: { text: string; media: string }[]
+  intro: string
+  /** Words in the introduction that open something. Their picture shows on the Macintosh. */
+  introLinks: { text: string; href: string; image: string }[]
   description: string
   email: string
-  bio: string
-  /** Archive picks have a slug. External highlights and Substack writing have an href. */
-  featuredWork: {
-    slug?: string
-    title: string
-    medium: string
-    summary: string
-    image: string
-    /** Silent loop for the Macintosh. The cover plays its part when there is none. */
-    clip?: string
-    category?: ArchiveCategory
-    href?: string
-  }[]
-  selectedWriting: { title: string; href: string; date: string }[]
+  portrait: { image: string; alt: string; caption: string }
+  /** The pieces join into one text. A blank line starts a new paragraph. */
+  story: StoryPiece[]
+  featuredWork: WorkItem[]
+  selectedWriting: { title: string; href: string; date: string; opening: string }[]
   socials: SocialLink[]
 }
 

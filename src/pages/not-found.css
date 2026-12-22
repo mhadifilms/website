@@ -4,7 +4,7 @@
   flex-direction: column;
   overflow: clip;
   color: #25241f;
-  background: var(--color-background);
+  background: #fffff6;
   font-family: var(--font-sans);
 }
 

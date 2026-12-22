@@ -56,7 +56,8 @@ export function archiveEntryLink(item: { category?: ArchiveCategory; slug?: stri
   if (item.category && item.slug && item.category !== "Writings") {
     return { href: archiveEntryPath({ category: item.category, slug: item.slug }), external: false }
   }
-  return { href: item.href ?? SUBSTACK_URL, external: true }
+  const href = item.href ?? SUBSTACK_URL
+  return { href, external: !href.startsWith("/") }
 }
 
 export function archiveFormatLabel(format: ArchiveFormat) {

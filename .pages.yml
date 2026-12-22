@@ -15,18 +15,25 @@ content:
         label: Short name
         type: string
       - name: intro
-        label: Introduction (one paragraph, split into phrases that each play a shot)
+        label: Introduction
+        type: text
+        required: true
+      - name: introLinks
+        label: Links in the introduction
         type: object
-        list:
-          min: 1
+        list: true
         fields:
           - name: text
-            label: Phrase
+            label: Words to link (exactly as they appear in the introduction)
             type: string
             required: true
-          - name: media
-            label: Shot (path to a silent mp4 with a jpg of the same name beside it, or an image)
+          - name: href
+            label: Link
             type: string
+            required: true
+          - name: image
+            label: Picture for the Macintosh
+            type: image
             required: true
       - name: description
         label: SEO / meta description
@@ -34,9 +41,40 @@ content:
       - name: email
         label: Email
         type: string
-      - name: bio
-        label: About bio
-        type: text
+      - name: portrait
+        label: Portrait (starts on the Macintosh, ends up as the first print)
+        type: object
+        fields:
+          - name: image
+            label: Photo (square)
+            type: image
+          - name: alt
+            label: What's in the photo
+            type: string
+          - name: caption
+            label: Handwritten caption
+            type: string
+      - name: story
+        label: Story (pieces join into one text, a blank line starts a new paragraph)
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Words
+            type: text
+            required: true
+          - name: slug
+            label: Archive slug (makes these words a link)
+            type: string
+          - name: image
+            label: Photo that drops as these words are typed (square, optional)
+            type: image
+          - name: alt
+            label: What's in the photo
+            type: string
+          - name: caption
+            label: Handwritten caption
+            type: string
       - name: featuredWork
         label: Selected work
         type: object
@@ -52,26 +90,34 @@ content:
             label: Title
             type: string
             required: true
-          - name: medium
-            label: Type of work
-            type: string
+          - name: form
+            label: What it hangs from the string as
+            type: select
             required: true
-          - name: image
-            label: Cover
+            options:
+              values: ["print", "film", "booth", "grain", "pass", "cassette", "slate", "ticket", "floppy", "photos", "card"]
+          - name: images
+            label: Pictures on it (not needed for a cassette, slate, floppy or card)
             type: image
-            required: true
-          - name: clip
-            label: Clip for the Macintosh (optional path to a silent mp4)
-            type: string
+            list: true
           - name: summary
             label: What I did
             type: text
             required: true
       - name: writingPicks
-        label: Featured writing (archive slugs of Substack posts, in order)
-        type: string
+        label: Featured writing (Substack posts, in order)
+        type: object
         list:
           max: 3
+        fields:
+          - name: slug
+            label: Archive slug
+            type: string
+            required: true
+          - name: opening
+            label: How the post opens (printed on the page)
+            type: text
+            required: true
       - name: socials
         label: Social links
         type: object

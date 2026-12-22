@@ -1,11 +1,10 @@
 import type { KeyboardEvent } from "react"
 
-// Keep normal Tab and modified link behavior, with arrow shortcuts for both navs.
+// Keep normal Tab and modified link behavior, with arrow keys as a shortcut.
 export function moveSectionFocus(event: KeyboardEvent<HTMLElement>) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
-  const links = Array.from(event.currentTarget.querySelectorAll<HTMLElement>("a, summary"))
-    .filter(link => link.tagName === "SUMMARY" || !link.closest("details:not([open])"))
-  const index = links.indexOf(event.target as HTMLElement)
+  const links = Array.from(event.currentTarget.querySelectorAll("a"))
+  const index = links.indexOf(event.target as HTMLAnchorElement)
   if (index < 0) return
 
   let next: number

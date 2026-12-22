@@ -11,6 +11,13 @@ function sectionForPath(pathname: string) {
   return sections.find(section => section.path === sectionPath) ?? sections[0]
 }
 
+// The opening pins the introduction and the story to one screen, so it marks
+// where the story starts and the best place to land in it.
+function spotFor(id: string, kind: "start" | "landing") {
+  const mark = document.querySelector<HTMLElement>(`[data-${kind}="${id}"]`)
+  return mark?.offsetParent ? mark : document.getElementById(id)
+}
+
 export function useSectionRouter() {
   const location = useLocation()
   const [activeId, setActiveId] = useState(() => sectionForPath(location.pathname).id)
@@ -24,12 +31,12 @@ export function useSectionRouter() {
       : null
     const element = role ?? document.getElementById(target.id)
     if (target.id === "home") window.scrollTo({ top: 0, behavior: "instant" })
-    else element?.scrollIntoView({ block: "start", behavior: "instant" })
+    else (role ?? spotFor(target.id, "landing"))?.scrollIntoView({ block: "start", behavior: "instant" })
     if (location.key !== "default") element?.focus({ preventScroll: true })
   }, [location.key, location.pathname])
 
   useEffect(() => {
-    const targets = sections.map(section => ({ section, node: document.getElementById(section.id) }))
+    const targets = sections.map(section => ({ section, node: spotFor(section.id, "start") }))
     let frame = 0
     const measure = () => {
       frame = 0

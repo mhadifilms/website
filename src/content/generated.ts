@@ -4,47 +4,247 @@ import type { ArchiveItem, Experience, Project, SiteConfig } from "./types"
 export const site: SiteConfig = {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "intro": [
+  "intro": "I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video. I invent new ways to use it, build the first version myself and test it with the people who’d actually use it. I also make films with Awaiten and write Creative Chaos.",
+  "introLinks": [
     {
-      "text": "Hey, I’m Hadi.",
-      "media": "/media/clips/hadi.mp4"
+      "text": "sync. labs",
+      "href": "/experiences#sync-labs",
+      "image": "/media/work/sync-productions.jpg"
     },
     {
-      "text": "I’m Head of Innovation at sync. labs,",
-      "media": "/media/clips/sync-hq.mp4"
+      "text": "Awaiten",
+      "href": "https://awaiten.com",
+      "image": "/media/work/awaiten.jpg"
     },
     {
-      "text": "where we edit people in video.",
-      "media": "/media/clips/emotions.mp4"
-    },
-    {
-      "text": "I look for new things we can make with that,",
-      "media": "/media/clips/flying.mp4"
-    },
-    {
-      "text": "build the first version myself",
-      "media": "/media/clips/first-version.mp4"
-    },
-    {
-      "text": "and test it with the people who’d actually use it.",
-      "media": "/media/clips/hackroom.mp4"
-    },
-    {
-      "text": "One of those grew into a whole team.",
-      "media": "/media/clips/dinner.mp4"
-    },
-    {
-      "text": "My first nickname in high school was paparazzi.",
-      "media": "/media/clips/filming.mp4"
-    },
-    {
-      "text": "I still film everything.",
-      "media": "/media/clips/everything.mp4"
+      "text": "Creative Chaos",
+      "href": "https://mhadimedia.substack.com",
+      "image": "/media/work/creative-chaos.jpg"
     }
   ],
   "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I turned to the one hobby I had, content creation. I spent a year filming everything at my school, then did it again the next year.\n\nThat hobby kept growing. I make documentaries, music videos and brand films with Awaiten Films, the company I run with my friend Aalyan. I write on Substack, started a podcast and build whatever tool I wish already existed.\n\nThe podcast is how I found sync. labs. I wanted to bring it to other languages and asked for access to an early lip sync demo. I started out cutting demos and I’m now Head of Innovation.",
+  "portrait": {
+    "image": "/media/story/me.webp",
+    "alt": "Hadi smiling beside a cinema camera on a tripod",
+    "caption": "me :)"
+  },
+  "story": [
+    {
+      "text": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I "
+    },
+    {
+      "text": "spent a year recording everything at my school",
+      "image": "/media/story/school.webp",
+      "alt": "Hadi filming with a camera and a microphone",
+      "caption": "paparazzi",
+      "slug": "spent-year-recording-everything-school-2021-22",
+      "category": "Vlogumentaries"
+    },
+    {
+      "text": ". My first nickname was paparazzi. Then I "
+    },
+    {
+      "text": "did it again",
+      "slug": "spent-year-recording-everything-school-2022-23",
+      "category": "Vlogumentaries"
+    },
+    {
+      "text": ".\n\nI "
+    },
+    {
+      "text": "started a podcast",
+      "image": "/media/story/podcast.webp",
+      "alt": "Hadi and Ali recording the podcast at a round table",
+      "caption": "the podcast",
+      "slug": "started-podcast-share-stories",
+      "category": "Miscellaneous"
+    },
+    {
+      "text": " and wanted it in other languages, so I asked sync. labs for an early lip sync demo. I started out cutting demos there. Since then "
+    },
+    {
+      "text": "my CEO made me jump off a cliff",
+      "image": "/media/story/cliff.webp",
+      "alt": "A paraglider holding an open sync. laptop in the air",
+      "caption": "brb, deploying",
+      "slug": "ceo-made-me-jump-off-cliff",
+      "category": "Vlogumentaries"
+    },
+    {
+      "text": " and we "
+    },
+    {
+      "text": "launched our startup from the Swiss Alps",
+      "image": "/media/story/alps.webp",
+      "alt": "Hadi taking a photo on a trail in the Alps",
+      "caption": "the alps",
+      "slug": "we-launched-startup-swiss-alps",
+      "category": "Vlogumentaries"
+    },
+    {
+      "text": ".\n\nI "
+    },
+    {
+      "text": "lived in Berkeley as a rejected student",
+      "image": "/media/story/berkeley.webp",
+      "alt": "The Berkeley clock tower at night behind bare branches",
+      "caption": "berkeley",
+      "slug": "living-berkeley-rejected-student",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/living-in-berkeley-as-a-rejected"
+    },
+    {
+      "text": ". Then I went to LA for the summer, "
+    },
+    {
+      "text": "rented seven electric scooters in one day",
+      "image": "/media/story/scooters.webp",
+      "alt": "Friends reading a script together in a living room",
+      "caption": "LA",
+      "slug": "just-rented-seven-electric-scooters-one-day",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/just-rented-seven-electric-scooters"
+    },
+    {
+      "text": " and "
+    },
+    {
+      "text": "made a movie in six weeks",
+      "image": "/media/story/movie.webp",
+      "alt": "A camera operator filming a cheering crew on set",
+      "caption": "on set",
+      "slug": "we-made-movie-six-weeks",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks"
+    },
+    {
+      "text": ".\n\nNow I’m "
+    },
+    {
+      "text": "building an app every day, but idk how to code",
+      "image": "/media/story/graph.webp",
+      "alt": "A graph of daily code contributions filling up in the autumn",
+      "caption": "idk how to code",
+      "slug": "building-app-every-day-idk-how-code",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk"
+    },
+    {
+      "text": "."
+    }
+  ],
+  "featuredWork": [
+    {
+      "title": "sync. productions",
+      "form": "print",
+      "images": [
+        "/media/sync-productions.jpg"
+      ],
+      "summary": "Our visual dubbing service for studios. They send us an episode or a film, and we send back every shot with the actors’ lips matching the new language or the new line. It started as two of us cutting demos by hand. I helped build the team and wrote the first version of its tools.",
+      "slug": "sync-productions",
+      "category": "Miscellaneous"
+    },
+    {
+      "title": "Crafting Magic",
+      "form": "film",
+      "images": [
+        "/media/work/film-cliff.webp",
+        "/media/work/film-google.webp",
+        "/media/work/film-swiss.webp",
+        "/media/work/film-india.webp",
+        "/media/work/film-french.webp",
+        "/media/work/film-bali.webp",
+        "/media/work/film-office.webp",
+        "/media/work/film-ny.webp"
+      ],
+      "summary": "The series I produced and edited about building sync. labs, from San Francisco to the Alps, Hyderabad and Bali.",
+      "slug": "building-homies-french-alps",
+      "category": "Vlogumentaries"
+    },
+    {
+      "title": "react-1",
+      "form": "booth",
+      "images": [
+        "/media/work/booth.webp"
+      ],
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it.",
+      "slug": "how-we-built-worlds-first-human-editing-tool",
+      "category": "Vlogumentaries"
+    },
+    {
+      "title": "onegrain",
+      "form": "grain",
+      "images": [
+        "/media/work/grain.webp"
+      ],
+      "summary": "VFX artists take the film grain off a shot, then have to bring it back after. I built a way to do both and tested it against the tools they use today.",
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers"
+    },
+    {
+      "title": "Awaiten Films",
+      "form": "pass",
+      "images": [
+        "/media/logo-awaiten.webp"
+      ],
+      "href": "https://awaiten.com",
+      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community."
+    },
+    {
+      "title": "Journey Tellers",
+      "form": "cassette",
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do.",
+      "slug": "started-podcast-share-stories",
+      "category": "Miscellaneous"
+    },
+    {
+      "title": "Death and Life",
+      "form": "slate",
+      "summary": "A short film we made in six weeks at UCLA. I was the editor.",
+      "slug": "we-made-movie-six-weeks",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks"
+    },
+    {
+      "title": "rowmates",
+      "form": "ticket",
+      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back.",
+      "images": [
+        "/media/work/rowmates.jpg"
+      ],
+      "slug": "rowmates",
+      "category": "Tools"
+    },
+    {
+      "title": "sync. for Premiere",
+      "form": "floppy",
+      "summary": "I hated leaving my timeline to use our product, so I prototyped a plugin. Our product team rebuilt it properly in a few days.",
+      "slug": "building-app-every-day-idk-how-code",
+      "category": "Writings",
+      "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk"
+    },
+    {
+      "title": "coglayer",
+      "form": "card",
+      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users.",
+      "slug": "coglayer",
+      "category": "Tools"
+    },
+    {
+      "title": "Streets of New York",
+      "form": "photos",
+      "images": [
+        "/media/work/ny-sax.webp",
+        "/media/work/ny-cart.webp",
+        "/media/work/ny-homesick.webp"
+      ],
+      "summary": "Street photography from a trip to New York.",
+      "slug": "streets-of-new-york",
+      "category": "Photography"
+    }
+  ],
   "socials": [
     {
       "label": "Substack",
@@ -71,125 +271,24 @@ export const site: SiteConfig = {
       "href": "https://github.com/mhadifilms"
     }
   ],
-  "featuredWork": [
-    {
-      "slug": "sync-productions",
-      "title": "sync. productions",
-      "medium": "Production",
-      "summary": "Our visual dubbing service for studios, and the team that runs it. I helped build it and wrote the first version of its tools.",
-      "image": "/media/work/sync-productions.jpg",
-      "clip": "/media/clips/productions.mp4",
-      "category": "Miscellaneous"
-    },
-    {
-      "slug": "how-we-built-worlds-first-human-editing-tool",
-      "title": "react-1",
-      "medium": "AI research",
-      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it.",
-      "image": "/media/work/react-1.jpg",
-      "clip": "/media/clips/react.mp4",
-      "category": "Vlogumentaries"
-    },
-    {
-      "slug": "building-homies-french-alps",
-      "title": "Crafting Magic",
-      "medium": "Documentary series",
-      "summary": "The series I produced and edited about building sync. labs. This episode is two weeks under one roof in the French Alps.",
-      "image": "/media/work/crafting-magic.jpg",
-      "clip": "/media/clips/crafting-magic.mp4",
-      "category": "Vlogumentaries"
-    },
-    {
-      "slug": "the-aesthetic-look-that-filmmakers",
-      "title": "onegrain",
-      "medium": "Research",
-      "summary": "VFX artists take the film grain off a shot, then have to bring it back after. I built a way to do both and tested it against the tools they use today.",
-      "image": "/media/work/onegrain.jpg",
-      "category": "Writings",
-      "href": "https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers"
-    },
-    {
-      "title": "Creative Chaos",
-      "medium": "Writing",
-      "summary": "My Substack. Essays about building, filmmaking and figuring things out as I go.",
-      "image": "/media/work/creative-chaos.jpg",
-      "href": "https://mhadimedia.substack.com"
-    },
-    {
-      "title": "Awaiten Films",
-      "medium": "Film company",
-      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community.",
-      "image": "/media/work/awaiten.jpg",
-      "clip": "/media/clips/awaiten.mp4",
-      "href": "https://awaiten.com"
-    },
-    {
-      "slug": "started-podcast-share-stories",
-      "title": "Journey Tellers",
-      "medium": "Podcast",
-      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do.",
-      "image": "/media/work/journey-tellers.jpg",
-      "clip": "/media/clips/podcast.mp4",
-      "category": "Miscellaneous"
-    },
-    {
-      "slug": "we-made-movie-six-weeks",
-      "title": "Death and Life",
-      "medium": "Short film",
-      "summary": "A short film we made in six weeks at UCLA. I was the editor.",
-      "image": "/media/work/death-and-life.jpg",
-      "category": "Writings",
-      "href": "https://mhadimedia.substack.com/p/we-made-a-movie-in-six-weeks"
-    },
-    {
-      "slug": "building-app-every-day-idk-how-code",
-      "title": "sync. for Premiere",
-      "medium": "Prototype",
-      "summary": "I hated leaving my timeline to use our product, so I prototyped a plugin. Our product team rebuilt it properly in a few days.",
-      "image": "/media/work/premiere.jpg",
-      "category": "Writings",
-      "href": "https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk"
-    },
-    {
-      "slug": "rowmates",
-      "title": "rowmates",
-      "medium": "Web app",
-      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back.",
-      "image": "/media/work/rowmates.jpg",
-      "category": "Tools"
-    },
-    {
-      "slug": "streets-of-new-york",
-      "title": "Streets of New York",
-      "medium": "Photography",
-      "summary": "Street photography from a trip to New York.",
-      "image": "/media/work/new-york.jpg",
-      "category": "Photography"
-    },
-    {
-      "slug": "coglayer",
-      "title": "coglayer",
-      "medium": "Product design",
-      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users.",
-      "image": "/media/work/coglayer.jpg",
-      "category": "Tools"
-    }
-  ],
   "selectedWriting": [
+    {
+      "href": "https://mhadimedia.substack.com/p/the-next-hollywood-is-unscripted",
+      "title": "the next hollywood is unscripted.",
+      "date": "2025-03-01",
+      "opening": "In a world where every skill can be mastered by anyone, and the value of all skills goes to zero, those who stand out will be the best storytellers.\n\nNot stories that have been scripted, rather authentic stories - ones that are lived, captured, and shared with the world.\n\nOne could call these stories documentaries, video blogs (vlogs), or short films.\n\nBut on their own, there’s nothing special about those."
+    },
     {
       "href": "https://mhadimedia.substack.com/p/the-power-of-the-sun-in-the-palm",
       "title": "master of my prompt, master of the universe.",
-      "date": "2026-08-09"
+      "date": "2026-08-09",
+      "opening": "Exactly one diurnal span ago, I am faced with a dilemma.\n\nMy weekly OpenAI Codex Usage Limits\nAre to reset in exactly 24 hours,\nYet tragically\nI have used a mere 40% of my weekly usage limit.\n\nWhat a shame."
     },
     {
-      "href": "https://mhadimedia.substack.com/p/just-rented-seven-electric-scooters",
-      "title": "just rented seven electric scooters in one day",
-      "date": "2025-08-22"
-    },
-    {
-      "href": "https://mhadimedia.substack.com/p/living-in-berkeley-as-a-rejected",
-      "title": "living in berkeley as a rejected student ",
-      "date": "2024-11-06"
+      "href": "https://mhadimedia.substack.com/p/im-officially-done-with-waymos",
+      "title": "i'm officially done with waymo's",
+      "date": "2024-09-27",
+      "opening": "In the past 24 hours, I’ve been greeted with “Salaamun Alaykum” (peace be upon you in Arabic, a greeting Muslims use) in three out of four Uber rides I took.\n\nIt’s either a strange coincidence that every driver I get happens to be Muslim like me, or it’s a sign.\n\nMaybe self-driving cars aren’t as cool as I thought after all."
     }
   ]
 }
@@ -208,7 +307,7 @@ export const experiences = [
     "visitLabel": "Visit sync. labs",
     "logo": "/media/logo-sync-labs.webp",
     "logoFit": "contain",
-    "html": "<p><strong>How I found it.</strong> In eleventh grade I was running a podcast called Journey Tellers and wanted to bring it to people in other languages. Then I saw a clip of Lex Fridman and Mark Zuckerberg dubbed into Hindi, with their lips moving to match. Prady, who made it, was building what became sync. labs. I asked him on Twitter for access, joined the Discord and offered to help run it. When he needed a video editor to make more demos, I sent him my work. I freelanced for a couple of weeks, then joined as a growth intern.</p>\n<p><strong>Demos by hand.</strong> There was no pipeline yet, so every demo was put together by hand. Pick a scene people know, translate it line by line, clone the voices, line up the audio and run the model one piece at a time. A Gladiator clip was one of our first launch demos. I spent about four hours on one from Across the Spider-Verse, my favorite film. The ones that failed were useful too, because they showed us exactly where the model broke.</p>\n<p><strong>Telling the story.</strong> Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into <a href=\"/archives/vlogumentaries/building-homies-french-alps\">Crafting Magic</a>. We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.</p>\n<p><strong>Building productions.</strong> Studios started sending us real film and TV work, and a web app wasn’t enough for it. I helped build <a href=\"/archives/miscellaneous/sync-productions\">sync. productions</a>, which turned our lip sync technology into a visual dubbing service. I pushed early for the formats studios work in, like ProRes and EXR, and wrote the first version of our toolkit so several people could work on the same episode at once and revise single shots as notes came in. It has its own team now.</p>\n<p><strong>Trying things.</strong> When research shows me something new, my first question is what we can make with it that we couldn’t before. It works the other way around too. I hated leaving my timeline to use our product, so I spent over a month building <a href=\"https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk\">a Premiere Pro prototype</a> before our product team rebuilt it properly in a few days. <a href=\"https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers\">onegrain</a> takes the film grain off a shot and puts it back, so our changes don’t give it away. I worked with VFX artists on how they do it by hand and tested mine against their tools. Some of what I try ends up with the team. The rest teaches us what not to build.</p>\n<ul>\n<li>Head of Innovation, 2026 to present</li>\n<li>Head of Production, June 2024 to March 2026</li>\n<li>Growth Marketer, November 2023 to June 2024</li>\n<li>Growth Intern, August to November 2023</li>\n</ul>\n"
+    "html": "<p><strong>How I found it.</strong> In eleventh grade I was running a podcast called Journey Tellers and wanted to bring it to people in other languages. Then I saw a clip of Lex Fridman and Mark Zuckerberg dubbed into Hindi, with their lips moving to match. Prady, who made it, was building what became sync. labs. I asked him on Twitter for access, joined the Discord and offered to help run it. When he needed a video editor to make more demos, I sent him my work. I freelanced for a couple of weeks, then joined as a growth intern.</p>\n<p><strong>Demos by hand.</strong> There was no pipeline yet, so every demo was put together by hand. Pick a scene people know, translate it line by line, clone the voices, line up the audio and run the model one piece at a time. A Gladiator clip was one of our first launch demos. I spent about four hours on one from Across the Spider-Verse, my favorite film. The ones that failed were useful too, because they showed us exactly where the model broke.</p>\n<p><strong>Telling the story.</strong> Prady and I started filming weekly changelog videos at Founders Inc. They grew into vlogs about the people building the company, and then into <a href=\"/archives/vlogumentaries/building-homies-french-alps\">Crafting Magic</a>. We filmed two weeks in the French Alps, passed 1,000 subscribers, and people around San Francisco started telling us they knew the company from the videos.</p>\n<p><strong>Building productions.</strong> Studios started sending us real film and TV work, and a web app wasn’t enough for it. I helped build <a href=\"/archives/miscellaneous/sync-productions\">sync. productions</a>, which turned our lip sync technology into a visual dubbing service. I pushed early for the formats studios work in, like ProRes and EXR, and wrote the first version of our toolkit so several people could work on the same episode at once and revise single shots as notes came in. It has its own team now.</p>\n<p><strong>Trying things.</strong> When research shows me something new, my first question is what we can make with it that we couldn’t before. It works the other way around too. I hated leaving my timeline to use our product, so I spent over a month building <a href=\"https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk\">a Premiere Pro prototype</a> before our product team rebuilt it properly in a few days. <a href=\"https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers\">onegrain</a> takes the film grain off a shot and puts it back, so our changes don’t give it away. I worked with VFX artists on how they do it by hand and tested mine against their tools. Some of what I try ends up with the team. The rest teaches us what not to build.</p>\n<ul>\n<li>Head of Innovation<br>2026 to present</li>\n<li>Head of Production<br>June 2024 to March 2026</li>\n<li>Growth Marketer<br>November 2023 to June 2024</li>\n<li>Growth Intern<br>August to November 2023</li>\n</ul>\n"
   },
   {
     "title": "Co-Founder at Awaiten Films",
@@ -292,7 +391,8 @@ export const experiences = [
     "location": "Worldwide",
     "dateStart": "2017",
     "summary": "I’ve been shooting and editing videos since 2017, mostly for small teams and community organizations.",
-    "logo": "/media/figma-mhadi-camera.webp",
+    "logo": "/media/story/me.webp",
+    "logoFit": "cover",
     "html": "<p>A lot of that work meant doing everything from running the camera to cleaning up the audio and grading the final cut. I also co-founded SR Studios to help other young filmmakers get started.</p>\n"
   }
 ] satisfies Experience[]

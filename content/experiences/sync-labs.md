@@ -23,7 +23,11 @@ logoFit: contain
 
 **Trying things.** When research shows me something new, my first question is what we can make with it that we couldn’t before. It works the other way around too. I hated leaving my timeline to use our product, so I spent over a month building [a Premiere Pro prototype](https://mhadimedia.substack.com/p/building-an-app-every-day-but-idk) before our product team rebuilt it properly in a few days. [onegrain](https://mhadimedia.substack.com/p/the-aesthetic-look-that-filmmakers) takes the film grain off a shot and puts it back, so our changes don’t give it away. I worked with VFX artists on how they do it by hand and tested mine against their tools. Some of what I try ends up with the team. The rest teaches us what not to build.
 
-- Head of Innovation, 2026 to present
-- Head of Production, June 2024 to March 2026
-- Growth Marketer, November 2023 to June 2024
-- Growth Intern, August to November 2023
+- Head of Innovation\
+  2026 to present
+- Head of Production\
+  June 2024 to March 2026
+- Growth Marketer\
+  November 2023 to June 2024
+- Growth Intern\
+  August to November 2023

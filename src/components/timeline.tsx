@@ -52,6 +52,7 @@ export function Timeline({ items }: { items: Experience[] }) {
                 aria-expanded={open}
                 onClick={() => toggle(item.slug)}
               >
+                <img src={withBase(item.logo)} alt="" width="42" height="42" loading="lazy" style={{ objectFit: item.logoFit }} />
                 <span className="company">{item.company}</span>
                 <span>{item.role}</span>
                 <span className="tenure">{formatDateRange(item.dateStart, item.dateEnd)}</span>
@@ -60,16 +61,13 @@ export function Timeline({ items }: { items: Experience[] }) {
             </h3>
             <div id={`experience-panel-${item.slug}`} className="experience-detail" hidden={!open}>
               {open && <>
-                <div>
-                  <p>{item.summary}</p>
-                  {item.html && <div className="prose-content" dangerouslySetInnerHTML={{ __html: item.html }} />}
-                  <RelatedWork experienceSlug={item.slug} />
-                  <ExperienceMedia items={media} />
-                  {item.href && <a className="text-link" href={item.href} target="_blank" rel="noreferrer">
-                    {item.visitLabel ?? `Visit ${item.company}`} <ArrowUpRight size={17} aria-hidden="true" />
-                  </a>}
-                </div>
-                {item.logo && <img className="company-logo" style={{ objectFit: item.logoFit }} src={withBase(item.logo)} alt="" loading="lazy" />}
+                <p>{item.summary}</p>
+                {item.html && <div className="prose-content" dangerouslySetInnerHTML={{ __html: item.html }} />}
+                <RelatedWork experienceSlug={item.slug} />
+                <ExperienceMedia items={media} />
+                {item.href && <a className="text-link" href={item.href} target="_blank" rel="noreferrer">
+                  {item.visitLabel ?? `Visit ${item.company}`} <ArrowUpRight size={17} aria-hidden="true" />
+                </a>}
               </>}
             </div>
           </article>
