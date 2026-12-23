@@ -144,9 +144,10 @@ html:has(.portfolio) { scroll-behavior: auto; }
 }
 .polaroid img { width: 100%; height: auto; }
 .polaroid .pen { display: block; padding: .28em 0 .16em; font-size: 1.5em; color: var(--ink); white-space: nowrap; }
+/* Photos stay black and white until someone reaches for them. */
 @media (hover: hover) {
-  .polaroid img { filter: grayscale(1) contrast(1.05); transition: filter .4s; }
-  .hung:hover .polaroid img { filter: none; }
+  :is(.polaroid, .print, .film, .grain, .photo) img, .booth i:not(.peg) { filter: grayscale(1) contrast(1.05); transition: filter .4s; }
+  .hung:hover .polaroid img, .work-item:is(:hover, :focus-within) :is(img, .booth i) { filter: none; }
 }
 
 .opening[data-live] { height: 490lvh; }
@@ -181,7 +182,7 @@ html:has(.portfolio) { scroll-behavior: auto; }
 [data-live] .story [data-clipped] .peg { scale: 1; }
 [data-live] .story .polaroid { opacity: 0; transform: translateY(-46svh) rotate(-16deg) scale(1.25); transition: transform .42s cubic-bezier(.3, .1, .2, 1), opacity .12s; }
 [data-live] .story [data-down] .polaroid { opacity: 1; transform: none; pointer-events: auto; }
-[data-live] .story :is([data-new], [data-lifted]) .polaroid img { filter: none; }
+[data-live] .story :is([data-new]:not([data-clipped]), [data-lifted]) .polaroid img { filter: none; }
 [data-live] .story [data-lifted] { z-index: 2; }
 [data-live] .story[data-flash]::after { content: ""; position: absolute; z-index: 4; inset: 0; background: #fff; pointer-events: none; animation: flash .5s ease-out both; }
 @keyframes flash { from { opacity: .95; } to { opacity: 0; } }

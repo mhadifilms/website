@@ -1,4 +1,4 @@
-/* global document, MouseEvent, innerHeight, innerWidth, scrollY, window, clearTimeout, requestAnimationFrame */
+/* global document, getComputedStyle, MouseEvent, innerHeight, innerWidth, scrollY, window, clearTimeout, requestAnimationFrame */
 import { chromium, expect, firefox, webkit } from "@playwright/test"
 import { site } from "../src/content/generated.ts"
 
@@ -103,6 +103,20 @@ async function plainPages() {
   for (const item of await page.locator(".work-item").all()) expect(await item.locator("[data-hang]").count()).toBeGreaterThan(0)
   await expect(page.locator(".twine:empty")).toHaveCount(0)
 
+  // Photos are black and white until someone reaches for one, with the mouse or by tabbing to its title.
+  const photos = site.featuredWork.filter(item => ["print", "film", "booth", "grain", "photos"].includes(item.form)).map(item => item.title)
+  const faded = () => page.locator(".work-item").evaluateAll(items => items
+    .filter(item => [...item.querySelectorAll("img, .booth i:not(.peg)")].some(photo => getComputedStyle(photo).filter !== "none"))
+    .map(item => item.querySelector("h3").textContent))
+  expect(photos.length).toBeGreaterThan(2)
+  await expect.poll(faded).toEqual(photos)
+  await page.locator(".work-item", { hasText: photos[1] }).locator(".things").hover()
+  await expect.poll(faded).toEqual(photos.toSpliced(1, 1))
+  await page.locator(".work-note a").filter({ hasText: photos[2] }).focus()
+  await expect.poll(faded).toEqual(photos.toSpliced(1, 2))
+  await page.mouse.move(0, 0)
+  await expect.poll(faded).toEqual(photos.toSpliced(2, 1))
+
   await page.locator(".work-note a").filter({ hasText: "react-1" }).click()
   await expect(page.locator("h1")).toContainText("human editing tool")
   await page.goBack()
@@ -181,6 +195,9 @@ async function openingAt(width, height) {
   // Then the prints get pegged to the string, all of them on the screen.
   await scrollScreens(page, 3.95)
   await expect(page.locator(".story-wall [data-clipped]")).toHaveCount(prints)
+  // The newest print is in color on the pile, but up here none of them stands out.
+  const looks = () => page.locator(".story-wall .hung:not(:hover) .polaroid img").evaluateAll(all => new Set(all.map(img => getComputedStyle(img).filter)).size)
+  await expect.poll(looks, at).toBe(1)
   expect(await page.locator(".story-wall .hung").evaluateAll(all => all.filter(el => el.offsetLeft < 0 || el.offsetLeft + el.offsetWidth > innerWidth).length), at).toBe(0)
   // A string only ever sags. If the solver goes unstable, it freezes into a zigzag.
   expect(await page.locator(".twine-cord").evaluateAll(cords => Math.max(...cords.map(cord => {
