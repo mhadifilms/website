@@ -34,6 +34,7 @@ const FORMAT_LABELS: Record<ArchiveFormat, string> = {
   commercial: "Commercial",
   "photo-set": "Photo Set",
   tool: "Tool",
+  team: "Team",
 }
 
 export function archiveCategorySlug(category: ArchiveCategory) {
@@ -44,15 +45,27 @@ export function archiveCategoryFromSlug(slug = ""): ArchiveCategory | undefined 
   return ARCHIVE_CATEGORY_ORDER.find((category) => archiveCategorySlug(category) === slug)
 }
 
-export function archiveEntryPath(item: Pick<ArchiveItem, "category" | "slug" | "nativePath">) {
-  return item.nativePath || `/archives/${archiveCategorySlug(item.category)}/${item.slug}`
+export function archiveEntryPath(item: Pick<ArchiveItem, "category" | "slug">) {
+  return `/archives/${archiveCategorySlug(item.category)}/${item.slug}`
+}
+
+export const SUBSTACK_URL = "https://mhadimedia.substack.com"
+
+/** Writing opens on Substack. Everything else has a page in the archive. */
+export function archiveEntryLink(item: { category?: ArchiveCategory; slug?: string; href?: string }) {
+  if (item.category && item.slug && item.category !== "Writings") {
+    return { href: archiveEntryPath({ category: item.category, slug: item.slug }), external: false }
+  }
+  const href = item.href ?? SUBSTACK_URL
+  return { href, external: !href.startsWith("/") }
 }
 
 export function archiveFormatLabel(format: ArchiveFormat) {
   return FORMAT_LABELS[format] ?? "Entry"
 }
 
-export function archiveSourceCtaLabel(item: Pick<ArchiveItem, "platform" | "format">) {
+export function archiveSourceCtaLabel(item: Pick<ArchiveItem, "platform" | "format" | "entryType">) {
+  if (item.entryType === "Project") return "Visit the site"
   if (item.format === "essay") {
     return item.platform === "Substack" ? "Read the full essay" : "Read the full post"
   }
@@ -75,7 +88,7 @@ export type ExperienceWorkGroup = {
 /**
  * The bodies of work produced during an experience: every series whose
  * `relatedExperience` points back at it, paired with its real archive entries
- * (newest first). Used to draw the "work from this chapter" contact sheets.
+ * (newest first). Used for the related projects in an expanded experience.
  */
 export function relatedSeriesForExperience(
   experienceSlug: string,

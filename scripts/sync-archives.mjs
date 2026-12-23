@@ -26,7 +26,7 @@ const SOURCES = {
   },
 }
 
-const PRESERVED_FIELDS = ["slug", "category", "project", "format", "entryType", "dek", "role", "credits", "gallery", "relatedEntries", "seoTitle", "seoDescription", "featured"]
+const PRESERVED_FIELDS = ["slug", "category", "project", "format", "entryType", "dek", "summary", "role", "credits", "gallery", "relatedEntries", "seoTitle", "seoDescription", "featured"]
 const ARCHIVE_FIELD_ORDER = ["slug", "platform", "category", "project", "format", "entryType", "title", "dek", "date", "href", "image", "summary", "role", "credits", "featured"]
 
 function decodeHtml(value = "") {
@@ -108,16 +108,8 @@ function sourceBody(item, sourceBody = "") {
 function classifyProject(item, source) {
   const haystack = `${item.title ?? ""} ${item.summary ?? ""} ${item.href ?? ""}`.toLowerCase()
 
+  // Every Substack post is writing, read on Substack, whatever it is about.
   if (source.platform === "Substack") {
-    if (/\b(app|code|coding|mcp|ai|tool|software|cursor|claude|davinci|resolve)\b|building an app|google search|hack google/.test(haystack)) {
-      return { project: "creative-tools", category: "Tools", entryType: "Article", projectTitle: "Creative Tools" }
-    }
-    if (/(podcast|target audience)/.test(haystack)) {
-      return { project: "journey-tellers-podcast", category: "Miscellaneous", entryType: "Article", projectTitle: "Journey Tellers Podcast" }
-    }
-    if (/\b(movie|film|filmmaking|short film|production|editing|documentary|camera|video|hollywood|logan paul)\b/.test(haystack)) {
-      return { project: "short-films", category: "Films & Commercials", entryType: "Article", projectTitle: "Short Films" }
-    }
     return { project: source.project, category: source.category, entryType: source.entryType, projectTitle: "Creative Chaos" }
   }
 
@@ -224,6 +216,20 @@ async function markdownFilesIn(dir) {
   )
 
   return files.flat()
+}
+
+// Links curated by hand in another archive folder, so a feed sync never adds a second copy.
+async function hrefsOutside(source) {
+  const folders = await fs.readdir(archivesDir, { withFileTypes: true })
+  const files = await Promise.all(folders
+    .filter((entry) => entry.isDirectory() && entry.name !== source.folder)
+    .map((entry) => markdownFilesIn(path.join(archivesDir, entry.name))))
+  const hrefs = new Set()
+  for (const file of files.flat()) {
+    const { data } = matter(await fs.readFile(file, "utf8"))
+    if (data.href) hrefs.add(data.href)
+  }
+  return hrefs
 }
 
 async function existingGeneratedByHref(source) {
@@ -392,7 +398,14 @@ async function syncSource(key, source) {
     ? parseSubstack(xml, source)
     : await parseYouTube(xml, source)
   const existing = await existingGeneratedByHref(source)
-  const mergedItems = dedupeSlugs(items.map((item) => mergePreservedFields(item, existing.get(item.href))))
+  const curated = await hrefsOutside(source)
+  const fromFeed = items.filter((item) => !curated.has(item.href))
+  const inFeed = new Set(fromFeed.map((item) => item.href))
+  // Feeds only carry recent posts, so keep entries that have aged out of the feed.
+  const agedOut = [...existing.values()]
+    .filter(({ data }) => !inFeed.has(data.href) && !curated.has(data.href))
+    .map(({ data, content }) => ({ ...data, body: content }))
+  const mergedItems = dedupeSlugs([...fromFeed.map((item) => mergePreservedFields(item, existing.get(item.href))), ...agedOut])
 
   if (mergedItems.length === 0) throw new Error(`No ${source.platform} items found`)
   await removeGenerated(source)

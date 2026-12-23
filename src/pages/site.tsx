@@ -1,58 +1,29 @@
-import { Suspense, lazy, useMemo } from "react"
-import { useMotionValue } from "framer-motion"
-
+import { Opening } from "@/components/opening"
 import { PillNav } from "@/components/pill-nav"
-import { ArchiveNav } from "@/components/archive-nav"
 import { SeoMetadata } from "@/components/seo-metadata"
 import { SiteFooter } from "@/components/site-footer"
-import { AboutSection } from "@/sections/about"
+import { SiteHeader } from "@/components/site-header"
+import { useSectionRouter } from "@/hooks/use-section-router"
 import { ArchivesSection } from "@/sections/archives"
 import { ExperiencesSection } from "@/sections/experiences"
-import { HomeSection } from "@/sections/home"
-import { SectionContext } from "@/hooks/section-context"
-import { buildSections, useSectionRouter } from "@/hooks/use-section-router"
-
-// GSAP (plus ScrollTrigger/Flip) only serves the hero polaroid scene, so it
-// loads as its own chunk without blocking the initial render.
-const HeroPolaroidLayer = lazy(() =>
-  import("@/components/hero-polaroid-layer").then((module) => ({ default: module.HeroPolaroidLayer })),
-)
+import { WorkSection } from "@/sections/work"
+import { WritingSection } from "@/sections/writing"
 
 export default function SitePage() {
-  const homeScrollProgress = useMotionValue(0)
-  const sections = useMemo(
-    () =>
-      buildSections([
-        { id: "home", slug: "", label: "Home" },
-        { id: "about", slug: "about", label: "About" },
-        { id: "experiences", slug: "experiences", label: "Experiences" },
-        { id: "archives", slug: "archives", label: "Archives" },
-      ]),
-    [],
-  )
-
-  const { activeId, register, scrollToId } = useSectionRouter(sections)
-
-  const contextValue = useMemo(
-    () => ({ sections, activeId, register, scrollToId }),
-    [sections, activeId, register, scrollToId],
-  )
-
+  const activeId = useSectionRouter()
   return (
-    <SectionContext.Provider value={contextValue}>
+    <div className="portfolio">
       <SeoMetadata activeId={activeId} />
-      <ArchiveNav />
+      <SiteHeader />
       <main id="content">
-        <HomeSection transitionProgress={homeScrollProgress} />
-        <AboutSection transitionProgress={homeScrollProgress} />
+        <Opening />
+        <WorkSection />
+        <WritingSection />
         <ExperiencesSection />
         <ArchivesSection />
-        <SiteFooter />
       </main>
-      <Suspense fallback={null}>
-        <HeroPolaroidLayer />
-      </Suspense>
-      <PillNav />
-    </SectionContext.Provider>
+      <SiteFooter />
+      <PillNav activeId={activeId} />
+    </div>
   )
 }

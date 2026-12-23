@@ -1,23 +1,259 @@
 {
   "name": "Muhammad Hadi Yusufali",
   "shortName": "M Hadi",
-  "role": "Creative Technologist & Producer",
-  "description": "Writing my story as you read it. A creator experimenting across many mediums at the intersection of tech and creativity.",
+  "intro": "I’m Head of Innovation at sync. labs, where we’re building technology to modify humans in video. I invent new ways to use it, build the first version myself and test it with the people who’d actually use it. I also make films with Awaiten and write Creative Chaos.",
+  "introLinks": [
+    {
+      "text": "sync. labs",
+      "href": "/experiences#sync-labs",
+      "image": "/media/work/sync-productions.jpg"
+    },
+    {
+      "text": "Awaiten",
+      "href": "https://awaiten.com",
+      "image": "/media/work/awaiten.jpg"
+    },
+    {
+      "text": "Creative Chaos",
+      "href": "https://mhadimedia.substack.com",
+      "image": "/media/work/creative-chaos.jpg"
+    }
+  ],
+  "description": "Muhammad Hadi Yusufali is Head of Innovation at sync. labs, working across tech, research and creativity. See his experiments in AI video, film production, software and writing.",
   "email": "hello@mhadifilms.com",
-  "bio": "I’m a creator experimenting across many mediums at the intersection of tech and creativity. With over 8 years of experience in digital media, I’m currently Chief of Staff at sync. labs, where we’re building technology to modify humans in video.\n\nI've had the privilege of learning from the world's top creatives including UCLA professors and Emmy-winning filmmakers, allowing my contribution to hundreds of projects gaining 1M+ views and international recognition.",
-  "polaroids": [
-    { "src": "/media/polaroid-on-set.webp", "alt": "Muhammad Hadi Yusufali operating a cinema camera outdoors", "caption": "on set" },
-    { "src": "/media/polaroid-beach.webp", "alt": "Muhammad Hadi Yusufali filming at sunset on a beach", "caption": "golden hour" },
-    { "src": "/media/polaroid-mountains.webp", "alt": "Muhammad Hadi Yusufali photographing a mountain landscape", "caption": "the lens" },
-    { "src": "/media/polaroid-podcast.webp", "alt": "Muhammad Hadi Yusufali recording Journey Tellers in a podcast studio", "caption": "journey tellers" },
-    { "src": "/media/polaroid-camera.webp", "alt": "Muhammad Hadi Yusufali filming with a handheld camera and shotgun microphone", "caption": "behind camera" }
+  "portrait": {
+    "image": "/media/story/me.webp",
+    "alt": "Hadi smiling beside a cinema camera on a tripod",
+    "caption": "me :)"
+  },
+  "story": [
+    {
+      "text": "I moved from Canada to California the summer before high school, in the middle of COVID. I didn’t know anyone, so I "
+    },
+    {
+      "text": "spent a year recording everything at my school",
+      "slug": "spent-year-recording-everything-school-2021-22",
+      "image": "/media/story/school.webp",
+      "alt": "Hadi filming with a camera and a microphone",
+      "caption": "paparazzi"
+    },
+    {
+      "text": ". My first nickname was paparazzi. Then I "
+    },
+    {
+      "text": "did it again",
+      "slug": "spent-year-recording-everything-school-2022-23"
+    },
+    {
+      "text": ".\n\nI "
+    },
+    {
+      "text": "started a podcast",
+      "slug": "started-podcast-share-stories",
+      "image": "/media/story/podcast.webp",
+      "alt": "Hadi and Ali recording the podcast at a round table",
+      "caption": "the podcast"
+    },
+    {
+      "text": " and wanted it in other languages, so I asked sync. labs for an early lip sync demo. I started out cutting demos there. Since then "
+    },
+    {
+      "text": "my CEO made me jump off a cliff",
+      "slug": "ceo-made-me-jump-off-cliff",
+      "image": "/media/story/cliff.webp",
+      "alt": "A paraglider holding an open sync. laptop in the air",
+      "caption": "brb, deploying"
+    },
+    {
+      "text": " and we "
+    },
+    {
+      "text": "launched our startup from the Swiss Alps",
+      "slug": "we-launched-startup-swiss-alps",
+      "image": "/media/story/alps.webp",
+      "alt": "Hadi taking a photo on a trail in the Alps",
+      "caption": "the alps"
+    },
+    {
+      "text": ".\n\nI "
+    },
+    {
+      "text": "lived in Berkeley as a rejected student",
+      "slug": "living-berkeley-rejected-student",
+      "image": "/media/story/berkeley.webp",
+      "alt": "The Berkeley clock tower at night behind bare branches",
+      "caption": "berkeley"
+    },
+    {
+      "text": ". Then I went to LA for the summer, "
+    },
+    {
+      "text": "rented seven electric scooters in one day",
+      "slug": "just-rented-seven-electric-scooters-one-day",
+      "image": "/media/story/scooters.webp",
+      "alt": "Friends reading a script together in a living room",
+      "caption": "LA"
+    },
+    {
+      "text": " and "
+    },
+    {
+      "text": "made a movie in six weeks",
+      "slug": "we-made-movie-six-weeks",
+      "image": "/media/story/movie.webp",
+      "alt": "A camera operator filming a cheering crew on set",
+      "caption": "on set"
+    },
+    {
+      "text": ".\n\nNow I’m "
+    },
+    {
+      "text": "building an app every day, but idk how to code",
+      "slug": "building-app-every-day-idk-how-code",
+      "image": "/media/story/graph.webp",
+      "alt": "A graph of daily code contributions filling up in the autumn",
+      "caption": "idk how to code"
+    },
+    {
+      "text": "."
+    }
+  ],
+  "featuredWork": [
+    {
+      "slug": "sync-productions",
+      "title": "sync. productions",
+      "form": "print",
+      "images": [
+        "/media/sync-productions.jpg"
+      ],
+      "summary": "Our visual dubbing service for studios. They send us an episode or a film, and we send back every shot with the actors’ lips matching the new language or the new line. It started as two of us cutting demos by hand. I helped build the team and wrote the first version of its tools."
+    },
+    {
+      "slug": "building-homies-french-alps",
+      "title": "Crafting Magic",
+      "form": "film",
+      "images": [
+        "/media/work/film-cliff.webp",
+        "/media/work/film-google.webp",
+        "/media/work/film-swiss.webp",
+        "/media/work/film-india.webp",
+        "/media/work/film-french.webp",
+        "/media/work/film-bali.webp",
+        "/media/work/film-office.webp",
+        "/media/work/film-ny.webp"
+      ],
+      "summary": "The series I produced and edited about building sync. labs, from San Francisco to the Alps, Hyderabad and Bali."
+    },
+    {
+      "slug": "how-we-built-worlds-first-human-editing-tool",
+      "title": "react-1",
+      "form": "booth",
+      "images": [
+        "/media/work/booth.webp"
+      ],
+      "summary": "A model that changes how someone delivers a line after the shoot. I produced and edited the film about how our team built it."
+    },
+    {
+      "slug": "the-aesthetic-look-that-filmmakers",
+      "title": "onegrain",
+      "form": "grain",
+      "images": [
+        "/media/work/grain.webp"
+      ],
+      "summary": "VFX artists take the film grain off a shot, then have to bring it back after. I built a way to do both and tested it against the tools they use today."
+    },
+    {
+      "title": "Awaiten Films",
+      "form": "pass",
+      "images": [
+        "/media/logo-awaiten.webp"
+      ],
+      "href": "https://awaiten.com",
+      "summary": "The film company I run with Aalyan Aamir. We make documentaries, music videos and films for brands and our community."
+    },
+    {
+      "slug": "started-podcast-share-stories",
+      "title": "Journey Tellers",
+      "form": "cassette",
+      "summary": "Ali Almathkur and I interviewed Muslims in the West about how they ended up doing what they do."
+    },
+    {
+      "slug": "we-made-movie-six-weeks",
+      "title": "Death and Life",
+      "form": "slate",
+      "summary": "A short film we made in six weeks at UCLA. I was the editor."
+    },
+    {
+      "slug": "rowmates",
+      "title": "rowmates",
+      "form": "ticket",
+      "summary": "I’m the guy who’s always buying movie tickets for the friend group. So I built a 3D theater where they pick a seat and pay me back.",
+      "images": [
+        "/media/work/rowmates.jpg"
+      ]
+    },
+    {
+      "slug": "building-app-every-day-idk-how-code",
+      "title": "sync. for Premiere",
+      "form": "floppy",
+      "summary": "I hated leaving my timeline to use our product, so I prototyped a plugin. Our product team rebuilt it properly in a few days."
+    },
+    {
+      "slug": "coglayer",
+      "title": "coglayer",
+      "form": "card",
+      "summary": "A learning tool that asks you questions before it answers yours. I redesigned the first prototype and we grew it to 35,000 users."
+    },
+    {
+      "slug": "streets-of-new-york",
+      "title": "Streets of New York",
+      "form": "photos",
+      "images": [
+        "/media/work/ny-sax.webp",
+        "/media/work/ny-cart.webp",
+        "/media/work/ny-homesick.webp"
+      ],
+      "summary": "Street photography from a trip to New York."
+    }
+  ],
+  "writingPicks": [
+    {
+      "slug": "next-hollywood-is-unscripted",
+      "opening": "In a world where every skill can be mastered by anyone, and the value of all skills goes to zero, those who stand out will be the best storytellers.\n\nNot stories that have been scripted, rather authentic stories - ones that are lived, captured, and shared with the world.\n\nOne could call these stories documentaries, video blogs (vlogs), or short films.\n\nBut on their own, there’s nothing special about those."
+    },
+    {
+      "slug": "master-of-my-prompt-master-of-the-universe",
+      "opening": "Exactly one diurnal span ago, I am faced with a dilemma.\n\nMy weekly OpenAI Codex Usage Limits\nAre to reset in exactly 24 hours,\nYet tragically\nI have used a mere 40% of my weekly usage limit.\n\nWhat a shame."
+    },
+    {
+      "slug": "im-officially-done-waymos",
+      "opening": "In the past 24 hours, I’ve been greeted with “Salaamun Alaykum” (peace be upon you in Arabic, a greeting Muslims use) in three out of four Uber rides I took.\n\nIt’s either a strange coincidence that every driver I get happens to be Muslim like me, or it’s a sign.\n\nMaybe self-driving cars aren’t as cool as I thought after all."
+    }
   ],
   "socials": [
-    { "label": "Substack", "href": "https://mhadimedia.substack.com" },
-    { "label": "YouTube", "href": "https://www.youtube.com/@mhadifilms" },
-    { "label": "Instagram", "href": "https://www.instagram.com/mhadifilms" },
-    { "label": "Twitter", "href": "https://x.com/mhadifilms" },
-    { "label": "Linkedin", "href": "https://www.linkedin.com/in/mhadifilms" },
-    { "label": "GitHub", "href": "https://github.com/mhadifilms" }
+    {
+      "label": "Substack",
+      "href": "https://mhadimedia.substack.com"
+    },
+    {
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@mhadifilms"
+    },
+    {
+      "label": "Instagram",
+      "href": "https://www.instagram.com/mhadifilms"
+    },
+    {
+      "label": "Twitter",
+      "href": "https://x.com/mhadifilms"
+    },
+    {
+      "label": "Linkedin",
+      "href": "https://www.linkedin.com/in/mhadifilms"
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/mhadifilms"
+    }
   ]
 }

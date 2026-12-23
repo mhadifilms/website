@@ -6,18 +6,11 @@ company: Awaiten Films
 role: Co-Founder
 location: Bay Area, CA
 dateStart: "2018-09-01"
-summary: Co-founded a Bay Area-based production company dedicated to sharing real stories and experiences with the world.
+summary: Aalyan Aamir and I started Awaiten Films in the Bay Area in 2018.
 href: https://awaiten.com
 visitLabel: Visit Awaiten
 logo: /media/logo-awaiten.webp
 logoFit: contain
 ---
 
-Awaiten is where I learned how to make the work hold up outside of my own head. We combine technical craft with narrative depth to create visual content for real communities, real clients, and real stories.
-
-Highlights:
-
-- Co-founded the studio with Aalyan Aamir.
-- Worked across directing, cinematography, editing, motion graphics, production, and delivery.
-- Built more than seven years of production experience through the studio.
-- Helped produce community, brand, documentary, and event work reaching 1M+ views.
+Depending on the shoot, I’m directing, behind the camera or putting the whole thing together in the edit. We’ve made documentaries, filmed community events and produced work for brands.

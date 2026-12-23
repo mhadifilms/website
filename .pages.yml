@@ -12,36 +12,112 @@ content:
         label: Full name
         type: string
       - name: shortName
-        label: Short name (used in headlines)
+        label: Short name
         type: string
-      - name: role
-        label: Role
-        type: string
+      - name: intro
+        label: Introduction
+        type: text
+        required: true
+      - name: introLinks
+        label: Links in the introduction
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Words to link (exactly as they appear in the introduction)
+            type: string
+            required: true
+          - name: href
+            label: Link
+            type: string
+            required: true
+          - name: image
+            label: Picture for the Macintosh
+            type: image
+            required: true
       - name: description
         label: SEO / meta description
         type: text
       - name: email
         label: Email
         type: string
-      - name: bio
-        label: About bio (one or two paragraphs)
-        type: text
-      - name: polaroids
-        label: About polaroid strip
+      - name: portrait
+        label: Portrait (starts on the Macintosh, ends up as the first print)
         type: object
-        list:
-          min: 0
-          max: 4
         fields:
-          - name: src
-            label: Image
+          - name: image
+            label: Photo (square)
             type: image
           - name: alt
-            label: Alt text
+            label: What's in the photo
             type: string
           - name: caption
-            label: Caption
+            label: Handwritten caption
             type: string
+      - name: story
+        label: Story (pieces join into one text, a blank line starts a new paragraph)
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Words
+            type: text
+            required: true
+          - name: slug
+            label: Archive slug (makes these words a link)
+            type: string
+          - name: image
+            label: Photo that drops as these words are typed (square, optional)
+            type: image
+          - name: alt
+            label: What's in the photo
+            type: string
+          - name: caption
+            label: Handwritten caption
+            type: string
+      - name: featuredWork
+        label: Selected work
+        type: object
+        list: true
+        fields:
+          - name: slug
+            label: Archive slug (leave empty and add a link for an outside highlight)
+            type: string
+          - name: href
+            label: Link (only for an outside highlight, like a website or Substack)
+            type: string
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: form
+            label: What it hangs from the string as
+            type: select
+            required: true
+            options:
+              values: ["print", "film", "booth", "grain", "pass", "cassette", "slate", "ticket", "floppy", "photos", "card"]
+          - name: images
+            label: Pictures on it (not needed for a cassette, slate, floppy or card)
+            type: image
+            list: true
+          - name: summary
+            label: What I did
+            type: text
+            required: true
+      - name: writingPicks
+        label: Featured writing (Substack posts, in order)
+        type: object
+        list:
+          max: 3
+        fields:
+          - name: slug
+            label: Archive slug
+            type: string
+            required: true
+          - name: opening
+            label: How the post opens (printed on the page)
+            type: text
+            required: true
       - name: socials
         label: Social links
         type: object
@@ -219,7 +295,7 @@ content:
         label: Format (auto-derived if blank)
         type: select
         options:
-            values: ["essay", "video", "podcast", "short-film", "commercial", "photo-set", "tool"]
+            values: ["essay", "video", "podcast", "short-film", "commercial", "photo-set", "tool", "team"]
       - name: entryType
         label: Entry type
         type: select

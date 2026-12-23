@@ -2,7 +2,6 @@
 import { chromium, expect } from '@playwright/test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
-import { POST_REDIRECTS } from '../shared/post-redirects.js'
 
 const base = process.env.NOT_FOUND_TEST_URL || 'http://127.0.0.1:5197'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
@@ -60,26 +59,25 @@ try {
   }
 
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
-  for (const path of ['/unknown/deeper/path', '/archives/not-a-category', '/archives/photography/not-a-real-entry', '/writing/not-a-real-post']) {
+  for (const path of ['/unknown/deeper/path', '/archives/not-a-category', '/archives/photography/not-a-real-entry']) {
     await page.goto(base + path)
     await expect(page.locator('[data-not-found]')).toBeVisible()
     assert.equal(new URL(page.url()).pathname, path)
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
   }
-  for (const path of ['/', '/about', '/experiences', '/archives', '/archives/photography', '/archives/writings', '/writing']) {
+  for (const path of ['/', '/about', '/experiences', '/archives', '/archives/photography', '/archives/writings']) {
     await page.goto(base + path)
     await expect(page.locator('#content')).toBeVisible()
     await expect(page.locator('[data-not-found]')).toHaveCount(0)
   }
-  const publication = JSON.parse(await fs.readFile('public/publishing/manifest.json', 'utf8'))
-  await page.goto(base + publication.posts[0].path)
-  await expect(page.locator('.native-post')).toBeVisible()
-  const redirect = Object.entries(POST_REDIRECTS).find(([, to]) => publication.posts.some(post => post.path === to))
-  assert(redirect)
-  await page.goto(base + redirect[0])
-  await page.waitForURL(url => url.pathname.replace(/\/$/, '') === redirect[1])
-  await expect(page.locator('.native-post')).toBeVisible()
-  console.log('PASS missing slugs, known routes, published article, and legacy redirect')
+  // Writing moved to Substack. Old links, including unknown ones, land there instead of a 404.
+  const redirects = JSON.parse(await fs.readFile('content/writing-redirects.json', 'utf8'))
+  await page.route('https://mhadimedia.substack.com/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Substack</title>' }))
+  for (const [from, to] of [['/writing/hello-world', redirects['/writing/hello-world']], ['/archives/tools/building-app-every-day-idk-how-code', redirects['/archives/tools/building-app-every-day-idk-how-code']], ['/writing/not-a-real-post', 'https://mhadimedia.substack.com/']]) {
+    await page.goto(base + from)
+    await page.waitForURL(url => url.href.replace(/\/$/, '') === to.replace(/\/$/, ''))
+  }
+  console.log('PASS missing slugs, known routes and writing redirects to Substack')
 
   await page.goto(base + missing)
   const disk = page.locator('[data-disk="archives"]')
@@ -97,7 +95,7 @@ try {
   await page.addInitScript(() => { Math.random = () => .999999 })
   await page.goto(base + missing)
   const randomHref = await page.locator('[data-disk="random"]').getAttribute('href')
-  assert(randomHref?.startsWith('/archives/') || randomHref?.startsWith('/writing/'))
+  assert(randomHref?.startsWith('/archives/'))
   await page.locator('[data-disk="random"]').click()
   await page.waitForURL(url => url.pathname.replace(/\/$/, '') === randomHref?.replace(/\/$/, ''))
   await expect(page.locator('[data-not-found]')).toHaveCount(0)

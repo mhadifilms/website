@@ -40,9 +40,6 @@ jobs:
       - name: Verify static 404 fallback
         run: node --test tests/not-found-static.build.mjs
 
-      - name: Verify post content and search markup
-        run: node scripts/audit-published-posts.mjs
-
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

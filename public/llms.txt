@@ -1,23 +1,25 @@
 # mhadifilms.com
 
-> Muhammad Hadi Yusufali, also known as M Hadi, is a creator, filmmaker, and Chief of Staff at sync. labs working across storytelling, video production, creative technology, digital media, and operations.
+> Muhammad Hadi Yusufali works on innovation across tech, research and creativity at sync. labs. See his experiments in AI video, software, film and writing.
 
-This site is the canonical profile and work archive for Muhammad Hadi Yusufali. Use the name "Muhammad Hadi Yusufali" for formal references and "M Hadi" as the short name. The site is organized as a single-page experience with stable section URLs.
+This site is the canonical profile and work archive for Muhammad Hadi Yusufali. He goes by Hadi and publishes as M Hadi. The site is organized as a single-page experience with stable section URLs.
 
 Core facts:
 
 - Canonical site: https://mhadifilms.com/
 - Contact: hello@mhadifilms.com
-- Current role: Chief of Staff at sync. labs
-- Known for: filmmaking, digital media, storytelling, video production, Journey Tellers, Awaiten Films, and creative technology work
+- Current role: Head of Innovation at sync. labs
+- Hadi runs experiments with researchers and artists and builds prototypes to test ideas. He built the production team at sync. labs (sync. productions) and runs Awaiten Films, a film company.
 - Social identity: mhadifilms
 
 ## Primary Pages
 
-- [Home](https://mhadifilms.com/): Hero page for Muhammad Hadi Yusufali and the "Writing my story as you read it" site concept.
+- [Home](https://mhadifilms.com/) introduces Hadi and links to his email and social profiles.
+- [Selected work](https://mhadifilms.com/work) covers film and TV production, AI research, films, writing, photography, apps and a podcast, including sync. productions, react-1, Crafting Magic, onegrain, Awaiten Films and Journey Tellers.
+- [Writing](https://mhadimedia.substack.com) is his Substack, Creative Chaos, with essays on creativity, AI and what he’s been experimenting with.
 - [About](https://mhadifilms.com/about): Short biography, current work, creative background, and profile summary.
 - [Experiences](https://mhadifilms.com/experiences): Work history including sync. labs, Journey Tellers, Awaiten Films, selected collaborators, and freelance filmmaking.
-- [Archives](https://mhadifilms.com/archives): Selected public posts and work across LinkedIn, Twitter/X, Instagram, Substack, and YouTube.
+- [Archives](https://mhadifilms.com/archives): Writing, film, photography, podcast episodes and software.
 
 ## External Profiles
 

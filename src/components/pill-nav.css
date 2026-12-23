@@ -1,0 +1,43 @@
+.pill-nav {
+  position: fixed;
+  z-index: 40;
+  inset: auto 0 calc(.75rem + env(safe-area-inset-bottom));
+  display: flex;
+  width: fit-content;
+  max-width: calc(100vw - 1rem);
+  height: 3rem;
+  margin-inline: auto;
+  padding: .25rem;
+  border-radius: 999px;
+  border: 1px solid #0000001a;
+  background: #ffffffa6;
+  box-shadow: 0 8px 15px #00000033;
+  backdrop-filter: blur(12px);
+}
+.pill-nav::before {
+  content: "";
+  position: absolute;
+  top: .25rem;
+  bottom: .25rem;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 4px #0000001f, 5px 0 30px #00000026;
+  transform: translateX(var(--x, 0));
+  transition: transform .5s cubic-bezier(.3, 1.2, .4, 1), width .5s cubic-bezier(.3, 1.2, .4, 1);
+}
+.pill-nav a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-inline: clamp(.45rem, 2.4vw, 1.05rem);
+  border-radius: 999px;
+  color: #00000099;
+  font-size: clamp(.72rem, 3.3vw, .875rem);
+  font-weight: 500;
+  transition: color .2s;
+}
+.pill-nav a:is(:hover, [aria-current]) { color: #000; }
+.pill-nav a:focus-visible { outline: 2px solid #265ac6; outline-offset: -2px; }
+@media (min-width: 640px) { .pill-nav { bottom: 1.75rem; } }
