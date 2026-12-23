@@ -39,6 +39,8 @@ export function useSectionRouter() {
     let frame = 0
     const measure = () => {
       frame = 0
+      // A click changes the URL before the page moves. Until it has, this would put the old section back.
+      if ((window.history.state?.key ?? "default") !== location.key) return
       // A long archive and a short introduction can both fill the viewport.
       // Track the section at the reading line, independent of its total height.
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2

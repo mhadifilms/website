@@ -123,6 +123,11 @@
     outline-color: var(--color-ring);
   }
 
+  /* Titles and sections only get focus from the page itself, to keep a screen reader in place. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
   #root {
     background-color: var(--color-background);
   }

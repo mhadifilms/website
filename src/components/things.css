@@ -73,8 +73,10 @@
     linear-gradient(100deg, #ffffff1c, transparent 22% 70%, #ffffff12),
     linear-gradient(#3a2618, #2a1a10 30%, #311f13);
   box-shadow: .5em 1.6em 1.9em -.7em #2b210f66;
+  /* The holes are cut out of one solid piece. Tiling the film itself leaves hairlines across it in Safari. */
   mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 186 19' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0h186v19H0zM4 5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zM175 5a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z'/%3E%3C/svg%3E") 0 0 / 100% 1.9em;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 186 19' preserveAspectRatio='none'%3E%3Crect x='2' y='5' width='11' height='9' rx='2'/%3E%3Crect x='173' y='5' width='11' height='9' rx='2'/%3E%3C/svg%3E") 0 0 / 100% 1.9em exclude,
+    linear-gradient(#000 0 0);
 }
 .film + .film .celluloid { padding-top: 1.2em; padding-bottom: 3.6em; }
 .celluloid > span[data-frame] { position: relative; display: block; margin-top: .42em; }

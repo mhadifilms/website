@@ -72,6 +72,9 @@ async function plainPages() {
   await expect(page.locator("#photography")).toBeFocused()
 
   await page.goto(`${base}/archives/tools/chorus/`)
+  // Opened from a shared link, the title is where a screen reader starts, without a box around it.
+  await expect(page.locator("h1")).toBeFocused()
+  await expect(page.locator("h1")).toHaveCSS("outline-style", "none")
   await expect(page.locator('time[datetime="2026-05-16"]').first()).toHaveText("May 16, 2026")
   await expect(page.locator('script[data-page-jsonld]')).toHaveCount(1)
   const articleSchema = JSON.parse(await page.locator('script[data-page-jsonld]').textContent())
@@ -89,6 +92,23 @@ async function plainPages() {
   await page.locator("#about").evaluate(element => element.scrollIntoView({ behavior: "instant" }))
   await expect(page.locator(".story-scroll a").first()).toHaveAttribute("href", /spent-year-recording-everything-school-2021-22/)
   await expect(page.locator(".story-wall .hung")).toHaveCount(prints)
+
+  // The menu works while the page is still coasting. The URL changes before the page moves,
+  // and a scroll in between used to put the old section back.
+  await nav.getByRole("link", { name: "Experience" }).evaluate(link => {
+    link.click()
+    const later = window.requestAnimationFrame
+    const waiting = []
+    window.requestAnimationFrame = run => waiting.push(run)
+    window.dispatchEvent(new window.Event("scroll"))
+    window.requestAnimationFrame = later
+    for (const run of waiting) run(window.performance.now())
+  })
+  await sectionInView(page, "experiences")
+  await expect(page).toHaveURL(`${base}/experiences`)
+
+  // Safari gives an image without a width the whole row instead of its column.
+  for (const icon of await page.locator(".folder-icon").all()) expect((await icon.boundingBox()).width).toBeLessThan(50)
 
   await nav.getByRole("link", { name: "Home" }).press("ArrowRight")
   await expect(nav.getByRole("link", { name: "About" })).toBeFocused()
