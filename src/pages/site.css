@@ -104,7 +104,7 @@ html:has(.portfolio) { scroll-behavior: auto; }
   text-decoration-thickness: .07em;
   text-underline-offset: .2em;
 }
-.hero-intro a { text-decoration-color: #20201e59; }
+.hero-intro a { text-decoration-color: #20201e59; white-space: nowrap; }
 :is(.hero-intro, .story-scroll) a:hover { color: var(--pen); text-decoration-color: currentColor; }
 .caret { display: inline-block; width: 0; height: 1em; vertical-align: -.14em; box-shadow: .06em 0 0 .035em currentColor; animation: caret 1.1s steps(1) infinite; }
 .hero-name .caret { height: .78em; vertical-align: -.06em; margin-left: .1em; box-shadow: 0 0 0 .022em currentColor; }
